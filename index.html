@@ -1,0 +1,911 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CNC Plasma CAD V30 Mobile – PC und Handy</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#e9f0f6;font:14px system-ui,Segoe UI,sans-serif}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#182633;padding:14px 20px;border-bottom:1px solid #324657}h1{font-size:19px;margin:0}small{color:#9fb1c2}.layout{display:grid;grid-template-columns:290px minmax(350px,1fr) 290px;gap:12px;padding:12px;height:calc(100vh - 72px);min-height:620px}.panel{background:#182633;border:1px solid #304454;border-radius:11px;padding:14px;overflow:auto}.panel h3{margin:4px 0 12px;font-size:15px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}button,input,select{font:inherit;border-radius:7px;border:1px solid #53697a;background:#0d1b28;color:#f4f7fb;padding:8px;min-width:0}button{cursor:pointer}button:hover{border-color:#6fd9c3}button.active{background:#147a6a;border-color:#49d4b5}button.wide{width:100%;margin-top:8px}button.primary{background:#1b977d;border-color:#32bda1;color:white;font-weight:700}button.danger{border-color:#b65a5a}label{display:block;color:#b8cbd7;font-size:12px;margin:9px 0 4px}.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fieldrow label{margin-top:7px}input{width:100%}.canvaswrap{position:relative;min-height:460px;border-radius:11px;border:1px solid #304454;overflow:hidden;background:#0b1520}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}.floating{position:absolute;left:12px;top:12px;background:#142332d9;border:1px solid #3b5465;border-radius:7px;padding:8px 11px;pointer-events:none;font-size:12px}.bottom{position:absolute;bottom:10px;left:10px;right:10px;display:flex;gap:10px;justify-content:space-between;pointer-events:none}.chip{background:#172c3ae8;border:1px solid #3b5465;padding:7px;border-radius:7px;font-size:12px}.muted{color:#9fb1c2}.note{font-size:12px;line-height:1.5;color:#b6c7d3}.status{padding:10px;border:1px solid #40596b;border-radius:8px;background:#0e1e2b;margin:10px 0;white-space:pre-wrap;font-size:12px}.ok{color:#64e3b8}.bad{color:#ff9898}.warn{color:#ffcb75}.divider{height:1px;background:#33495b;margin:15px 0}.dimlist{max-height:180px;overflow:auto}.dimitem{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:5px 0;border-bottom:1px solid #34495a}.dimitem button{padding:3px 7px}.dimitem.chosen{background:#60420d;border-radius:5px;outline:1px solid #ffad37}.dimitem span{cursor:pointer;flex:1}.dimitem.chosen span{color:#ffd18c}.hint{font-size:12px;color:#9fb1c2;line-height:1.45}@media(max-width:1100px){.layout{grid-template-columns:240px 1fr;grid-template-rows:minmax(500px,1fr) auto;height:auto}.canvaswrap{min-height:600px}.right{grid-column:1/-1}}@media(max-width:680px){.layout{display:flex;flex-direction:column}.canvaswrap{height:65vh;min-height:420px}.panel{overflow:visible}}
+
+.guide{margin:12px 0;padding:12px;background:#102c37;border:1px solid #3a8f91;border-radius:9px;line-height:1.5;color:#e8faf7;font-size:12.5px}
+.guide-title{font-size:14px;font-weight:750;margin-bottom:5px;color:#8ff1d9}
+.guide-footer{margin-top:8px;color:#a7bac9;border-top:1px solid #32505f;padding-top:7px}
+.helpkeys{margin:14px 0 8px;font-size:12px;color:#b8cbd7;line-height:1.9}
+kbd{display:inline-block;padding:0px 5px;border:1px solid #667e90;border-radius:4px;background:#122330;font:11px system-ui;color:#f4f7fb}
+button[data-tool]{transition:background .12s}
+
+/* V25: workshop light theme */
+:root{color-scheme:light}
+body{background:#f3f7f5;color:#193b31}
+header{background:#fff;border-bottom-color:#d9e8de;box-shadow:0 2px 12px #234a2910}
+h1{color:#165a46}small,.muted,.hint{color:#637d72}
+.layout{gap:13px}.panel{background:#fff;border-color:#dce9e2;box-shadow:0 4px 18px #234a2910}
+.panel h3{color:#1a604b}
+button,input,select{background:#fff;border-color:#c4d8cb;color:#254d3e}
+button:hover{border-color:#3da985;background:#f0faf4}
+button.active{background:#d9f5e6;color:#126347;border-color:#38a479;font-weight:700}
+button.primary{background:#21835e;border-color:#21835e;color:#fff}
+button.danger{border-color:#dc9b94}
+label{color:#577668}
+.canvaswrap{background:#fff;border-color:#d1e4d8;box-shadow:0 5px 18px #13452c12}
+.floating,.chip{background:#fffffff2;border-color:#c9dfd0;color:#315c49;box-shadow:0 2px 8px #24452d18}
+.note{color:#5d7468}.status{background:#f6faf7;border-color:#d4e5da}
+.ok{color:#08784c}.bad{color:#b63a42}.warn{color:#a06a14}
+.divider{background:#e0eae4}.dimitem{border-color:#e4ece6}
+.dimitem.chosen{background:#fff0d9;outline-color:#ea9c2d}
+.dimitem.chosen span{color:#a86613}
+.guide{background:#eaf8f1;border:1px solid #b7dec9;color:#234c3a}
+.guide-title{color:#18714f}.guide-footer{color:#608173;border-color:#cce4d4}
+.helpkeys{color:#5c7568}kbd{background:#fff;color:#235640;border-color:#c3d5ca}
+
+.angle-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0;align-items:end}
+.angle-controls label{grid-column:1/-1;font-weight:600;color:#22684b}
+.angle-controls input{min-width:0;width:100%}
+.angle-controls button{white-space:nowrap}
+
+.advanced{margin:12px 0;border:1px solid #d5e5db;border-radius:9px;background:#f7faf8;padding:9px}.advanced summary{font-weight:650;cursor:pointer;color:#256448;padding:4px 1px}.advanced[open] summary{margin-bottom:12px}.advanced h3{margin-top:10px}
+
+/* V30 dual-device application shell */
+#modebar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 15px;background:#ecf7ef;border-bottom:1px solid #cee2d4}
+#modebar .mode-note{flex:1;font-size:12px;color:#426c59}
+#modebar button{padding:7px 12px}
+#startOverlay{position:fixed;inset:0;z-index:1000;background:#e9f4ed;display:grid;place-items:center;padding:16px;overflow:auto}
+#startOverlay.hidden{display:none}
+.startCard{background:#fff;border:1px solid #d3e6da;box-shadow:0 22px 70px #123e2828;border-radius:22px;padding:clamp(20px,4vw,38px);width:min(750px,100%)}
+.startCard h2{margin:0 0 5px;color:#116047;font-size:27px}.startCard p{color:#597467;line-height:1.5}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.choice{padding:18px;text-align:left;min-height:116px;border-radius:13px;border:2px solid #d9e8de;background:#f9fcfa;white-space:normal;display:flex;gap:8px;flex-direction:column}
+.choice b{font-size:16px}.choice span{font-size:13px;color:#668071;line-height:1.4}
+.choice.selected{border-color:#168661;background:#e9f8ef;box-shadow:0 0 0 2px #bfe8d0}
+.startActions{display:flex;align-items:center;gap:12px;margin-top:18px}.startActions button{flex:1;padding:13px}
+#mobileBuilder{display:none;padding:14px;background:#fff;border-bottom:1px solid #d1e7d8}
+.mobileCard{max-width:1050px;margin:0 auto;border:1px solid #d3e5d9;border-radius:14px;padding:16px;background:#f8fcf9}
+.mobileCard h2{margin:0 0 7px;font-size:20px;color:#126146}
+.mobileInputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mobileInputs label{font-size:13px;font-weight:600}.mobileInputs input,.mobileInputs select{width:100%;padding:12px;font-size:16px}
+.mobileActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+#customerRequest{background:#f2fbf5;border:1px solid #bcdcc8;border-radius:11px;padding:13px;margin-top:14px}
+#customerRequest input,#customerRequest textarea{width:100%;padding:9px;font-size:15px}
+#customerRequest textarea{min-height:70px;border:1px solid #c4d8cb;border-radius:7px;font-family:inherit}
+.requestGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#requestStatus{font-size:13px;white-space:pre-line;color:#3c6753;margin-top:9px}
+#customerBanner{display:none;padding:10px 14px;background:#fff8e6;border:1px solid #ebd79d;color:#805c21;border-radius:9px;margin:8px 12px;font-size:12px}
+body.customer #export, body.customer #save{display:none!important}
+body.customer #customerBanner{display:block}
+body.handset #mobileBuilder{display:block}
+body.handset .layout{display:flex;flex-direction:column;height:auto;min-height:0}
+body.handset .canvaswrap{height:53vh;min-height:310px;order:0}
+body.handset .layout>aside:first-child{order:1}
+body.handset .right{order:2}
+body.handset .panel{overflow:visible}
+body.handset header{gap:6px;padding:10px}
+body.handset header button{padding:8px}
+body.handset #tools button{min-height:46px}
+#devDisclaimer{font-size:12px;line-height:1.45;color:#81511c;background:#fff9ed;border:1px solid #edd9af;border-radius:8px;padding:11px;margin:14px 0}
+@media(max-width:680px){.choice-grid{grid-template-columns:1fr}.choice{min-height:80px}.startCard h2{font-size:23px}.mobileInputs{grid-template-columns:repeat(2,minmax(0,1fr))}.requestGrid{grid-template-columns:1fr}#modebar{gap:5px}#modebar button{font-size:12px}}
+
+/* V30 Mobile: phone-first controls without changing DXF geometry logic */
+#mobileToolbar, #mobileDock {display:none}
+.mobile-tool{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:5px;white-space:nowrap;min-height:46px;padding:9px 13px;font-size:14px;font-weight:600;border-radius:12px}
+.mobile-tool.active{background:#d7f5e4;border:2px solid #11855f;color:#09633f}
+#mobileToolbar{background:#ffffff;border-bottom:1px solid #c9e0d1;padding:9px;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+#mobileDock{background:#fff;border-top:1px solid #cce2d2;box-shadow:0 -5px 22px #123d251c;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:5px;z-index:80}
+#mobileDock button{min-height:48px;flex:1;border-radius:12px;padding:8px 3px;font-size:12px;line-height:1.1;font-weight:650}
+#mobileDock button.active{background:#dff7e9;color:#09633f;border-color:#168661}
+#mobileZoom{position:absolute;right:10px;bottom:60px;display:none;flex-direction:column;gap:8px;z-index:10}
+#mobileZoom button{width:47px;height:47px;border-radius:12px;background:#fffffff2;box-shadow:0 2px 9px #173d2525;font-size:23px;font-weight:bold;padding:3px}
+#mobileTouchHint{display:none;background:#e9f8ef;border:1px solid #c5e4d2;border-radius:10px;padding:9px 12px;margin:8px 10px;font-size:13px;color:#205842}
+@media (max-width:760px){
+  body{overflow-x:hidden}
+  body.handset{padding-bottom:calc(67px + env(safe-area-inset-bottom))}
+  body.handset #mobileToolbar{display:flex;position:sticky;top:0;z-index:60}
+  body.handset #mobileDock{display:flex;position:fixed;left:0;right:0;bottom:0}
+  body.handset #mobileZoom{display:flex}
+  body.handset #mobileTouchHint{display:block}
+  body.handset .layout{padding:7px;gap:8px;display:flex;flex-direction:column}
+  body.handset .canvaswrap{order:0;height:55vh;min-height:330px;max-height:550px;border-radius:14px}
+  body.handset .layout>aside:first-child{order:1}
+  body.handset .right{order:2}
+  body.handset .panel{padding:12px;overflow:visible}
+  body.handset .panel:first-child .buttons{display:none}
+  body.handset .panel:first-child .helpkeys{display:none}
+  body.handset #mobileBuilder{padding:9px}
+  body.handset .mobileCard{padding:13px}
+  body.handset .mobileCard h2{font-size:19px}
+  body.handset .mobileInputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body.handset .mobileInputs input,body.handset .mobileInputs select,body.handset .requestGrid input,body.handset .requestGrid select{font-size:16px;min-height:46px}
+  body.handset .mobileActions button{flex:1;min-height:47px}
+  body.handset .floating{max-width:80%;font-size:12px;line-height:1.35;padding:7px 9px;top:8px;left:8px}
+  body.handset header{padding:10px 12px}
+  body.handset header h1{font-size:17px}
+  body.handset header small{font-size:11px}
+  body.handset header>div:last-child{display:flex;gap:5px;flex-wrap:wrap}
+  body.handset header button{min-height:40px;font-size:12px}
+  body.handset #modebar{padding:8px;gap:6px}
+  body.handset #modebar strong{font-size:12px}
+  body.handset #modebar .mode-note{display:none}
+  body.handset #modebar button{font-size:12px;min-height:39px}
+  body.handset .chip{font-size:11px;padding:5px}
+  body.handset #validation{font-size:12px}
+  body.handset .startCard{padding:17px;border-radius:18px}
+  body.handset .startCard .choice-grid{grid-template-columns:1fr}
+  body.handset .startCard .choice{min-height:72px;padding:12px}
+}
+</style></head><body><header><div><h1>⚙ CNC Plasma CAD <small>V30 Mobile · Zeichnen am PC und Handy</small></h1><small>Maße in mm · Offline nutzbar · DXF R12 (mm)</small></div><div><button id="undo">↶ Rückgängig</button> <button id="fit">⤢ Alles anzeigen</button> <button id="save">Projekt speichern</button> <button id="load">Projekt öffnen</button><input type="file" id="file" accept=".json" hidden></div></header><div id="modebar"><strong id="modeTitle">V30 Mobile · Modus wählen</strong><span class="mode-note" id="modeState">Lokaler Prototyp · keine Benutzeranmeldung / kein E-Mail-Server</span><button id="changeMode">⇄ Modus wechseln</button><button id="openRequest">✉ Zuschnitt anfragen</button></div><div id="customerBanner">Kundenansicht als Vorschau: Die lokal gespeicherte HTML-Datei bietet <b>noch keinen echten Zugriffsschutz</b>. Kein automatischer E-Mail-Versand. Für den öffentlichen Einsatz ist ein Server erforderlich.</div><section id="mobileBuilder"><div class="mobileCard"><h2>📐 Schnelle Blechplatte</h2><p class="hint">Maße eingeben und „Platte erstellen“ tippen. Dadurch wird die bisherige Zeichnung ersetzt. Im Skizzierer kannst du anschließend weiterarbeiten.</p><div class="mobileInputs"><div><label for="quickW">Breite (mm)</label><input id="quickW" type="number" value="200" min="1" step="any"></div><div><label for="quickH">Höhe (mm)</label><input id="quickH" type="number" value="120" min="1" step="any"></div><div><label for="quickT">Dicke (mm)</label><input id="quickT" type="number" value="8" min="0.1" step="any"></div><div><label for="quickCount">Bohrungen</label><select id="quickCount"><option value="0">Keine</option><option value="2">2 diagonal</option><option value="4" selected>4 an den Ecken</option></select></div><div><label for="quickDia">Bohrung Ø (mm)</label><input id="quickDia" type="number" value="12" min="0.1" step="any"></div><div><label for="quickInset">Randabstand Mittelpunkt (mm)</label><input id="quickInset" type="number" value="25" min="0.1" step="any"></div></div><div class="mobileActions"><button id="quickBuild" class="primary">✓ Platte erstellen</button><button id="quickSketch">✎ Im Skizzierer weiterzeichnen</button></div><div class="hint" id="quickInfo"></div></div></section><div id="mobileToolbar" role="toolbar" aria-label="Zeichenwerkzeuge für Handy"><button class="mobile-tool active" data-mtool="select">↖ Auswahl</button><button class="mobile-tool" data-mtool="line">╱ Linie</button><button class="mobile-tool" data-mtool="rect">▭ Rechteck</button><button class="mobile-tool" data-mtool="circle">◯ Kreis</button><button class="mobile-tool" data-mtool="dim">↔ Maß</button><button class="mobile-tool" data-mtool="fillet">◠ Rundung</button><button class="mobile-tool" data-mtool="pan">✋ Ansicht</button></div><div id="mobileTouchHint">Tippe zum Zeichnen. Mit <b>✋ Ansicht</b> verschiebst du das Blatt; mit + und − zoomst du. Für genaue Werte Bemaßung wählen.</div><main class="layout"><aside class="panel"><h3>1 · Werkzeug wählen</h3><div class="buttons" id="tools"><button data-tool="select" class="active">↖ Auswählen</button><button data-tool="line">╱ Linienzug</button><button data-tool="rect">▭ Rechteck</button><button data-tool="circle">◯ Kreis</button><button data-tool="dim">↔ Bemaßung</button><button data-tool="fillet">◠ Abrunden</button><button data-tool="pan">✋ Verschieben</button></div><div class="guide" id="guide" aria-live="polite"><div class="guide-title">↖ Auswählen</div><div id="guideText">Klicke eine Linie, einen Kreis oder einen Maßwert an. Zum Löschen <kbd>Entf</kbd> drücken. Ziehe einen Maßwert, um seine Maßlinie zu verschieben.</div><div class="guide-footer" id="guideStep">Tipp: Doppelklick auf einen Maßwert ändert das Maß.</div></div><p class="hint">Wähle ein Werkzeug. Die Anleitung zeigt dir den nächsten Schritt.</p><div class="divider"></div><h3>2 · Auftrag / Material</h3><label>Bauteilname</label><input id="partName" placeholder="z. B. Halteplatte" value="Bauteil"><label>Blechdicke t (mm)</label><input id="thickness" type="number" min="0.1" step="0.1" value="6"><div class="divider"></div><details class="advanced"><summary>Weitere Einstellungen</summary><h3>Zeicheneinstellungen</h3><div class="fieldrow"><div><label>Raster (mm)</label><input type="number" id="grid" min="0.1" value="10" step="1"></div><div><label>Fangradius (Pixel)</label><input type="number" id="snapPx" min="4" max="40" value="18"></div></div><label><input id="snap" type="checkbox" checked style="width:auto"> Endpunkt- & Mittelpunktfang</label><label><input id="ortho" type="checkbox" checked style="width:auto"> Automatisch horizontal / vertikal (± 8°)</label><label><input id="gridSnap" type="checkbox" style="width:auto"> Rasterfang</label><label><input id="showDims" type="checkbox" checked style="width:auto"> Bemaßungen anzeigen</label><div class="divider"></div><h3>Kanten abrunden</h3><p class="hint">Abrunden auswählen, zwei angrenzende Kanten anklicken und Radius bestätigen. Das Radiusmaß kannst du anschließend doppelklicken.</p><label for="filletRadius">Vorgaberadius R (mm)</label><input id="filletRadius" type="number" min="0.01" step="0.5" value="5"><div class="divider"></div><h3>Fixpunkt (optional)</h3><p class="hint">Fixpunkt wählen und einen vorhandenen Endpunkt anklicken. Das verhindert Verschieben der ganzen Kontur. Ohne Fixpunkt bleibt die Zeichnung frei verschiebbar.</p><button class="wide" id="pinPoint">📌 Fixpunkt setzen</button><button class="wide" id="unpinPoint">Fixpunkt lösen</button><div id="pinInfo" class="hint">Kein Fixpunkt gesetzt</div><div class="divider"></div><h3>Neue Geometrie exakt eingeben</h3><p class="hint">Für den Linienzug: Länge und Winkel ab dem letzten Punkt. Winkel 0° = rechts, 90° = oben.</p><div class="fieldrow"><div><label>Länge (mm)</label><input id="newLen" type="number" value="100" step="any"></div><div><label>Winkel (°)</label><input id="newAng" type="number" value="0" step="any"></div></div><button class="wide" id="addExact">Linie mit Länge/Winkel setzen</button><p class="hint">Für Kreise: Mittelpunkt und Kreisrand anklicken; den Durchmesser danach per Bemaßung festlegen.</p><div class="divider"></div></details><div class="helpkeys"><b>Tastenkürzel</b><div><kbd>Entf</kbd> Auswahl oder Maß entfernen</div><div><kbd>Strg</kbd> + <kbd>Z</kbd> rückgängig</div><div><kbd>Esc</kbd> Werkzeug beenden</div><div><kbd>Mausrad</kbd> zoomen</div></div><button class="wide danger" id="delete">🗑 Ausgewähltes löschen</button><button class="wide" id="clear">Zeichnung leeren</button></aside><section class="canvaswrap"><canvas id="canvas"></canvas><div id="mobileZoom"><button id="zoomPlus" aria-label="Vergrößern">+</button><button id="zoomMinus" aria-label="Verkleinern">−</button><button id="zoomAll" aria-label="Alles zeigen">⤢</button></div><div class="floating" id="tip">Werkzeug „Auswählen“ · Linie anklicken zum Bearbeiten</div><div class="bottom"><div class="chip" id="coords">X: 0,00 · Y: 0,00</div><div class="chip" id="zoom">Zoom: 100%</div></div></section><aside class="panel right"><h3>Element bearbeiten</h3><div id="editor" class="note">Wähle eine Linie oder einen Kreis. Du kannst dann Länge, Winkel, horizontale/vertikale Ausrichtung und Durchmesser exakt ändern.</div><div class="divider"></div><details class="advanced"><summary>Erweiterte Kreispositionierung</summary><h3>Kreismittelpunkt zu einer Kante</h3><p class="hint">Bemaßung → Kreismittelpunkt → gerade Bezugskante. Alternativ die Felder hier nutzen.</p><button id="chooseRef" class="wide">Referenzlinie wählen</button><div id="circleRef" class="hint">Kreis auswählen und Referenzlinie festlegen.</div><label>Abstand Mittelpunkt – Linie (mm, vorzeichenbehaftet)</label><input id="centerOffset" type="number" step="any" value="20"><button id="applyOffset" class="wide">Mittelpunktabstand festlegen 🔒</button><div class="divider"></div></details><h3>Bemaßungen</h3><p class="hint">Maß anklicken = auswählen · Doppelklick = bearbeiten · Entf = lösen. Ein gesperrtes Maß ist mit 🔒 markiert.</p><div class="dimlist" id="dimlist"></div><div class="divider"></div><section id="customerRequest"><h3 style="margin:0 0 7px">✉ Zuschnittanfrage vorbereiten</h3><p class="hint">Prototyp: Erstellt eine Anfrage-Datei für die spätere Serveranbindung. Ein echter automatischer Versand ist noch nicht eingerichtet.</p><div class="requestGrid"><div><label for="custName">Name</label><input id="custName" placeholder="Vor- und Nachname" autocomplete="name"></div><div><label for="custEmail">E-Mail</label><input id="custEmail" type="email" placeholder="kunde@beispiel.de" autocomplete="email"></div><div><label for="custQty">Stückzahl</label><input id="custQty" type="number" min="1" step="1" value="1"></div><div><label for="custMat">Werkstoff</label><select id="custMat"><option>S235</option><option>S355</option><option>Edelstahl</option><option>Aluminium</option><option>Sonstiges / offen</option></select></div></div><label for="custNotes">Hinweise</label><textarea id="custNotes" placeholder="z. B. entgraten, gewünschter Liefertermin ..."></textarea><div class="mobileActions"><button class="primary" id="prepareRequest">Anfrage-Datei erstellen</button><button id="emailDraft">E-Mail-Entwurf öffnen</button></div><div id="requestStatus" aria-live="polite"></div></section><h3>3 · Vor dem Schneiden prüfen</h3><p class="hint">Prüfung von Endpunkten, Kreisbögen, Überschneidungen, doppelten Schneidwegen und gesperrten Maßen. Bei MyPlasma alle Konturen einschließlich Bohrungen gemeinsam auswählen.</p><div class="status" id="validation"></div><button class="wide primary" id="export">⬇ DXF exportieren</button><details class="advanced"><summary>Expertenoptionen zum DXF-Export</summary><p class="hint">Aus Sicherheitsgründen ist der Export bei offenen, widersprüchlichen oder sich schneidenden Konturen gesperrt.</p></details><p class="note">Materialdicke steht im Dateinamen und in der Projektdatei, nicht als Schneidkontur in der DXF. Nur Schneidgeometrie wird exportiert – Bemaßungen bleiben Konstruktionshilfen. Linien und Bögen bleiben getrennte DXF-Elemente. DXF enthält LINE, ARC und CIRCLE, Einheit mm. Vor dem Schneiden in MyPlasma prüfen, insbesondere Innen-/Außenkontur, Schnittfuge und Einstechpunkte.</p></aside></main><nav id="mobileDock" aria-label="Handy-Navigation"><button data-mnav="plate">▭<br>Platte</button><button data-mnav="sketch" class="active">✎<br>Zeichnen</button><button id="mobileUndo">↶<br>Zurück</button><button id="mobileDelete">⌫<br>Löschen</button><button data-mnav="request">✉<br>Anfrage</button></nav><section id="startOverlay" aria-label="Startauswahl"><div class="startCard"><div style="font-size:37px">⚙</div><h2>CNC Plasma CAD <small>V30 Mobile</small></h2><p>Bauteile einfach zeichnen und für den Plasmazuschnitt vorbereiten. Wähle zuerst Gerät und Einsatzbereich.</p><b>1 · Welches Gerät nutzt du?</b><div class="choice-grid" id="deviceChoices"><button class="choice selected" data-device="desktop"><b>🖥️ PC / Laptop</b><span>Freier CAD-Skizzierer mit Maus und präziser Bemaßung</span></button><button class="choice" data-device="handset"><b>📱 Handy / Tablet</b><span>Schnelle Plattenvorlagen mit großen Eingabefeldern, Skizzierer weiterhin verfügbar</span></button></div><b>2 · Für wen?</b><div class="choice-grid" id="roleChoices"><button class="choice selected" data-role="customer"><b>🧾 Kunde</b><span>Bauteil zeichnen und Zuschnittanfrage vorbereiten</span></button><button class="choice" data-role="workshop"><b>🔧 Werkstatt (Vorschau)</b><span>Vollständige Funktionen inklusive lokalem DXF-Export</span></button></div><div id="devDisclaimer"><b>Entwicklungsversion:</b> Der Werkstattmodus ist hier noch nicht durch einen Login geschützt. Die Kundenansicht ist keine Sicherheitsbarriere. Der automatische E-Mail-Versand wird erst mit Server und E-Mail-Dienst möglich.</div><div class="startActions"><button id="startApp" class="primary">Programm starten →</button></div></div></section><script>
+
+(()=>{'use strict';const $=id=>document.getElementById(id),c=$('canvas'),ctx=c.getContext('2d');let selectedDim=null,dimDrag=null,filletFirst=null,dimHitboxes=[],moveDrag=null,suppressClick=false,alignmentGuide=null;let centerDimCircle=null;let refMode=false,refLineId=null,pinMode=false,fixPoint=null,entities=[],dims=[],tool='select',sel=null,chain=null,dimFirst=null,hover=null,history=[],scale=2,ox=0,oy=0,drag=null,mouse={x:0,y:0},nextId=1;const eps=1e-6,fmt=n=>Number(n.toFixed(2)).toLocaleString('de-DE',{maximumFractionDigits:2});function id(){return nextId++}function point(x,y){return{x:+x,y:+y}}function clone(x){return JSON.parse(JSON.stringify(x))}function saveHistory(){history.push(JSON.stringify({entities,dims,nextId,fixPoint}));if(history.length>80)history.shift()}function undo(){selectedDim=null;filletFirst=null;if(!history.length)return;let a=JSON.parse(history.pop());entities=a.entities;dims=a.dims;normalizeConstraints();fixPoint=a.fixPoint||null;nextId=a.nextId;sel=null;chain=null;refresh()}function toScreen(p){return{x:ox+p.x*scale,y:oy-p.y*scale}}function toWorld(x,y){return point((x-ox)/scale,(oy-y)/scale)}function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}function near(a,b,t=eps){return dist(a,b)<t}function segmentDist(p,a,b){let dx=b.x-a.x,dy=b.y-a.y,d=dx*dx+dy*dy;if(!d)return dist(p,a);let t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/d));return dist(p,{x:a.x+t*dx,y:a.y+t*dy})}function getEntity(id){return entities.find(e=>e.id===id)}function getEndpoints(){let out=[];for(let e of entities){if(e.type==='line'||e.type==='arc'){out.push({p:e.a,eid:e.id,kind:'Endpunkt'},{p:e.b,eid:e.id,kind:'Endpunkt'});if(e.type==='arc')out.push({p:e.c,eid:e.id,kind:'Bogenmittelpunkt'});}else if(e.type==='circle')out.push({p:e.c,eid:e.id,kind:'Mittelpunkt'});}if(chain)out.push({p:chain.last,kind:'Linienzug'});return out}function orthogonal(p){if(!chain||!$('ortho').checked)return p;let a=chain.last,dx=p.x-a.x,dy=p.y-a.y;if(Math.hypot(dx,dy)<1e-8)return p;let threshold=Math.tan(8*Math.PI/180);if(Math.abs(dy)<=Math.abs(dx)*threshold)return point(p.x,a.y);if(Math.abs(dx)<=Math.abs(dy)*threshold)return point(a.x,p.y);return p}function resolveLineSnap(raw){
+ // A constrained intersection outranks an ordinary point snap: preserve
+ // horizontal/vertical guide while snapping to the reference edge.
+ alignmentGuide=null;
+ if(!chain)return snapped(raw);
+ let base=chain.last,tol=Math.max(0.01,Number($('snapPx').value)/scale);
+ let ortho=$('ortho').checked,snapOn=$('snap').checked;
+ let dx=raw.x-base.x,dy=raw.y-base.y;
+ let H=ortho&&(Math.abs(dy)<=Math.max(tol,Math.abs(dx)*Math.tan(8*Math.PI/180)));
+ let V=ortho&&(Math.abs(dx)<=Math.max(tol,Math.abs(dy)*Math.tan(8*Math.PI/180)));
+ // Prefer the axis with the larger displacement in the ambiguous region.
+ if(H&&V){if(Math.abs(dx)>=Math.abs(dy))V=false;else H=false}
+ let candidates=[];
+ function offer(q,kind,axis,guide,score){if(dist(q,base)<eps)return;candidates.push({p:q,kind,axis,guide,score})}
+ if(snapOn){
+  for(let a of getEndpoints()){
+   let q=a.p,d=dist(raw,q);
+   if(d<=tol){
+    // Keep orthogonality even when the exact vertex is slightly off the line.
+    if(H&&Math.abs(q.y-base.y)<=tol)offer(point(q.x,base.y),'H + Fangpunkt','H',q,d-.25*tol);
+    else if(V&&Math.abs(q.x-base.x)<=tol)offer(point(base.x,q.y),'V + Fangpunkt','V',q,d-.25*tol);
+    else offer(clone(q),a.kind,null,q,d);
+   }
+  }
+  for(let e of entities){if(e.type!=='line')continue;
+   let a=e.a,b=e.b,loX=Math.min(a.x,b.x)-eps,hiX=Math.max(a.x,b.x)+eps,loY=Math.min(a.y,b.y)-eps,hiY=Math.max(a.y,b.y)+eps;
+   // Intersection of horizontal drawing guide and a vertical reference edge.
+   if(H&&Math.abs(a.x-b.x)<eps&&base.y>=loY&&base.y<=hiY){let q=point(a.x,base.y),d=dist(raw,q);if(d<=tol*1.6)offer(q,'H + V-Kante','H',q,d-.7*tol)}
+   // Intersection of vertical drawing guide and a horizontal reference edge.
+   if(V&&Math.abs(a.y-b.y)<eps&&base.x>=loX&&base.x<=hiX){let q=point(base.x,a.y),d=dist(raw,q);if(d<=tol*1.6)offer(q,'V + H-Kante','V',q,d-.7*tol)}
+   // Intersect a horizontal/vertical drawing guide with any sloped line.
+   if(H&&Math.abs(b.y-a.y)>eps&&base.y>=loY&&base.y<=hiY){let t=(base.y-a.y)/(b.y-a.y),q=point(a.x+t*(b.x-a.x),base.y),d=dist(raw,q);if(t>=0&&t<=1&&d<=tol*1.3)offer(q,'H + Schnittpunkt','H',q,d-.4*tol)}
+   if(V&&Math.abs(b.x-a.x)>eps&&base.x>=loX&&base.x<=hiX){let t=(base.x-a.x)/(b.x-a.x),q=point(base.x,a.y+t*(b.y-a.y)),d=dist(raw,q);if(t>=0&&t<=1&&d<=tol*1.3)offer(q,'V + Schnittpunkt','V',q,d-.4*tol)}
+  }
+  // Alignment with coordinates from any pre-existing vertex.
+  for(let a of getEndpoints()){let q=a.p;if(near(q,base))continue;
+   if(H&&Math.abs(raw.x-q.x)<=tol)offer(point(q.x,base.y),'H + X-Ausrichtung','H',q,dist(raw,point(q.x,base.y)));
+   if(V&&Math.abs(raw.y-q.y)<=tol)offer(point(base.x,q.y),'V + Y-Ausrichtung','V',q,dist(raw,point(base.x,q.y)));
+  }
+ }
+ if(candidates.length){candidates.sort((a,b)=>a.score-b.score);let best=candidates[0];
+  alignmentGuide={from:best.guide,to:best.p,axis:best.axis,kind:best.kind};return{p:best.p,kind:best.kind,axis:best.axis};}
+ if(H)return{p:point(raw.x,base.y),kind:'H',axis:'H'};
+ if(V)return{p:point(base.x,raw.y),kind:'V',axis:'V'};
+ return snapped(raw);
+}
+function alignPoint(p){return resolveLineSnap(p)}
+function snapped(p){if(!$('snap').checked&&!$('gridSnap').checked)return{p};let best=null,bestD=Infinity;if($('snap').checked)for(let a of getEndpoints()){let d=dist(toScreen(a.p),toScreen(p));if(d<Number($('snapPx').value)&&d<bestD){best=a;bestD=d}}if(best)return{p:clone(best.p),kind:best.kind};if($('gridSnap').checked){let g=Math.max(.1,+$('grid').value||10),q=point(Math.round(p.x/g)*g,Math.round(p.y/g)*g);if(dist(toScreen(q),toScreen(p))<Number($('snapPx').value))return{p:q,kind:'Raster'}}return{p}}function hit(p){let best=null,d=11/scale;for(let e of entities){let t=e.type==='line'?segmentDist(p,e.a,e.b):e.type==='arc'?arcDistance(p,e):Math.min(Math.abs(dist(p,e.c)-e.r),dist(p,e.c));if(t<d){d=t;best=e}}if(best)return best;let circles=entities.filter(e=>e.type==='circle'&&dist(p,e.c)<e.r);return circles.sort((a,b)=>a.r-b.r)[0]||null}function allBounds(){let pts=[];for(let e of entities){if(e.type==='line')pts.push(e.a,e.b);else if(e.type==='arc'){for(let i=0;i<=24;i++)pts.push(arcPoint(e,i/24))}else pts.push(point(e.c.x-e.r,e.c.y-e.r),point(e.c.x+e.r,e.c.y+e.r))}return pts}function fit(){let a=allBounds();if(!a.length){scale=2;ox=c.clientWidth/2;oy=c.clientHeight/2;draw();return}let minx=Math.min(...a.map(p=>p.x)),maxx=Math.max(...a.map(p=>p.x)),miny=Math.min(...a.map(p=>p.y)),maxy=Math.max(...a.map(p=>p.y));scale=Math.min((c.clientWidth-110)/Math.max(30,maxx-minx),(c.clientHeight-110)/Math.max(30,maxy-miny));scale=Math.max(.08,Math.min(20,scale));ox=c.clientWidth/2-(minx+maxx)/2*scale;oy=c.clientHeight/2+(miny+maxy)/2*scale;draw()}function orientation(a,b){return Math.abs(a.y-b.y)<1e-5?'H':Math.abs(a.x-b.x)<1e-5?'V':null}
+function arcPoint(e,t){let a=e.a0+e.sweep*t;return point(e.c.x+e.r*Math.cos(a),e.c.y+e.r*Math.sin(a))}
+function arcDistance(p,e){let best=Infinity,prev=arcPoint(e,0);for(let i=1;i<=32;i++){let next=arcPoint(e,i/32);best=Math.min(best,segmentDist(p,prev,next));prev=next}return best}
+function unit(v){let d=Math.hypot(v.x,v.y);return d>eps?point(v.x/d,v.y/d):null}
+function filletGeometry(e1,e2,r){if(!e1||!e2||e1.type!=='line'||e2.type!=='line')return {error:'Bitte zwei gerade Linien wählen.'};
+ let matches=[];for(let k1 of ['a','b'])for(let k2 of ['a','b'])if(near(e1[k1],e2[k2],.0001))matches.push([k1,k2]);
+ if(matches.length!==1)return{error:'Die Linien müssen einen gemeinsamen Eckpunkt haben.'};
+ let [k1,k2]=matches[0],vertex=clone(e1[k1]),other1=e1[k1==='a'?'b':'a'],other2=e2[k2==='a'?'b':'a'];let u=unit(point(other1.x-vertex.x,other1.y-vertex.y)),v=unit(point(other2.x-vertex.x,other2.y-vertex.y));if(!u||!v)return{error:'Linien zu kurz.'};
+ let dot=Math.max(-1,Math.min(1,u.x*v.x+u.y*v.y)),theta=Math.acos(dot);if(theta<.03||Math.PI-theta<.03)return{error:'Der Eckwinkel ist für eine Abrundung ungeeignet.'};
+ let t=r/Math.tan(theta/2),len1=dist(vertex,other1),len2=dist(vertex,other2);if(t>=Math.min(len1,len2)-1e-5)return{error:'Radius zu groß für die beiden Kanten (maximal '+fmt(Math.min(len1,len2)*Math.tan(theta/2))+' mm).'};
+ let tangent1=point(vertex.x+u.x*t,vertex.y+u.y*t),tangent2=point(vertex.x+v.x*t,vertex.y+v.y*t),bis=unit(point(u.x+v.x,u.y+v.y)),cd=r/Math.sin(theta/2),c=point(vertex.x+bis.x*cd,vertex.y+bis.y*cd),a0=Math.atan2(tangent1.y-c.y,tangent1.x-c.x),a1=Math.atan2(tangent2.y-c.y,tangent2.x-c.x);let sweep=Math.atan2(Math.sin(a1-a0),Math.cos(a1-a0));
+ return{e1,e2,k1,k2,vertex,other1:clone(other1),other2:clone(other2),u,v,r,tangent1,tangent2,c,a0,sweep};}
+// Outer dimensions refer to the original theoretical corners, not the shortened straight segment.
+function virtualLineEnds(e){let a=clone(e.a),b=clone(e.b);for(let arc of entities){if(arc.type!=='arc'||!arc.fillet)continue;let m=arc.fillet;if(m.line1===e.id){if(m.k1==='a')a=clone(m.vertex);else b=clone(m.vertex)}if(m.line2===e.id){if(m.k2==='a')a=clone(m.vertex);else b=clone(m.vertex)}}return {a,b}}
+function overallLength(e){let p=virtualLineEnds(e);return dist(p.a,p.b)}
+function preserveFilletOuterDimensions(lineIds){let converted=0;for(let lineId of new Set(lineIds)){let e=getEntity(lineId);if(!e)continue;let existing=dims.filter(d=>d.eid===lineId&&d.type==='length');let current=dist(e.a,e.b);if(e.lockLength!=null&&!existing.some(d=>d.locked)){existing.push({id:id(),eid:lineId,type:'length',locked:true,target:e.lockLength});dims.push(existing[existing.length-1])}for(let d of existing){d.type='overall';if(d.locked)d.target=d.target??current;converted++}delete e.lockLength;}return converted}
+
+// Keep a fillet dependent on the infinite support lines, not on frozen tangent coordinates.
+function supportIntersection(p,d,q,e){let det=d.x*e.y-d.y*e.x;if(Math.abs(det)<1e-9)return null;let dx=q.x-p.x,dy=q.y-p.y,t=(dx*e.y-dy*e.x)/det;return point(p.x+t*d.x,p.y+t*d.y)}
+function syncFillets(){
+ for(let arc of entities.filter(z=>z.type==='arc'&&z.fillet)){
+  let m=arc.fillet,l1=getEntity(m.line1),l2=getEntity(m.line2);
+  if(!l1||!l2||l1.type!=='line'||l2.type!=='line')return {error:'Bezugskanten einer Abrundung fehlen.'};
+  let k1=m.k1,k2=m.k2,o1=l1[k1==='a'?'b':'a'],o2=l2[k2==='a'?'b':'a'];
+  let u1=point(l1[k1].x-o1.x,l1[k1].y-o1.y),u2=point(l2[k2].x-o2.x,l2[k2].y-o2.y);
+  let vertex=supportIntersection(o1,u1,o2,u2);
+  if(!vertex)return {error:'Die Bezugskanten einer Abrundung sind parallel geworden.'};
+  let a=clone(l1),b=clone(l2);a[k1]=clone(vertex);b[k2]=clone(vertex);
+  let f=filletGeometry(a,b,arc.r);if(f.error)return {error:'Abrundung R'+fmt(arc.r)+': '+f.error};
+  let previous=clone(arc.c);
+  l1[k1]=clone(f.tangent1);l2[k2]=clone(f.tangent2);
+  Object.assign(arc,{c:f.c,a:f.tangent1,b:f.tangent2,a0:f.a0,sweep:f.sweep});m.vertex=clone(vertex);
+  for(let circle of entities.filter(z=>z.type==='circle')){
+   if(circle.centerArcId===arc.id || (!circle.centerArcId&&near(circle.c,previous,.0001))){
+    circle.centerArcId=arc.id;circle.c=clone(f.c);
+   }
+  }
+ }
+ snapDimAnchors();
+ for(let e of entities.filter(z=>z.type==='line')){
+  if(e.constraint==='H'&&Math.abs(e.a.y-e.b.y)>.001)return{error:'Eine horizontale Bedingung würde verletzt.'};
+  if(e.constraint==='V'&&Math.abs(e.a.x-e.b.x)>.001)return{error:'Eine vertikale Bedingung würde verletzt.'};
+  let fixed=lockedLength(e);if(fixed!=null&&Math.abs(dist(e.a,e.b)-fixed)>.01)return{error:'Eine gesperrte Länge würde verändert.'};
+ }
+ for(let d of dims){if(!d.locked)continue;
+  if(d.type==='overall'&&Math.abs(valueOfDim(d)-d.target)>.01)return{error:'Ein festgelegtes Außenmaß würde verändert.'};
+  if(d.type==='offset'&&Math.abs(valueOfDim(d)-d.target)>.01)return{error:'Ein festgelegter Mittelpunktabstand würde verändert.'};
+  if(d.type==='distance'&&d.refa&&d.refb&&Math.abs(valueOfDim(d)-d.target)>.01)return{error:'Ein gesperrter Abstand würde verändert.'};
+  if(d.type==='angle'&&Number.isFinite(d.target)&&Math.abs(((valueOfDim(d)-d.target+540)%360)-180)>.01)return{error:'Ein gesperrter Winkel würde verändert.'};
+ }
+ return {ok:true};
+}
+function syncOrRestore(before,previousDims){let result=syncFillets();if(result.ok)return true;entities=before;dims=previousDims;$('tip').textContent='⚠ Änderung abgelehnt: '+result.error;return false}
+function filletLimit(e1,e2){
+ if(!e1||!e2||e1.type!=='line'||e2.type!=='line')return{error:'Bitte zwei gerade Kanten auswählen.'};
+ let matches=[];
+ for(let k1 of ['a','b'])for(let k2 of ['a','b'])if(near(e1[k1],e2[k2],.0001))matches.push([k1,k2]);
+ if(matches.length!==1)return{error:'Die beiden Kanten müssen einen gemeinsamen Eckpunkt besitzen.'};
+ let [k1,k2]=matches[0],v=e1[k1],p1=e1[k1==='a'?'b':'a'],p2=e2[k2==='a'?'b':'a'];
+ let u=unit(point(p1.x-v.x,p1.y-v.y)),w=unit(point(p2.x-v.x,p2.y-v.y));
+ if(!u||!w)return{error:'Eine Kante ist zu kurz.'};
+ let theta=Math.acos(Math.max(-1,Math.min(1,u.x*w.x+u.y*w.y)));
+ if(theta<.03||Math.PI-theta<.03)return{error:'Der Winkel zwischen den Kanten ist für eine Abrundung ungeeignet.'};
+ let maxRadius=Math.min(dist(v,p1),dist(v,p2))*Math.tan(theta/2);
+ if(!(maxRadius>0.0001))return{error:'Die Kanten sind für eine Abrundung zu kurz.'};
+ return{maxRadius,theta};
+}
+function startFillet(e1,e2){
+ const limit=filletLimit(e1,e2);
+ if(limit.error){alert(limit.error);return false}
+ // The tangency points must stay strictly inside both straight segments;
+ // equal-to-maximum requires removing a zero-length segment and rewiring topology.
+ const safeMax=limit.maxRadius-Math.max(.00001,limit.maxRadius*1e-7);
+ if(!(safeMax>0)){alert('Für diese kurzen Kanten ist keine sichere Abrundung möglich.');return false}
+ const proposed=Math.min(5,safeMax*.6);
+ let defaultValue=String(Number(proposed.toFixed(3)));
+ let problem='';
+ for(let attempt=0;attempt<12;attempt++){
+   let message=(problem?problem+'\n\n':'')+'Abrundungsradius R in mm eingeben.\nGeometrisch maximal '+fmt(limit.maxRadius)+' mm.\nDer Radius muss etwas kleiner sein, damit kein Null-Längen-Segment entsteht.\nAbbrechen lässt die Zeichnung unverändert.';
+   let entry=prompt(message,defaultValue);
+   if(entry===null)return false;
+   let r=Number(entry.trim().replace(',','.'));
+   if(!Number.isFinite(r)||r<=0){problem='Bitte einen positiven Radius eingeben.';continue}
+   defaultValue=entry;
+   if(r>=safeMax){problem='R '+fmt(r)+' mm ist zu groß. Bitte einen Radius kleiner als '+fmt(limit.maxRadius)+' mm wählen (z. B. '+fmt(Number((safeMax*.95).toFixed(3)))+' mm).';continue}
+   let f=filletGeometry(e1,e2,r);
+   if(f.error){problem=f.error;continue}
+   saveHistory();
+   let converted=preserveFilletOuterDimensions([e1.id,e2.id]);
+   e1[f.k1]=f.tangent1;e2[f.k2]=f.tangent2;
+   let arc={id:id(),type:'arc',c:f.c,r,a:f.tangent1,b:f.tangent2,a0:f.a0,sweep:f.sweep,fillet:{line1:e1.id,line2:e2.id,k1:f.k1,k2:f.k2,vertex:f.vertex}};
+   entities.push(arc);dims.push({id:id(),type:'fillet',eid:arc.id,locked:true,target:r});
+   $('filletRadius').value=r;
+   $('tip').textContent=converted?'Abrundung erstellt. Außenmaße bleiben gespeichert.':'Abrundung erstellt';
+   return true;
+ }
+ alert('Eingabe abgebrochen. Die Kontur wurde nicht verändert.');return false;
+}
+function changeFillet(d,r){let arc=getEntity(d.eid);if(!arc||arc.type!=='arc'||!arc.fillet)return false;let meta=arc.fillet,l1=getEntity(meta.line1),l2=getEntity(meta.line2);if(!l1||!l2){alert('Bezugskanten der Abrundung fehlen.');return false}
+ let a=clone(l1),b=clone(l2);a[meta.k1]=clone(meta.vertex);b[meta.k2]=clone(meta.vertex);let f=filletGeometry(a,b,r);if(f.error){alert(f.error);return false}
+ let original=clone(entities),originalDims=clone(dims);saveHistory();l1[f.k1]=f.tangent1;l2[f.k2]=f.tangent2;Object.assign(arc,{c:f.c,r,a:f.tangent1,b:f.tangent2,a0:f.a0,sweep:f.sweep});d.target=r;d.locked=true;let synced=syncOrRestore(original,originalDims);if(!synced){history.pop();refresh();return false;}$('filletRadius').value=r;$('tip').textContent='Abrundungsradius geändert. Außenmaße erhalten.';refresh();return true}
+function removeDimension(){if(selectedDim==null)return false;let d=dims.find(x=>x.id===selectedDim);if(!d){selectedDim=null;return false}saveHistory();if(d.type==='length'||d.type==='overall'){let e=getEntity(d.eid);if(e&&e.type==='line')delete e.lockLength}dims=dims.filter(x=>x.id!==selectedDim);selectedDim=null;refresh();return true}
+function removeSelection(){if(removeDimension())return;if(sel==null)return;saveHistory();let e=getEntity(sel);if(e?.type==='arc'&&e.fillet){let m=e.fillet,l1=getEntity(m.line1),l2=getEntity(m.line2);if(l1)l1[m.k1]=clone(m.vertex);if(l2)l2[m.k2]=clone(m.vertex)}entities=entities.filter(e=>e.id!==sel);dims=dims.filter(d=>d.eid!==sel&&d.lineId!==sel);sel=null;refresh()}
+function line(a,b){if(near(a,b))return false;entities.push({id:id(),type:'line',a:clone(a),b:clone(b),constraint:orientation(a,b)});return true}
+function normalizeConstraints(){for(let e of entities)if(e.type==='line'&&e.constraint===undefined)e.constraint=orientation(e.a,e.b)}
+// Move a shared vertex, propagate its position to every attached segment, and
+// preserve H/V constraints. The fixed vertex is the user's edited point.
+function constrainedMove(oldP,newP){
+ let vertices=[];for(let e of entities)if(e.type==='line')for(let k of ['a','b']){let v=vertices.find(v=>near(v.p,e[k]));if(!v){v={p:clone(e[k]),refs:[]};vertices.push(v)}v.refs.push([e,k])}
+ let seed=vertices.find(v=>near(v.p,oldP));if(!seed)return false;
+ seed.p=clone(newP);
+ // Solve x and y separately: vertical lines share x, horizontal lines share y.
+ // A changed coordinate propagates through its entire connected constraint group.
+ for(let axis of ['x','y']){
+  let visited=new Set([seed]),queue=[seed];
+  while(queue.length){let v=queue.shift();for(let [e,k] of v.refs){if((axis==='x'&&e.constraint!=='V')||(axis==='y'&&e.constraint!=='H'))continue;
+   let other=vertices.find(u=>u.refs.some(r=>r[0]===e&&r[1]!==k));
+   if(other&&!visited.has(other)){other.p[axis]=seed.p[axis];visited.add(other);queue.push(other)}
+  }}
+ }
+ for(let v of vertices)for(let [e,k] of v.refs)e[k]=clone(v.p);
+ return true
+}
+// Parametric dimension state. Dimensions edited by the user become driving constraints.
+function lockedLength(e){let d=dims.find(d=>d.type==='length'&&d.eid===e.id&&d.locked);return e.lockLength??(d?d.target:null)}
+function valueOfDim(d){let e=getEntity(d.eid);if(d.type==='offset'){let l=getEntity(d.lineId);if(!e||!l)return NaN;let vx=l.b.x-l.a.x,vy=l.b.y-l.a.y,L=Math.hypot(vx,vy)||1;return ((e.c.x-l.a.x)*(-vy)+(e.c.y-l.a.y)*vx)/L}if(d.type==='distance')return Math.abs((d.axis==='h'?d.b.x-d.a.x:d.b.y-d.a.y));if(!e)return 0;if(d.type==='fillet')return e.r;if(d.type==='overall')return overallLength(e);if(d.type==='length')return dist(e.a,e.b);if(d.type==='angle')return (Math.atan2(e.b.y-e.a.y,e.b.x-e.a.x)*180/Math.PI+360)%360;if(d.type==='radius')return e.r;return e.r*2}
+function snapDimAnchors(){for(let d of dims)if(d.type==='distance'){for(let k of ['a','b']){if(!d['ref'+k])continue;let o=d['ref'+k],e=getEntity(o.eid);if(e&&e.type==='line')d[k]=clone(e[o.k]);else if(e&&e.type==='circle')d[k]=clone(e.c)}}}
+// Vertex solver uses shared endpoints and repeatedly projects onto H/V, fixed length,
+// and driving horizontal/vertical distances. Drag target is prioritized but only
+// accepted if every locked geometric constraint can be met within tolerance.
+function solveDrag(original, movedId, endpoint, target){
+ const es=clone(original), vs=[];function vertex(p){let v=vs.find(v=>near(v.p,p,1e-5));if(!v){v={p:clone(p),initial:clone(p),refs:[]};vs.push(v)}return v}
+ for(let e of es)if(e.type==='line')for(let k of ['a','b'])vertex(e[k]).refs.push({id:e.id,k});
+ let lineVerts=new Map();for(let e of es)if(e.type==='line')lineVerts.set(e.id,[vs.find(v=>v.refs.some(r=>r.id===e.id&&r.k==='a')),vs.find(v=>v.refs.some(r=>r.id===e.id&&r.k==='b'))]);
+ let moving=lineVerts.get(movedId)?.[endpoint==='a'?0:1];if(!moving)return null;
+ let fixed=fixPoint?vs.find(v=>near(v.initial,fixPoint,1e-5)):null;
+ if(fixed===moving&&dist(target,fixed.p)>1e-6)return null;
+ const px=(v)=>v===moving?target.x:v.p.x,py=v=>v===moving?target.y:v.p.y;
+ moving.p=clone(target);let edges=[];for(let e of es)if(e.type==='line'){let [a,b]=lineVerts.get(e.id),actual=original.find(x=>x.id===e.id);edges.push({a,b,c:e.constraint,len:lockedLength(actual)})}
+ const set=(v,axis,n)=>{if(v===moving||v===fixed)return false;v.p[axis]=n;return true};
+ // Give stationary neighbors priority; otherwise the driven vertex may be projected onto a valid locus.
+ for(let i=0;i<140;i++){
+   for(let z of edges){let {a,b,c,len}=z;
+     if(c==='H'){let av=py(a),bv=py(b);if(a===moving||a===fixed)set(b,'y',av);else if(b===moving||b===fixed)set(a,'y',bv);else{let mid=(av+bv)/2;set(a,'y',mid);set(b,'y',mid)}}
+     if(c==='V'){let av=px(a),bv=px(b);if(a===moving||a===fixed)set(b,'x',av);else if(b===moving||b===fixed)set(a,'x',bv);else{let mid=(av+bv)/2;set(a,'x',mid);set(b,'x',mid)}}
+     if(len!=null&&len>0){let dx=px(b)-px(a),dy=py(b)-py(a),D=Math.hypot(dx,dy);if(D<1e-8)continue;let err=(D-len)/D;
+       // If line is H/V, length controls only its free coordinate, never its constrained axis.
+       if(c==='H'){let direction=Math.sign(dx)||1,desired=direction*len;if(a===moving||a===fixed)set(b,'x',px(a)+desired);else if(b===moving||b===fixed)set(a,'x',px(b)-desired);else{let mid=(px(a)+px(b))/2;set(a,'x',mid-desired/2);set(b,'x',mid+desired/2)}}
+       else if(c==='V'){let direction=Math.sign(dy)||1,desired=direction*len;if(a===moving||a===fixed)set(b,'y',py(a)+desired);else if(b===moving||b===fixed)set(a,'y',py(b)-desired);else{let mid=(py(a)+py(b))/2;set(a,'y',mid-desired/2);set(b,'y',mid+desired/2)}}
+       else {let ca= a===moving||a===fixed?0:b===moving||b===fixed?1:.5,cb=1-ca;if(ca){set(a,'x',px(a)+dx*err*ca);set(a,'y',py(a)+dy*err*ca)}if(cb){set(b,'x',px(b)-dx*err*cb);set(b,'y',py(b)-dy*err*cb)}}
+     }
+   }
+   for(let d of dims)if(d.locked&&d.type==='distance'&&d.refa&&d.refb){let a=vs.find(v=>v.refs.some(r=>r.id===d.refa.eid&&r.k===d.refa.k)),b=vs.find(v=>v.refs.some(r=>r.id===d.refb.eid&&r.k===d.refb.k));if(!a||!b)continue;let axis=d.axis==='h'?'x':'y',signed=(d.sign||1)*d.target;if(a===moving||a===fixed)set(b,axis,a.p[axis]+signed);else if(b===moving||b===fixed)set(a,axis,b.p[axis]-signed);else{let err=(b.p[axis]-a.p[axis]-signed)/2;set(a,axis,a.p[axis]+err);set(b,axis,b.p[axis]-err)}}
+   moving.p=clone(target);if(fixed)fixed.p=clone(fixed.initial);
+ }
+ for(let z of edges){let a=z.a.p,b=z.b.p;if(z.c==='H'&&Math.abs(a.y-b.y)>0.001)return null;if(z.c==='V'&&Math.abs(a.x-b.x)>0.001)return null;if(z.len!=null&&Math.abs(dist(a,b)-z.len)>.01)return null}
+ for(let d of dims)if(d.locked&&d.type==='distance'&&d.refa&&d.refb){let a=vs.find(v=>v.refs.some(r=>r.id===d.refa.eid&&r.k===d.refa.k)),b=vs.find(v=>v.refs.some(r=>r.id===d.refb.eid&&r.k===d.refb.k));if(a&&b&&Math.abs((b.p[d.axis==='h'?'x':'y']-a.p[d.axis==='h'?'x':'y'])-(d.sign||1)*d.target)>.01)return null}
+ for(let v of vs)for(let r of v.refs)es.find(e=>e.id===r.id)[r.k]=clone(v.p);
+ return es;
+}
+function endpointRef(p){for(let e of entities)if(e.type==='line')for(let k of ['a','b'])if(near(e[k],p,Math.max(.001,8/scale)))return {eid:e.id,k};return null}
+function applyCircleOffsets(circleId){let circle=getEntity(circleId);if(!circle||circle.type!=='circle')return;for(let d of dims)if(d.type==='offset'&&d.locked&&d.eid===circleId){let line=getEntity(d.lineId);if(!line)continue;let dx=line.b.x-line.a.x,dy=line.b.y-line.a.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,t=((circle.c.x-line.a.x)*dx+(circle.c.y-line.a.y)*dy)/L;circle.c=point(line.a.x+dx/L*t+nx*d.target,line.a.y+dy/L*t+ny*d.target)}}
+function drawLine(a,b){let x=toScreen(a),y=toScreen(b);ctx.beginPath();ctx.moveTo(x.x,x.y);ctx.lineTo(y.x,y.y);ctx.stroke()}function draw(){let w=c.clientWidth,h=c.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);let g=Math.max(.1,+$('grid').value||10),pix=g*scale;if(pix>10&&pix<150){let origin=toScreen(point(0,0));ctx.strokeStyle='#e6eee9';ctx.lineWidth=1;ctx.beginPath();for(let x=((origin.x%pix)+pix)%pix;x<w;x+=pix){ctx.moveTo(x,0);ctx.lineTo(x,h)}for(let y=((origin.y%pix)+pix)%pix;y<h;y+=pix){ctx.moveTo(0,y);ctx.lineTo(w,y)}ctx.stroke()}ctx.strokeStyle='#b9ccc3';ctx.lineWidth=1;drawLine(point(-ox/scale,0),point((w-ox)/scale,0));drawLine(point(0,(oy-h)/scale),point(0,oy/scale));for(let e of entities){let highlighted=sel===e.id||(tool==='fillet'&&filletFirst===e.id);ctx.strokeStyle=highlighted?'#ef8a29':'#16836a';ctx.lineWidth=highlighted?3:2;ctx.beginPath();if(e.type==='line'){let a=toScreen(e.a),b=toScreen(e.b);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}else if(e.type==='arc'){let p=toScreen(arcPoint(e,0));ctx.moveTo(p.x,p.y);for(let i=1;i<=40;i++){let q=toScreen(arcPoint(e,i/40));ctx.lineTo(q.x,q.y)}}else{let p=toScreen(e.c);ctx.arc(p.x,p.y,e.r*scale,0,Math.PI*2)}ctx.stroke();if(e.type==='line'&&e.constraint){let a=toScreen(e.a),b=toScreen(e.b);ctx.save();ctx.fillStyle='#137963';ctx.font='bold 13px system-ui';ctx.fillText(e.constraint,(a.x+b.x)/2+9,(a.y+b.y)/2-9);ctx.restore()}}for(let a of getEndpoints()){let p=toScreen(a.p);if(a.kind==='Bogenmittelpunkt'){ctx.save();ctx.strokeStyle='#e9a232';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(p.x-7,p.y);ctx.lineTo(p.x+7,p.y);ctx.moveTo(p.x,p.y-7);ctx.lineTo(p.x,p.y+7);ctx.stroke();ctx.strokeRect(p.x-3,p.y-3,6,6);ctx.restore()}else{ctx.fillStyle='#217fbc';ctx.fillRect(p.x-3,p.y-3,6,6)}}if(centerDimCircle!==null&&tool==='dim'){
+ let focus=getEntity(centerDimCircle);if(focus){let cp=toScreen(focus.c);ctx.save();ctx.strokeStyle='#b37417';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cp.x,cp.y,10,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#b37417';ctx.font='bold 12px system-ui';ctx.fillText('1 ✓ Mittelpunkt',cp.x+14,cp.y-14);ctx.restore();}
+ for(let ref of entities){if(ref.type!=='line'||!['H','V'].includes(ref.constraint))continue;let a=toScreen(ref.a),b=toScreen(ref.b);ctx.save();ctx.strokeStyle='#b37417';ctx.lineWidth=1.5;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();}
+ }if(fixPoint){let p=toScreen(fixPoint);ctx.fillStyle='#d83f55';ctx.font='bold 20px system-ui';ctx.fillText('📌',p.x+6,p.y-6)}if(alignmentGuide&&chain){let a=toScreen(alignmentGuide.from),b=toScreen(alignmentGuide.to);ctx.save();ctx.strokeStyle='#a44bd1';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#a44bd1';ctx.beginPath();ctx.arc(a.x,a.y,4,0,Math.PI*2);ctx.fill();ctx.restore()}if(chain){let p=toScreen(chain.last),q=toScreen(hover?.p||mouse);ctx.strokeStyle='#d18c26';ctx.lineWidth=1.5;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.setLineDash([]);if(hover?.axis){let mid={x:(p.x+q.x)/2,y:(p.y+q.y)/2};ctx.save();ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillStyle='#137963';ctx.fillText(hover.axis,mid.x+12,mid.y-12);if(hover.kind.includes('+')){ctx.fillStyle='#a44bd1';ctx.fillText(hover.kind.includes('V-Kante')?'V':hover.kind.includes('H-Kante')?'H':'⊥',q.x+14,q.y-12)}ctx.restore()}}if(first&&(tool==='rect'||tool==='circle')){let a=toScreen(first),b=toScreen(hover?.p||mouse);ctx.save();ctx.strokeStyle='#d18c26';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();if(tool==='rect')ctx.rect(Math.min(a.x,b.x),Math.min(a.y,b.y),Math.abs(a.x-b.x),Math.abs(a.y-b.y));else ctx.arc(a.x,a.y,Math.hypot(a.x-b.x,a.y-b.y),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore()}if(dimFirst){let p=toScreen(dimFirst);ctx.fillStyle='#d18c26';ctx.beginPath();ctx.arc(p.x,p.y,5,0,7);ctx.fill()}if(hover?.kind){let p=toScreen(hover.p);ctx.strokeStyle='#cb8c15';ctx.lineWidth=2;ctx.strokeRect(p.x-7,p.y-7,14,14)}dimHitboxes=[];if($('showDims').checked)for(let d of dims)drawDim(d);$('zoom').textContent='Zoom: '+fmt(scale*50)+'%'}function arrow(x,y,angle){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-9*Math.cos(angle-.45),y-9*Math.sin(angle-.45));ctx.moveTo(x,y);ctx.lineTo(x-9*Math.cos(angle+.45),y-9*Math.sin(angle+.45));ctx.stroke()}function outlineCenter(){let ls=entities.filter(e=>e.type==='line');if(!ls.length)return point(0,0);let p=ls.flatMap(e=>[e.a,e.b]);return point(p.reduce((t,z)=>t+z.x,0)/p.length,p.reduce((t,z)=>t+z.y,0)/p.length)}
+// Dimension placement has one degree of freedom: perpendicular to a straight
+// measurement line. Radial leaders slide on their own ray without rotating.
+function dimensionDragAxis(d){
+ let e=getEntity(d.eid);
+ if(d.type==='distance')return d.axis==='h'?{x:0,y:1}:{x:1,y:0};
+ if(d.type==='offset'){
+  let l=getEntity(d.lineId);
+  if(l?.type==='line'){
+   let a=toScreen(l.a),b=toScreen(l.b),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;
+   return {x:dx/L,y:dy/L}; // offset witness line stays normal to its reference edge
+  }
+ }
+ if(e?.type==='line'){
+  let ends=d.type==='overall'?virtualLineEnds(e):e;
+  let a=toScreen(ends.a),b=toScreen(ends.b),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;
+  return {x:-dy/L,y:dx/L};
+ }
+ if(e?.type==='circle'){
+  let a=toScreen(e.c),b=toScreen(outlineCenter()),dx=a.x-b.x,dy=a.y-b.y,L=Math.hypot(dx,dy)||1;
+  return {x:dx/L,y:dy/L};
+ }
+ if(e?.type==='arc'&&d.type==='fillet'){
+  let a=toScreen(e.c),b=toScreen(arcPoint(e,.5)),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;
+  return {x:dx/L,y:dy/L};
+ }
+ return {x:0,y:1};
+}
+function drawDim(d){
+ let e=getEntity(d.eid);ctx.save();ctx.lineWidth=1;ctx.strokeStyle='#ae6717';ctx.fillStyle='#8c5212';ctx.font='12px system-ui';
+ let text='',pos=null,stored=d.labelOffset||{x:0,y:0},axis=dimensionDragAxis(d),amount=(stored.x||0)*axis.x+(stored.y||0)*axis.y,off={x:amount*axis.x,y:amount*axis.y};
+ const q=(p)=>({x:p.x+(off.x||0),y:p.y+(off.y||0)});
+ const stroke=(a,b)=>{ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()};
+ const ext=(anchor,end)=>{let dx=end.x-anchor.x,dy=end.y-anchor.y,l=Math.hypot(dx,dy)||1;stroke({x:anchor.x+dx/l*4,y:anchor.y+dy/l*4},{x:end.x+dx/l*6,y:end.y+dy/l*6})};
+ if(d.type==='offset'){
+   let l=getEntity(d.lineId);
+   if(e?.type==='circle'&&l){
+     let cc=toScreen(e.c),vx=l.b.x-l.a.x,vy=l.b.y-l.a.y,L=Math.hypot(vx,vy)||1,nx=-vy/L,ny=vx/L,actual=valueOfDim(d),base=toScreen(point(e.c.x-nx*actual,e.c.y-ny*actual));
+     // The witness line follows the moved label, while its endpoints still reference real geometry.
+     let from=q(cc),to=q(base);ext(cc,from);ext(base,to);stroke(from,to);
+     pos={x:(from.x+to.x)/2+20,y:(from.y+to.y)/2-12};text=(l.constraint==='H'?'↕ ':'↔ ')+fmt(Math.abs(actual))+' mm';
+   }
+ }else if(d.type==='distance'&&d.a&&d.b){
+   let a=toScreen(d.a),b=toScreen(d.b),depth=25;
+   if(d.axis==='h'){
+     let y=Math.min(a.y,b.y)-depth+(off.y||0),shiftX=0;
+     let p1={x:a.x+shiftX,y},p2={x:b.x+shiftX,y};ext(a,p1);ext(b,p2);stroke(p1,p2);
+     pos={x:(p1.x+p2.x)/2,y:y-6};text='↔ '+fmt(Math.abs(d.b.x-d.a.x));
+   }else{
+     let x=Math.max(a.x,b.x)+depth+(off.x||0),shiftY=0;
+     let p1={x,y:a.y+shiftY},p2={x,y:b.y+shiftY};ext(a,p1);ext(b,p2);stroke(p1,p2);
+     pos={x:x+7,y:(p1.y+p2.y)/2};text='↕ '+fmt(Math.abs(d.b.y-d.a.y));
+   }
+ }else if(e?.type==='line'){
+   let ends=d.type==='overall'?virtualLineEnds(e):e;
+   let a=toScreen(ends.a),b=toScreen(ends.b),dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
+   let mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2},center=toScreen(outlineCenter());
+   if((mid.x-center.x)*nx+(mid.y-center.y)*ny<0){nx=-nx;ny=-ny}
+   let distanceFromLine=d.type==='angle'?69:42;
+   let p1=q({x:a.x+nx*distanceFromLine,y:a.y+ny*distanceFromLine});
+   let p2=q({x:b.x+nx*distanceFromLine,y:b.y+ny*distanceFromLine});
+   ext(a,p1);ext(b,p2);stroke(p1,p2);
+   pos={x:(p1.x+p2.x)/2+nx*15,y:(p1.y+p2.y)/2+ny*15};
+   text=d.type==='angle'?fmt((Math.atan2(e.b.y-e.a.y,e.b.x-e.a.x)*180/Math.PI+360)%360)+'°':(d.type==='overall'?'Außen ':'')+fmt(d.type==='overall'?overallLength(e):dist(e.a,e.b))+' mm';
+ }else if(e?.type==='circle'){
+   let cp=toScreen(e.c),center=toScreen(outlineCenter()),dx=cp.x-center.x,dy=cp.y-center.y,ln=Math.hypot(dx,dy)||1;
+   let nominal={x:cp.x+dx/ln*(e.r*scale+27),y:cp.y+dy/ln*(e.r*scale+27)};
+   pos=q(nominal);stroke(cp,pos);
+   text=(d.type==='radius'?'R ':'Ø ')+fmt(e.r*(d.type==='radius'?1:2));
+ }
+ if(d.type==='fillet'&&e?.type==='arc'){
+   let p=toScreen(arcPoint(e,.5)),center=toScreen(e.c),nominal={x:p.x+(p.x-center.x)*.35,y:p.y+(p.y-center.y)*.35-9};
+   pos=q(nominal);stroke(p,pos);text='R '+fmt(e.r)+' mm';
+ }
+ if(e?.constraint&&d.type==='angle'){ctx.restore();return}
+ if(d.locked)text+=' 🔒';
+ if(pos){ctx.textAlign='center';let w=Math.max(34,ctx.measureText(text).width+14),h=22;
+   if(selectedDim===d.id){ctx.fillStyle='#db7a1c';ctx.fillRect(pos.x-w/2,pos.y-16,w,21);ctx.strokeStyle='#b36b1a';ctx.strokeRect(pos.x-w/2,pos.y-16,w,21);ctx.fillStyle='#ffffff'}
+   ctx.fillText(text,pos.x,pos.y);dimHitboxes.push({id:d.id,x:pos.x,y:pos.y-6,w,h});
+ }
+ ctx.restore()
+}
+function resize(){let dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(!ox&&!oy){ox=w/2;oy=h/2}draw()}function refresh(){renderEditor();renderDims();validate();draw()}const TOOL_HELP={
+select:['↖ Auswählen','Klicke ein Element oder einen Maßwert. Halte die Maustaste gedrückt, um frei bewegliche Geometrie oder die Position einer Bemaßung zu verändern.','Einmal klicken = markieren · Doppelklick auf Maß = Wert ändern · Entf = markiertes Objekt löschen'],
+line:['╱ Linienzug','Klicke auf den Startpunkt und dann nacheinander auf weitere Eckpunkte. Horizontale und vertikale Linien werden automatisch ausgerichtet.','Schließe die Kontur, indem du den Startpunkt erneut anklickst. Esc beendet das Werkzeug.'],
+rect:['▭ Rechteck','Klicke die erste Ecke, bewege die Maus zur gegenüberliegenden Ecke und klicke erneut.','Rechteck wird beim Aufziehen als Vorschau gezeigt; danach wird Auswählen aktiviert.'],
+circle:['◯ Kreis','Klicke auf den gewünschten Mittelpunkt. Bewege die Maus nach außen und klicke erneut.','Ein Bogenmittelpunkt ist ein exakter Fangpunkt. Durchmesser später mit Bemaßung setzen.'],
+dim:['↔ Bemaßung','Kreisrand = Durchmesser. Kreismittelpunkt = Abstand zu einer waagerechten oder senkrechten Bezugskante. Linie = Länge bzw. Außenmaß.','Wähle den Bezug wie angezeigt. Im Auswahlmodus: Maß doppelklicken zum Ändern, Entf zum Lösen.'],
+fillet:['◠ Abrunden','Klicke die erste gerade Kante an und danach die angrenzende zweite Kante. Dann kannst du den vorgeschlagenen Radius ändern.','Die Rundung wird als echter Kreisbogen exportiert. Maße und Konturschluss danach prüfen.'],
+pan:['✋ Ansicht verschieben','Halte die Maustaste gedrückt und ziehe die gesamte Zeichenansicht. Die Geometrie selbst ändert sich dabei nicht.','Mit dem Mausrad zoomen · Alles anzeigen setzt die Ansicht zurück.']};
+function updateGuide(title,description,footer){const root=$('guide');if(!root)return;root.querySelector('.guide-title').textContent=title;$('guideText').textContent=description;$('guideStep').textContent=footer||'';}
+function guideTool(t){const [title,description,footer]=TOOL_HELP[t]||TOOL_HELP.select;updateGuide(title,description,footer)}
+function setTool(t){filletFirst=null;selectedDim=null;alignmentGuide=null;centerDimCircle=null;tool=t;chain=null;first=null;dimFirst=null;sel=null;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));document.querySelectorAll('[data-mtool]').forEach(b=>b.classList.toggle('active',b.dataset.mtool===t));guideTool(t);$('tip').textContent={select:'Klicken: auswählen · Maß ziehen: senkrecht zur Maßlinie verschieben · Doppelklick auf Maß: bearbeiten',line:'Startpunkt anklicken · weitere Punkte setzen · Fangpunkte verbinden exakt',rect:'Erste Ecke anklicken · gegenüberliegende Ecke anklicken',circle:'Mittelpunkt anklicken · Radius durch zweiten Klick festlegen',dim:'Kreisrand = Durchmesser Ø · Mittelpunkt = Abstand zu horizontaler/vertikaler Kante',pan:'Ziehen, um die Ansicht zu verschieben',fillet:'Abrunden: erste Kante anklicken, dann angrenzende zweite Kante'}[t];refresh()}let first=null;function addSegment(a,b){saveHistory();line(a,b);refresh()}function filletHit(p,excludeId=null){
+ // Select strictly by screen-space proximity to the line, not by endpoint snap.
+ // At a shared corner, prefer a different adjoining line after the first selection.
+ let options=[];
+ for(let e of entities){if(e.type!=='line')continue;
+  let d=segmentDist(p,e.a,e.b)*scale;
+  if(d<=Math.max(12,Number($('snapPx').value)||12))options.push({e,d});
+ }
+ options.sort((a,b)=>a.d-b.d);
+ if(excludeId!=null){
+  let chosen=getEntity(excludeId);
+  let adjoining=options.find(o=>o.e.id!==excludeId&&chosen&&
+    ['a','b'].some(k=>['a','b'].some(j=>near(chosen[k],o.e[j],.0001))));
+  if(adjoining)return adjoining.e;
+ }
+ return options[0]?.e||null;
+}
+function clickAt(p){if(pinMode){let ref=endpointRef(p);pinMode=false;if(!ref){alert('Bitte einen vorhandenen Endpunkt anklicken.');return}let e=getEntity(ref.eid);saveHistory();fixPoint=clone(e[ref.k]);$('pinInfo').textContent='📌 Fixiert: X '+fmt(fixPoint.x)+' / Y '+fmt(fixPoint.y);setTool('select');return}if(refMode){let e=hit(p);if(e?.type==='line'){refLineId=e.id;refMode=false;$('circleRef').textContent='Referenzlinie #'+e.id+' gewählt';setTool('select')}else alert('Bitte eine gerade Linie anklicken.');return}if(tool==='fillet'){
+ let e=filletHit(p,filletFirst);
+ if(!e){$('tip').textContent='Keine Linie getroffen. Bitte die zweite Kante etwas abseits der Ecke anklicken.';updateGuide('◠ Kante auswählen','Kein gerades Liniensegment getroffen. Klicke ein Stück entfernt von der Ecke auf eine Kante.','Erste Kante bleibt markiert.');return}
+ if(filletFirst===null){filletFirst=e.id;$('tip').textContent='✓ Erste Kante markiert (orange). Jetzt zweite Kante anklicken.';updateGuide('◠ Abrunden · Schritt 2 von 3','Erste Kante ist orange markiert. Klicke jetzt auf die zweite angrenzende gerade Kante.','Danach erscheint die Radiuseingabe.');draw();return}
+ if(filletFirst===e.id){$('tip').textContent='Die erste Kante ist bereits gewählt. Bitte die angrenzende andere Kante anklicken.';return}
+ let one=getEntity(filletFirst);filletFirst=null;
+ if(startFillet(one,e)){setTool('select');$('tip').textContent='✓ Abrundung erstellt. R-Maß per Doppelklick ändern.';refresh()}
+ else{$('tip').textContent='Abrundung nicht möglich. Andere zwei zusammenhängende Kanten wählen.';refresh()}
+ return
+}if(tool==='select'){let q=toScreen(p),dh=hitDim(q.x,q.y);if(dh){selectedDim=dh.id;sel=null;$('tip').textContent='Bemaßung ausgewählt (orange) · Entf = lösen · Doppelklick = ändern';refresh();return}selectedDim=null;sel=hit(p)?.id||null;refresh();return}if(tool==='line'){let sp=chain?resolveLineSnap(p):snapped(p),q=sp.p;if(!chain){chain={start:clone(q),last:clone(q)};draw();return}if(near(q,chain.last))return;addSegment(chain.last,q);chain.last=clone(q);if(near(q,chain.start)){setTool('select');$('tip').textContent='Kontur geschlossen ✓'}return}if(tool==='rect'){let q=snapped(p).p;if(!first){first=q;draw();return}let a=first;first=null;if(Math.abs(a.x-q.x)<eps||Math.abs(a.y-q.y)<eps)return;saveHistory();let b=point(q.x,a.y),d=point(a.x,q.y);line(a,b);line(b,q);line(q,d);line(d,a);setTool('select');return}if(tool==='circle'){let snap=snapped(p),q=snap.p;if(!first){first=clone(q);if(snap.kind==='Bogenmittelpunkt')$('tip').textContent='✓ Bogenmittelpunkt gefangen. Jetzt Kreisradius mit der Maus festlegen.';draw();return}let r=dist(q,first);if(r>eps){saveHistory();let linked=entities.find(e=>e.type==='arc'&&near(e.c,first,.0001));entities.push({id:id(),type:'circle',c:first,r,...(linked?{centerArcId:linked.id}:{})});first=null;setTool('select')}return}if(tool==='dim'){
+ if(centerDimCircle!==null){let circle=getEntity(centerDimCircle);
+  let edge=entities.filter(e=>e.type==='line'&&!!e.constraint&&['H','V'].includes(e.constraint)).map(e=>({e,ds:segmentDist(p,e.a,e.b)})).sort((a,b)=>a.ds-b.ds)[0];
+  edge=edge&&edge.ds<=14/scale?edge.e:null;
+  if(!edge||!circle){$('tip').textContent='Schritt 2/2: Waagerechte Kante = vertikaler Abstand; senkrechte Kante = horizontaler Abstand. Bitte gerade Kante anklicken (Esc = abbrechen).';return}
+  let vx=edge.b.x-edge.a.x,vy=edge.b.y-edge.a.y,L=Math.hypot(vx,vy);if(L<eps)return;
+  let existing=((circle.c.x-edge.a.x)*(-vy)+(circle.c.y-edge.a.y)*vx)/L;
+  let axisName=edge.constraint==='H'?'VERTIKALEN':'HORIZONTALEN';
+  let input=prompt('Schritt 2/2 · Abstand des Kreismittelpunkts in der '+axisName+' zur gewählten Kante (mm):',String(Number(Math.abs(existing).toFixed(3))));
+  if(input===null){setTool('select');return}let distanceValue=Number(input.replace(',','.'));if(!Number.isFinite(distanceValue)||distanceValue<0){alert('Bitte einen gültigen Abstand ab 0 mm eingeben.');return}let amount=(existing<0?-1:1)*distanceValue;
+  if(circle.centerArcId){alert('Dieser Kreis ist konzentrisch mit einer Abrundung gekoppelt. Sein Mittelpunkt kann nicht unabhängig bemaßt werden.');setTool('select');return}
+  let before=clone(entities),beforeDims=clone(dims),beforeFix=clone(fixPoint);
+  let nx=-vy/L,ny=vx/L;circle.c.x+=nx*(amount-existing);circle.c.y+=ny*(amount-existing);
+  dims=dims.filter(d=>!(d.type==='offset'&&d.eid===circle.id&&d.lineId===edge.id));
+  dims.push({id:id(),type:'offset',eid:circle.id,lineId:edge.id,target:amount,locked:true});
+  let valid=syncFillets();if(!valid.ok){entities=before;dims=beforeDims;fixPoint=beforeFix;setTool('select');alert('Mittelpunktmaß nicht übernommen: '+valid.error);return}
+  history.push(JSON.stringify({entities:before,dims:beforeDims,nextId,fixPoint:beforeFix}));if(history.length>80)history.shift();
+  setTool('select');sel=circle.id;refresh();$('tip').textContent='✓ Mittelpunktabstand '+fmt(distanceValue)+' mm festgelegt 🔒 · Doppelklick auf Maß zum Ändern';return;
+ }
+ // Selecting the actual centre must take precedence over circle hit testing.
+ let center=entities.filter(z=>z.type==='circle').find(z=>dist(toScreen(z.c),toScreen(p))<=Math.max(12,Number($('snapPx').value)));
+ if(center){centerDimCircle=center.id;dimFirst=null;$('tip').textContent='✓ Schritt 1/2: Mittelpunkt gewählt. Jetzt eine horizontale Kante (Höhenmaß) oder vertikale Kante (Seitenabstand) anklicken.';draw();return}
+ let e=hit(p);if(e){if(e.type==='line'){saveHistory();dims.push({id:id(),eid:e.id,type:'length'});if(!e.constraint)dims.push({id:id(),eid:e.id,type:'angle'})}else if(e.type==='circle'){if(!dims.some(d=>d.eid===e.id&&d.type==='diameter')){saveHistory();dims=dims.filter(d=>!(d.eid===e.id&&d.type==='radius'));dims.push({id:id(),eid:e.id,type:'diameter'})}}else if(e.type==='arc'){$('tip').textContent='Abrundung: Radiusmaß ist bereits vorhanden. Für Bohrungen bitte Kreisrand oder Mittelpunkt anklicken.';return}setTool('select');return}let q=snapped(p).p;if(!dimFirst){dimFirst=q;draw();return}if(!near(dimFirst,q)){saveHistory();dims.push({id:id(),type:'distance',a:dimFirst,b:q,axis:'h',refa:endpointRef(dimFirst),refb:endpointRef(q)},{id:id(),type:'distance',a:dimFirst,b:q,axis:'v',refa:endpointRef(dimFirst),refb:endpointRef(q)})}dimFirst=null;setTool('select')}}function changeLine(e,updates){
+ normalizeConstraints();
+ let before=clone(entities),beforeDims=clone(dims),oldA=clone(e.a),oldB=clone(e.b),a=clone(e.a),b=clone(e.b);
+ // A user-requested angle edit can release ONLY this line's H/V constraint.
+ // All dimension locks and all neighboring H/V constraints remain intact.
+ if(e.constraint&&updates.angle!==undefined){
+  if(!updates.releaseOrientation){
+   $('tip').textContent='Winkeländerung: H/V zunächst lösen. Nutze »Winkel ändern« im Elementbereich.';
+   return false;
+  }
+  e.constraint=null;
+ }
+ if(updates.ax!==undefined)a.x=updates.ax;if(updates.ay!==undefined)a.y=updates.ay;
+ if(updates.bx!==undefined)b.x=updates.bx;if(updates.by!==undefined)b.y=updates.by;
+ if(updates.length!==undefined||updates.angle!==undefined){let l=updates.length??dist(a,b),ang=(updates.angle??Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI)*Math.PI/180;b=point(a.x+l*Math.cos(ang),a.y+l*Math.sin(ang))}
+ if(e.constraint==='H')b.y=a.y;if(e.constraint==='V')b.x=a.x;
+ if(near(a,b)){entities=before;dims=beforeDims;alert('Die Linie darf nicht auf Länge 0 schrumpfen.');refresh();return false}
+ // Update the original connected vertex first, then the other one.
+ if(!near(oldA,a)&&!constrainedMove(oldA,a)){entities=before;dims=beforeDims;alert('Widersprüchliche H/V-Bedingungen.');refresh();return false}
+ if(!near(oldB,b)&&!constrainedMove(oldB,b)){entities=before;dims=beforeDims;alert('Widersprüchliche H/V-Bedingungen.');refresh();return false}
+ e=getEntity(e.id);if(!e){entities=before;return}
+ // Keep all dimension anchors attached to their original vertex.
+ for(let d of dims)if(d.type==='distance')for(let k of ['a','b']){if(near(d[k],oldA))d[k]=clone(e.a);else if(near(d[k],oldB))d[k]=clone(e.b)}
+ if(!syncOrRestore(before,beforeDims)){refresh();return false}
+ history.push(JSON.stringify({entities:before,dims:beforeDims,nextId}));if(history.length>80)history.shift();refresh();return true
+}function field(label,value,fn,step='any'){let l=document.createElement('label');l.textContent=label;let input=document.createElement('input');input.type='number';input.step=step;input.value=Number(value.toFixed(5));input.addEventListener('change',()=>{let n=Number(input.value);if(Number.isFinite(n))fn(n)});let wrap=document.createElement('div');wrap.append(l,input);return wrap}// Guided angle edit for a connected polygon: choose the movable endpoint,
+// propagate it to every coincident segment end, and only release H/V constraints
+// on directly affected neighbors. No locked dimension is silently released.
+function guidedAngleEdit(eid,angle){
+ const base=getEntity(eid);if(!base||base.type!=='line')return false;
+ const origin=clone(entities),originDims=clone(dims),originPin=clone(fixPoint);
+ const radians=angle*Math.PI/180,L=dist(base.a,base.b);
+ if(!(L>1e-7))return false;
+ let choices=[];
+ for(let movable of ['b','a']){
+  entities=clone(origin);dims=clone(originDims);
+  dims=dims.filter(d=>!(d.type==='angle'&&d.eid===eid));
+  const e=getEntity(eid),other=movable==='a'?'b':'a';
+  const old=clone(e[movable]),anchor=clone(e[other]);
+  // Preserve orientation of the directed edge a -> b.
+  const dest=movable==='b'?point(anchor.x+L*Math.cos(radians),anchor.y+L*Math.sin(radians)):
+        point(anchor.x-L*Math.cos(radians),anchor.y-L*Math.sin(radians));
+  if(fixPoint&&near(old,fixPoint,1e-5)&&!near(old,dest,1e-5))continue;
+  let released=[],changed=[];
+  for(let entity of entities){
+   if(entity.type!=='line')continue;
+   const was=origin.find(z=>z.id===entity.id);
+   for(let k of ['a','b'])if(near(was[k],old,1e-5)){entity[k]=clone(dest);changed.push([entity.id,k]);}
+  }
+  for(let entity of entities){
+   if(entity.type!=='line')continue;
+   const original=origin.find(z=>z.id===entity.id);
+   const invalidH=entity.constraint==='H'&&Math.abs(entity.a.y-entity.b.y)>.001;
+   const invalidV=entity.constraint==='V'&&Math.abs(entity.a.x-entity.b.x)>.001;
+   if(entity.id===eid){entity.constraint=null;continue;}
+   if(invalidH||invalidV){
+    released.push({id:entity.id,condition:entity.constraint});entity.constraint=null;
+   }
+   // An edit must not collapse a segment.
+   if(near(entity.a,entity.b,1e-6)){released=null;break;}
+  }
+  if(!released)continue;
+  // Re-anchor distance dimensions whose anchors are pinned to segment vertices.
+  for(let d of dims)if(d.type==='distance')for(let k of ['a','b']){
+   if(d['ref'+k])continue;
+   if(d[k]&&near(d[k],old,1e-5))d[k]=clone(dest);
+  }
+  const result=syncFillets();
+  if(result.ok){
+    choices.push({entities:clone(entities),dims:clone(dims),released,movable,displacement:dist(old,dest)});
+  }
+ }
+ entities=origin;dims=originDims;
+ choices.sort((a,b)=>a.released.length-b.released.length||a.displacement-b.displacement);
+ if(!choices.length)return false;
+ const winning=choices[0];
+ if(winning.released.length){
+  const names=winning.released.map(x=>'Linie #'+x.id+' ('+x.condition+')').join(', ');
+  if(!confirm('Um '+fmt(angle)+'° einzustellen, muss zusätzlich diese angrenzende Ausrichtungsbedingung gelöst werden:\n\n'+names+'\n\nDie vorhandenen gesperrten Längen und Maße bleiben erhalten. Änderung durchführen?'))return null;
+ }
+ saveHistory();entities=winning.entities;dims=winning.dims;
+ // A user-entered angle is a driving dimension, not a temporary rotation.
+ dims=dims.filter(d=>!(d.type==='angle'&&d.eid===eid));
+ dims.push({id:id(),type:'angle',eid,locked:true,target:((angle%360)+360)%360});
+ $('tip').textContent='✓ Winkel geändert und gesperrt. '+(winning.released.length?'Nachbarbedingung gelöst: '+winning.released.map(x=>x.condition+' an Linie #'+x.id).join(', '):'Alle übrigen Bedingungen erhalten.');
+ refresh();return true;
+}
+function applyAngleQuick(eid,angle){
+ const e=getEntity(eid);if(!e)return false;
+ const existing=(Math.atan2(e.b.y-e.a.y,e.b.x-e.a.x)*180/Math.PI+360)%360;
+ if(e.constraint&&Math.abs((existing-angle+540)%360-180)>.001){
+  if(!confirm('H/V-Bedingung für die gewählte Linie lösen und auf '+angle+'° ausrichten? Andere feste Maße bleiben bestehen.'))return false;
+ }
+ const done=guidedAngleEdit(eid,angle);
+ if(!done){if(done===false)alert('Ausrichtung kann mit den gesperrten Maßen nicht geändert werden.');return false;}
+ const updated=getEntity(eid);if(updated)updated.constraint=angle%180===0?'H':'V';return true;
+}
+function renderEditor(){let root=$('editor');root.innerHTML='';let e=getEntity(sel);if(!e){root.textContent='Element auswählen, um seine Maße zu bearbeiten.';return}let title=document.createElement('b');title.textContent=e.type==='line'?'Linie #'+e.id:'Kreis #'+e.id;root.append(title);let grid=document.createElement('div');grid.className='fieldrow';root.append(grid);if(e.type==='line'){grid.append(field('Start X (mm)',e.a.x,n=>changeLine(e,{ax:n})),field('Start Y (mm)',e.a.y,n=>changeLine(e,{ay:n})),field('Ende X (mm)',e.b.x,n=>changeLine(e,{bx:n})),field('Ende Y (mm)',e.b.y,n=>changeLine(e,{by:n})),field('Länge (mm)',dist(e.a,e.b),n=>{if(n>0){changeLine(e,{length:n});let fresh=getEntity(e.id);if(fresh)fresh.lockLength=n;refresh()}}));const angleValue=(Math.atan2(e.b.y-e.a.y,e.b.x-e.a.x)*180/Math.PI+360)%360;
+ const applyAngle=(angle)=>{
+  if(!Number.isFinite(angle))return;
+  const fresh=getEntity(e.id);if(!fresh)return;
+  if(fresh.constraint){
+   const ok=confirm('Diese Linie ist '+(fresh.constraint==='H'?'horizontal (H)':'vertikal (V)')+' festgelegt.\n\nSoll NUR diese H/V-Bedingung gelöst werden, damit der Winkel auf '+fmt(angle)+'° geändert werden kann?\n\nAlle gesperrten Maße und die Bedingungen der Nachbarlinien bleiben erhalten. Falls sie sich widersprechen, wird die Änderung abgelehnt.');
+   if(!ok){refresh();return;}
+  }
+  let ok=guidedAngleEdit(fresh.id,angle);
+  if(ok===null){refresh();return;}
+  if(!ok){alert('Winkeländerung kann mit den noch gesperrten Maßen nicht ausgeführt werden.\n\nEs wurde keine Geometrie verändert. Prüfe, ob zusätzlich ein Längen- oder Außenmaß die Bewegung verhindert.');refresh();return;}
+  $('tip').textContent='✓ Winkel auf '+fmt(angle)+'° gesetzt. Die bisherige H/V-Bedingung dieser Linie wurde bei Bedarf gelöst.';
+  refresh();
+ };
+ const angleWrap=document.createElement('div');angleWrap.className='angle-controls';
+ const angleLabel=document.createElement('label');angleLabel.textContent='Winkel (°)';
+ const angleInput=document.createElement('input');angleInput.type='number';angleInput.step='any';angleInput.value=Number(angleValue.toFixed(3));angleInput.title='Winkel der ausgewählten Kante';
+ const angleApply=document.createElement('button');angleApply.textContent='Winkel ändern';angleApply.className='primary';angleApply.onclick=()=>applyAngle(Number(angleInput.value));
+ angleInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();applyAngle(Number(angleInput.value))}});
+ angleWrap.append(angleLabel,angleInput,angleApply);root.append(angleWrap);
+ const buttons=document.createElement('div');buttons.className='buttons';
+ for(let [text,angle] of [['Horizontal 0°',0],['Vertikal 90°',90],['Horizontal 180°',180],['Vertikal 270°',270]]){
+  let b=document.createElement('button');b.textContent=text;b.onclick=()=>{
+   if(!applyAngleQuick(e.id,angle))return;
+   refresh();
+  };buttons.append(b)
+ }
+ root.append(buttons);if(e.constraint){let unlock=document.createElement('button');unlock.textContent='🔓 '+e.constraint+'-Bedingung lösen';unlock.onclick=()=>{saveHistory();e.constraint=null;refresh()};root.append(unlock)}let note=document.createElement('p');note.className='hint';note.textContent='Winkel: Wert eingeben und »Winkel ändern« drücken. H/V wird nur nach Bestätigung gelöst. Bereits gesperrte Maße und Nachbarbedingungen können eine Änderung verhindern.';root.append(note)}else{
+ const moveCircleAxis=(axis,n)=>{if(e.centerArcId){alert('Kreis ist an einen Abrundungsmittelpunkt gekoppelt. Ändere die Abrundung oder löse die Kopplung.');refresh();return}
+ let oldEntities=clone(entities),oldDims=clone(dims);e.c[axis]=n;let result=syncFillets();if(!result.ok){entities=oldEntities;dims=oldDims;alert('Verschieben nicht möglich: '+result.error);refresh();return}history.push(JSON.stringify({entities:oldEntities,dims:oldDims,nextId,fixPoint}));refresh()};
+ grid.append(field('Mittelpunkt X (mm)',e.c.x,n=>moveCircleAxis('x',n)),field('Mittelpunkt Y (mm)',e.c.y,n=>moveCircleAxis('y',n)),field('Durchmesser (mm)',e.r*2,n=>{if(n>0){saveHistory();e.r=n/2;for(let d of dims)if(d.eid===e.id&&d.type==='diameter'){d.target=n;d.locked=true}refresh()}}))
+ }}// Axis-based parametric sketch solver for orthogonal outlines. Reconstructs the
+// virtual (untrimmed) vertices of filleted lines before rebuilding the arcs.
+function solveOrthogonalDimension(changed,newValue){
+ const targetLine=getEntity(changed.eid);
+ if(!targetLine||targetLine.type!=='line'||!['H','V'].includes(targetLine.constraint)||!(newValue>0))return {ok:false,error:'Nur horizontale oder vertikale Strecken können so angepasst werden.'};
+ const oldEntities=clone(entities),oldDims=clone(dims),oldFix=clone(fixPoint);
+ const vertices=[];const lineRefs=new Map();
+ function vertex(p){let v=vertices.find(v=>near(v.old,p,0.00001));if(!v){v={old:clone(p),new:clone(p),index:vertices.length};vertices.push(v)}return v}
+ for(const line of entities.filter(e=>e.type==='line')){
+  const ends=virtualLineEnds(line);lineRefs.set(line.id,{a:vertex(ends.a),b:vertex(ends.b)});
+ }
+ const edges={x:[],y:[]};
+ function add(axis,a,b,delta,label){edges[axis].push({a:a.index,b:b.index,delta,label})}
+ for(const line of entities.filter(e=>e.type==='line')){
+  const ends=lineRefs.get(line.id),a=ends.a,b=ends.b;
+  if(line.constraint==='H')add('y',a,b,0,'H');
+  if(line.constraint==='V')add('x',a,b,0,'V');
+  const active=dims.filter(d=>d.locked&&d.eid===line.id&&['overall','length'].includes(d.type));
+  let length=active.length?active[0].target:line.lockLength;
+  if(line.id===targetLine.id)length=newValue;
+  if(length!=null&&Number.isFinite(length)){
+   if(!['H','V'].includes(line.constraint))return {ok:false,error:'Schräge Längen werden hier noch nicht unterstützt.'};
+   const axis=line.constraint==='H'?'x':'y';let delta=Math.sign(b.old[axis]-a.old[axis]||1)*length;
+   add(axis,a,b,delta,'Maß');
+  }
+ }
+ // Preserve locked point-to-point horizontal/vertical distances as hard edges.
+ for(const dim of dims){if(!dim.locked||dim.type!=='distance'||!dim.refa||!dim.refb)continue;
+  const A=lineRefs.get(dim.refa.eid)?.[dim.refa.k],B=lineRefs.get(dim.refb.eid)?.[dim.refb.k];
+  if(A&&B)add(dim.axis==='h'?'x':'y',A,B,(dim.sign||1)*dim.target,'Abstand');
+ }
+ for(const axis of ['x','y']){
+  const graph=vertices.map(()=>[]);
+  for(const edge of edges[axis]){graph[edge.a].push([edge.b,edge.delta]);graph[edge.b].push([edge.a,-edge.delta])}
+  const visited=new Set();
+  for(const v of vertices){if(visited.has(v.index))continue;
+   const queue=[v.index],pot=new Map([[v.index,0]]);visited.add(v.index);
+   for(let i=0;i<queue.length;i++){
+    let u=queue[i];for(const [w,step] of graph[u]){
+     let expected=pot.get(u)+step;
+     if(pot.has(w)){if(Math.abs(pot.get(w)-expected)>0.002)return {ok:false,error:'Die festen Bemaßungen widersprechen sich.'}}
+     else{pot.set(w,expected);queue.push(w);visited.add(w)}
+    }
+   }
+   const pins=queue.filter(i=>fixPoint&&near(vertices[i].old,fixPoint,.001));
+   let baseline=pins.length?vertices[pins[0]].old[axis]-pot.get(pins[0]):queue.reduce((sum,i)=>sum+vertices[i].old[axis]-pot.get(i),0)/queue.length;
+   for(const i of queue)vertices[i].new[axis]=baseline+pot.get(i);
+  }
+ }
+ // Apply to all support lines, and re-establish their fillet tangent positions.
+ for(const line of entities.filter(e=>e.type==='line')){
+  const ref=lineRefs.get(line.id);line.a=clone(ref.a.new);line.b=clone(ref.b.new);
+ }
+ const edited=dims.find(z=>z.id===changed.id);if(edited){edited.locked=true;edited.target=newValue;edited.type='overall'}
+ // Length locks are kept on virtual edges, not on truncated fillet sections.
+ for(const line of entities.filter(e=>e.type==='line')){
+  if(dims.some(d=>d.eid===line.id&&d.type==='overall'&&d.locked))delete line.lockLength;
+ }
+ // Keep independent, dimensioned hole centers attached to their reference edges.
+ // Only the normal coordinate to the dimension's line is constrained; its
+ // tangential coordinate is deliberately left free.
+ for(const circle of entities.filter(e=>e.type==='circle'&&!e.centerArcId)){
+  const offsets=dims.filter(d=>d.type==='offset'&&d.locked&&d.eid===circle.id);
+  const proposed={};
+  for(const dimension of offsets){
+   const reference=getEntity(dimension.lineId);
+   if(!reference||reference.type!=='line')continue;
+   const dx=reference.b.x-reference.a.x,dy=reference.b.y-reference.a.y;
+   const length=Math.hypot(dx,dy);
+   if(length<1e-8)continue;
+   const nx=-dy/length,ny=dx/length;
+   const axis=Math.abs(nx)>0.999999?'x':Math.abs(ny)>0.999999?'y':null;
+   if(!axis)continue; // Oblique edge offsets need a general solver.
+   const component=axis==='x'?nx:ny;
+   const desired=reference.a[axis]+dimension.target/component;
+   if(axis in proposed&&Math.abs(proposed[axis]-desired)>.01){
+    entities=oldEntities;dims=oldDims;fixPoint=oldFix;refresh();
+    return {ok:false,error:'Die festgelegten Mittelpunktmaße dieser Bohrung widersprechen sich.'};
+   }
+   proposed[axis]=desired;
+  }
+  for(const axis of Object.keys(proposed))circle.c[axis]=proposed[axis];
+ }
+ const result=syncFillets();
+ if(!result.ok){entities=oldEntities;dims=oldDims;fixPoint=oldFix;refresh();return {ok:false,error:result.error}}
+ // Independent circles with nonlocked positions may stay where they were; the
+ // fillet-concentric circles are moved by syncFillets itself.
+ history.push(JSON.stringify({entities:oldEntities,dims:oldDims,nextId,fixPoint:oldFix}));if(history.length>80)history.shift();
+ refresh();return {ok:true};
+}
+function editOverallDimension(d,n){
+ const result=solveOrthogonalDimension(d,n);
+ if(!result.ok){$('tip').textContent='⚠ '+result.error;alert('Außenmaß kann nicht geändert werden: '+result.error);return false}
+ $('tip').textContent='✓ Maß angepasst. Freie Linien verschoben; feste Maße beibehalten.';return true;
+}
+function editDimension(d){let e=getEntity(d.eid);let v=valueOfDim(d);if(d.type==='offset')v=Math.abs(v);let answer=prompt('Neues Maß ('+(d.type==='angle'?'Grad':'mm')+'):',String(Number(v.toFixed(3))));if(answer===null)return;let n=Number(answer.replace(',','.'));if(!Number.isFinite(n)||n<0){alert('Bitte eine gültige positive Zahl eingeben.');return}if(d.type==='fillet'){if(n<=0){alert('Radius muss positiv sein.');return}changeFillet(d,n);return}if(d.type==='angle'&&e){const ok=guidedAngleEdit(e.id,n);if(!ok&&ok!==null)alert('Winkeländerung nicht möglich, ohne andere feste Maße zu verletzen.');return}if(d.type==='overall'&&e&&n>0){editOverallDimension(d,n);return;}if(d.type==='length'&&e&&n>0){if(e.type==='line'&&['H','V'].includes(e.constraint)){editOverallDimension(d,n);return}if(changeLine(e,{length:n})!==true)return;e=getEntity(d.eid);d=dims.find(z=>z.id===d.id);if(e&&d){e.lockLength=n;d.locked=true;d.target=n;refresh()}}else if(d.type==='angle'&&e){
+ let prior=d.locked,previous=d.target;
+ d.locked=true;d.target=((n%360)+360)%360;
+ if(changeLine(e,{angle:n})!==true){d=dims.find(z=>z.id===d.id);if(d){d.locked=prior;d.target=previous}refresh();return}
+ refresh()}else if((d.type==='radius'||d.type==='diameter')&&e&&n>0){saveHistory();e.r=d.type==='radius'?n:n/2;d.locked=true;d.target=n;$('tip').textContent='✓ Durchmesser aktualisiert: Ø '+fmt(e.r*2)+' mm';refresh()}else if(d.type==='offset'&&e&&e.type==='circle'){
+ let l=getEntity(d.lineId);if(!l||l.type!=='line')return;
+ if(e.centerArcId){alert('Dieser Kreis ist mit einem Abrundungsmittelpunkt gekoppelt. Sein Mittelpunkt kann nicht unabhängig verschoben werden. Ändere die Abrundung oder löse zuerst die Kopplung.');return}
+ let vx=l.b.x-l.a.x,vy=l.b.y-l.a.y,L=Math.hypot(vx,vy)||1,nx=-vy/L,ny=vx/L;
+ let old=valueOfDim(d),signed=(old<0?-1:1)*n;
+ let before=clone(entities),beforeDims=clone(dims),oldFix=clone(fixPoint);
+ e.c.x+=nx*(signed-old);e.c.y+=ny*(signed-old);d.locked=true;d.target=signed;
+ let result=syncFillets();
+ if(!result.ok){entities=before;dims=beforeDims;fixPoint=oldFix;refresh();alert('Mittelpunktmaß kann nicht geändert werden: '+result.error);return}
+ history.push(JSON.stringify({entities:before,dims:beforeDims,nextId,fixPoint:oldFix}));if(history.length>80)history.shift();
+ $('tip').textContent='✓ Mittelpunktabstand auf '+fmt(n)+' mm geändert.';refresh()
+ }else if(d.type==='distance'){let axis=d.axis==='h'?'x':'y',old=clone(d.b),sign=Math.sign(d.b[axis]-d.a[axis])||1,target=d.a[axis]+sign*n;saveHistory();let np=clone(old);np[axis]=target;if(!movePoint(old,np)){undo();alert('Maß widerspricht einer H/V-Bedingung.');return}d.b[axis]=target;d.refa=d.refa||endpointRef(d.a);d.refb=d.refb||endpointRef(d.b);d.locked=!!(d.refa&&d.refb);d.target=n;d.sign=sign;if(!d.locked)alert('Maß wurde geändert, aber nicht als Zwangsbedingung gespeichert: beide Bezugspunkte müssen echte Linien-Endpunkte sein.');refresh()}}function hitDim(px,py){let pad=window.matchMedia('(pointer:coarse)').matches?9:0;return dimHitboxes.slice().reverse().find(b=>Math.abs(px-b.x)<=b.w/2+pad&&Math.abs(py-b.y)<=b.h/2+pad)}function movePoint(oldP,newP){normalizeConstraints();let before=clone(entities),beforeDims=clone(dims);if(!constrainedMove(oldP,newP)){entities=before;return false}for(let d of dims)if(d.type==='distance')for(let k of ['a','b'])if(near(d[k],oldP))d[k]=clone(newP);return syncOrRestore(before,beforeDims)}function beginMove(p){let e=hit(p);let nearby=entities.filter(x=>x.type==='line').flatMap(x=>['a','b'].map(k=>({e:x,k,d:dist(toScreen(x[k]),toScreen(p))}))).sort((a,b)=>a.d-b.d)[0];if(nearby&&nearby.d<11)e=nearby.e;if(!e||e.type==='arc')return null;selectedDim=null;sel=e.id;let nearEnd=nearby&&nearby.d<11?nearby.k:null;let group=[];if(!nearEnd&&e.type==='line'){let visited=new Set([e.id]),queue=[e];while(queue.length){let current=queue.shift();for(let other of entities)if(other.type==='line'&&!visited.has(other.id)&&([current.a,current.b].some(a=>near(a,other.a)||near(a,other.b))||entities.some(arc=>arc.type==='arc'&&arc.fillet&&[arc.fillet.line1,arc.fillet.line2].includes(current.id)&&[arc.fillet.line1,arc.fillet.line2].includes(other.id)))){visited.add(other.id);queue.push(other)}}group=[...visited]}else group=[e.id];return {start:clone(p),original:clone(entities),originalDims:clone(dims),eid:e.id,endpoint:nearEnd,group,moved:false}}function updateMove(p){if(!moveDrag)return;let md=moveDrag,dx=p.x-md.start.x,dy=p.y-md.start.y;
+ if(md.endpoint){let src=md.original.find(e=>e.id===md.eid)[md.endpoint],target=point(src.x+dx,src.y+dy);/* Do not lock dragged endpoint coordinates for H/V: the entire constrained edge may translate. */let solved=solveDrag(md.original,md.eid,md.endpoint,target);if(!solved){md.blocked=true;$('tip').textContent='🔒 Bewegung durch feste Maße / H/V / Fixpunkt begrenzt';return}entities=solved;dims=clone(md.originalDims);if(!syncOrRestore(clone(md.original),clone(md.originalDims))){md.blocked=true;return}md.blocked=false}
+ else{entities=clone(md.original);dims=clone(md.originalDims);if(fixPoint&&md.group.some(id=>{let e=md.original.find(e=>e.id===id);return e?.type==='line'&&(near(e.a,fixPoint)||near(e.b,fixPoint))})){md.blocked=true;return}
+ let translations=[];for(let e of entities)if(md.group.includes(e.id)){if(e.type==='line')for(let k of ['a','b']){let old=clone(e[k]);e[k].x+=dx;e[k].y+=dy;translations.push({old,now:clone(e[k])})}else{e.c.x+=dx;e.c.y+=dy}}for(let d of dims)if(d.type==='distance')for(let k of ['a','b']){let t=translations.find(t=>near(d[k],t.old));if(t)d[k]=clone(t.now)}for(let e of entities)if(e.type==='circle')applyCircleOffsets(e.id);if(!syncOrRestore(clone(md.original),clone(md.originalDims))){md.blocked=true;return}md.blocked=false}
+ md.moved=Math.hypot(dx,dy)>.001;draw()}function renderDims(){let root=$('dimlist');root.innerHTML='';if(!dims.length){root.textContent='Noch keine Bemaßungen';return}for(let d of dims){let e=getEntity(d.eid),v=valueOfDim(d);let row=document.createElement('div');row.className='dimitem'+(selectedDim===d.id?' chosen':'');let label=document.createElement('span');label.textContent=({length:'Länge',overall:'Außenmaß',angle:'Winkel',radius:'Radius',diameter:'Ø',fillet:'Abrundung R',distance:d.axis==='h'?'Horizontal':'Vertikal',offset:'Mittelpunkt–Kante'})[d.type]+' '+fmt(v)+(d.type==='angle'?'°':' mm')+(d.locked?' 🔒':'');label.onclick=()=>{selectedDim=d.id;sel=null;refresh()};row.append(label);let edit=document.createElement('button');edit.textContent='✎';edit.title='Maß ändern';edit.onclick=()=>editDimension(d);let del=document.createElement('button');del.textContent='×';del.onclick=()=>{selectedDim=d.id;removeDimension()};row.append(edit,del);root.append(row)}}function lineCrosses(a,b){
+ const cross=(u,v)=>u.x*v.y-u.y*v.x;
+ const v={x:a.b.x-a.a.x,y:a.b.y-a.a.y},w={x:b.b.x-b.a.x,y:b.b.y-b.a.y},q={x:b.a.x-a.a.x,y:b.a.y-a.a.y};
+ const denom=cross(v,w),tol=0.00001;
+ if(Math.abs(denom)<tol){
+  if(Math.abs(cross(q,v))>tol)return false;
+  const length=v.x*v.x+v.y*v.y;if(length<tol)return false;
+  const t1=(q.x*v.x+q.y*v.y)/length,t2=((b.b.x-a.a.x)*v.x+(b.b.y-a.a.y)*v.y)/length;
+  return Math.min(1,Math.max(t1,t2))-Math.max(0,Math.min(t1,t2))>tol;
+ }
+ const t=cross(q,w)/denom,u=cross(q,v)/denom;
+ // Intersections at two existing endpoints are connections, not crossings;
+ // intersections through line interiors (including T junctions) are invalid.
+ const inside=t>tol&&t<1-tol,insideOther=u>tol&&u<1-tol;
+ return t>=-tol&&t<=1+tol&&u>=-tol&&u<=1+tol&&(inside||insideOther);
+}
+// Geometric cut-path validation for DXF export. All coordinates are in millimetres.
+const CUT_TOL=0.001, CUT_ANG=1e-8;
+function cutClose(a,b,t=CUT_TOL){return Math.hypot(a.x-b.x,a.y-b.y)<=t}
+function cutFinite(p){return p&&Number.isFinite(p.x)&&Number.isFinite(p.y)}
+function cutDelta(a,b){return {x:b.x-a.x,y:b.y-a.y}}
+function cutDot(a,b){return a.x*b.x+a.y*b.y}
+function cutCross(a,b){return a.x*b.y-a.y*b.x}
+function cutAdd(p,v,t){return {x:p.x+t*v.x,y:p.y+t*v.y}}
+function cutAngle(e,p){const angle=Math.atan2(p.y-e.c.y,p.x-e.c.x),tau=2*Math.PI;const mod=a=>(a%tau+tau)%tau;return e.sweep>=0?mod(angle-e.a0)<=e.sweep+1e-7:mod(e.a0-angle)<=-e.sweep+1e-7}
+function cutArcEnd(e,k){const angle=e.a0+(k?e.sweep:0);return {x:e.c.x+e.r*Math.cos(angle),y:e.c.y+e.r*Math.sin(angle)}}
+function cutOnLine(e,p){const d=cutDelta(e.a,e.b),len=Math.hypot(d.x,d.y);return len>CUT_TOL && Math.abs(cutCross(d,cutDelta(e.a,p)))/len<=CUT_TOL && cutDot(cutDelta(e.a,p),d)>=-CUT_TOL*len && cutDot(cutDelta(p,e.b),d)>=-CUT_TOL*len}
+function cutOnCurve(e,p){if(e.type==='line')return cutOnLine(e,p);if(Math.abs(Math.hypot(p.x-e.c.x,p.y-e.c.y)-e.r)>CUT_TOL)return false;return e.type==='circle'||cutAngle(e,p)}
+function cutPairPoints(a,b){let hits=[];const push=p=>{if(cutOnCurve(a,p)&&cutOnCurve(b,p)&&!hits.some(q=>cutClose(q,p)))hits.push(p)};
+ if(a.type==='line'&&b.type==='line'){
+  const u=cutDelta(a.a,a.b),v=cutDelta(b.a,b.b),w=cutDelta(a.a,b.a),det=cutCross(u,v);
+  if(Math.abs(det)>1e-10){push(cutAdd(a.a,u,cutCross(w,v)/det))}else if(Math.abs(cutCross(w,u))<=CUT_TOL*Math.hypot(u.x,u.y)){
+   // Collinear overlaps, including exact duplicates. Shared solitary endpoints are handled separately.
+   for(const p of [a.a,a.b,b.a,b.b])push(p);
+  }return hits;
+ }
+ if(a.type==='line'||b.type==='line'){
+  const l=a.type==='line'?a:b,o=l===a?b:a,u=cutDelta(l.a,l.b),w=cutDelta(o.c,l.a),A=cutDot(u,u),B=2*cutDot(w,u),C=cutDot(w,w)-o.r*o.r,disc=B*B-4*A*C;
+  if(A<1e-15||disc<-1e-7)return hits;
+  let sqrt=Math.sqrt(Math.max(0,disc));push(cutAdd(l.a,u,(-B-sqrt)/(2*A)));if(sqrt>1e-8)push(cutAdd(l.a,u,(-B+sqrt)/(2*A)));return hits;
+ }
+ const dx=b.c.x-a.c.x,dy=b.c.y-a.c.y,d=Math.hypot(dx,dy);
+ if(d<1e-10)return hits; if(d>a.r+b.r+CUT_TOL||d<Math.abs(a.r-b.r)-CUT_TOL)return hits;
+ const along=(a.r*a.r-b.r*b.r+d*d)/(2*d),sq=a.r*a.r-along*along;
+ if(sq<-CUT_TOL)return hits;
+ const bx=a.c.x+dx*along/d,by=a.c.y+dy*along/d,nx=-dy/d,ny=dx/d,h=Math.sqrt(Math.max(0,sq));push({x:bx+nx*h,y:by+ny*h});if(h>1e-8)push({x:bx-nx*h,y:by-ny*h});return hits;
+}
+function cutCoincident(a,b){if(a.type==='line'||b.type==='line')return false;return cutClose(a.c,b.c)&&Math.abs(a.r-b.r)<=CUT_TOL}
+function cutIsEndpoint(e,p){return e.type!=='circle'&&(cutClose(e.a,p)||cutClose(e.b,p))}
+function cutArcOverlap(a,b){if(!cutCoincident(a,b))return false;
+ if(a.type==='circle'||b.type==='circle')return true;
+ // Middle-point interior test catches equal or partially overlapping arcs, without matching only shared endpoints.
+ const probe=(e,t)=>cutOnCurve(e,cutArcEnd(e,t));
+ return [0.25,0.5,0.75].some(t=>cutOnCurve(a,cutArcEnd(b,t))) ||
+ [0.25,0.5,0.75].some(t=>cutOnCurve(b,cutArcEnd(a,t)));
+}
+function cutIssueList(es,ds){let errors=[],warnings=[],n=es.length,counts={line:0,arc:0,circle:0,loops:0,holes:0};
+ if(!n)errors.push('Keine Schneidgeometrie vorhanden.');
+ const add=(msg)=>{if(!errors.includes(msg))errors.push(msg)};
+ for(let e of es){counts[e.type]=(counts[e.type]||0)+1;
+  if(e.type==='line'){if(!cutFinite(e.a)||!cutFinite(e.b))add('Ungültige Linienkoordinaten.');else if(cutClose(e.a,e.b))add('Null-Längen-Linie erkannt.');}
+  else if(e.type==='arc'){if(!cutFinite(e.a)||!cutFinite(e.b)||!cutFinite(e.c)||!Number.isFinite(e.r)||!Number.isFinite(e.a0)||!Number.isFinite(e.sweep)||e.r<=CUT_TOL||Math.abs(e.sweep)<=CUT_ANG||Math.abs(e.sweep)>=2*Math.PI-CUT_ANG)add('Ungültiger Kreisbogen.');
+   else if(!cutClose(e.a,cutArcEnd(e,0))||!cutClose(e.b,cutArcEnd(e,1)))add('Kreisbogen-Endpunkte stimmen nicht mit Radius/Winkel überein.');}
+  else if(e.type==='circle'){if(!cutFinite(e.c)||!Number.isFinite(e.r)||e.r<=CUT_TOL)add('Ungültiger Kreis oder Durchmesser.');}
+  else add('Nicht unterstütztes Schneidelement.');
+ }
+ // Identify closed loops and open branches by the exact node incidence of line/arc endpoints.
+ const nodes=[];const edges=es.filter(e=>e.type==='line'||e.type==='arc');
+ function findNode(p){let k=nodes.findIndex(v=>cutClose(v.p,p));if(k<0){nodes.push({p,links:[]});k=nodes.length-1;}return k}
+ const links=[];
+ for(let e of edges){if(!cutFinite(e.a)||!cutFinite(e.b))continue;let u=findNode(e.a),v=findNode(e.b);let ix=links.length;links.push({e,u,v});nodes[u].links.push(ix);nodes[v].links.push(ix)}
+ const open=nodes.filter(v=>v.links.length===1),branch=nodes.filter(v=>v.links.length>2);
+ if(open.length)add(open.length+' offene Endpunkte (z. B. X '+open[0].p.x.toFixed(2)+' / Y '+open[0].p.y.toFixed(2)+').');
+ if(branch.length)add(branch.length+' Verzweigungen / T-Stöße in Schneidkonturen.');
+ if(nodes.some(v=>v.links.length===0))add('Isolierte Konturpunkte.');
+ const visited=new Set(),loopPolys=[];
+ for(let i=0;i<links.length;i++)if(!visited.has(i)){
+  let trail=[],stack=[i],component=new Set(),verts=new Set();while(stack.length){const j=stack.pop();if(component.has(j))continue;component.add(j);let l=links[j];verts.add(l.u);verts.add(l.v);for(const q of [...nodes[l.u].links,...nodes[l.v].links])if(!component.has(q))stack.push(q)}
+  component.forEach(j=>visited.add(j));
+  if([...verts].every(j=>nodes[j].links.length===2)&&component.size>=2){
+   counts.loops++;
+   let start=links[i].u,current=start,previous=-1,guard=0,poly=[];
+   do{let j=nodes[current].links.find(k=>k!==previous&&component.has(k));if(j==null)break;let l=links[j],next=l.u===current?l.v:l.u,forwards=l.u===current;
+    if(l.e.type==='line')poly.push({...nodes[current].p});else for(let t=0;t<Math.max(5,Math.ceil(Math.abs(l.e.sweep)*l.e.r/2));t++){let tt=t/Math.max(5,Math.ceil(Math.abs(l.e.sweep)*l.e.r/2));poly.push(cutArcEnd(l.e,forwards?tt:1-tt))}
+    previous=j;current=next;guard++;
+   }while(current!==start&&guard<=component.size+1);
+   if(poly.length>=3){let area=0;for(let k=0;k<poly.length;k++){let a=poly[k],b=poly[(k+1)%poly.length];area+=a.x*b.y-a.y*b.x}if(Math.abs(area)<CUT_TOL)add('Geschlossene Kontur ohne nutzbare Fläche.');loopPolys.push(poly)}
+  }
+ }
+ // Pairwise geometry intersection checks. Contact is valid ONLY at the shared endpoint of two open primitives.
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+  let a=es[i],b=es[j];if(!['line','arc','circle'].includes(a.type)||!['line','arc','circle'].includes(b.type))continue;
+  if(a.type==='line'&&(!cutFinite(a.a)||!cutFinite(a.b)))continue;
+  if(b.type==='line'&&(!cutFinite(b.a)||!cutFinite(b.b)))continue;
+  if(a.type!=='line'&&(!cutFinite(a.c)||!(a.r>0)))continue;
+  if(b.type!=='line'&&(!cutFinite(b.c)||!(b.r>0)))continue;
+  if(cutCoincident(a,b)&&cutArcOverlap(a,b)){add('Doppelte/überlappende Kreis- oder Bogenkonturen.');continue}
+  const hits=cutPairPoints(a,b);
+  if(hits.some(p=>!(cutIsEndpoint(a,p)&&cutIsEndpoint(b,p)))){
+   add('Kreuzung oder Berührung innerhalb von Konturen (Element '+a.id+' / '+b.id+').');
+  }
+  // Collinear segments may overlap without interior intersection from floating point.
+  if(a.type==='line'&&b.type==='line'&&Math.abs(cutCross(cutDelta(a.a,a.b),cutDelta(b.a,b.b)))<1e-7&&Math.abs(cutCross(cutDelta(a.a,a.b),cutDelta(a.a,b.a)))<=CUT_TOL*Math.hypot(a.b.x-a.a.x,a.b.y-a.a.y)){
+   const u=cutDelta(a.a,a.b),len=cutDot(u,u);if(len>1e-9){let t=[cutDot(cutDelta(a.a,b.a),u)/len,cutDot(cutDelta(a.a,b.b),u)/len];if(cutOnLine(a,b.a)&&cutOnLine(a,b.b)&&Math.abs(t[1]-t[0])>CUT_TOL||Math.min(1,Math.max(...t))-Math.max(0,Math.min(...t))>1e-5)add('Doppelte oder überlappende Linien.');}
+  }
+ }
+ // One closed outline with internal circles is a common cutting case.
+ function inside(poly,p){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if((a.y>p.y)!==(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)yes=!yes}return yes}
+ for(let e of es.filter(e=>e.type==='circle')){
+  if(loopPolys.length&&!loopPolys.some(poly=>inside(poly,e.c)))warnings.push('Kreis '+e.id+' liegt außerhalb aller geschlossenen Plattenkonturen (separates Teil?).');
+  if(loopPolys.some(poly=>inside(poly,e.c)))counts.holes++;
+ }
+ for(let d of ds){if(!d.locked||d.target==null)continue;let value=valueOfDim(d);if(!Number.isFinite(value)||!Number.isFinite(d.target))add('Ungültiges gesperrtes Maß.');
+  else if(d.type==='angle'){if(Math.abs(((value-d.target+540)%360)-180)>.01)add('Winkelmaß '+d.id+' weicht vom Sollwert ab.');}
+  else if(['offset','overall','distance','length','fillet','diameter','radius'].includes(d.type)&&Math.abs(value-d.target)>.01)add('Gesperrtes Maß '+d.id+' weicht vom Sollwert ab.');
+ }
+ for(let e of es.filter(e=>e.type==='line')){
+  if(e.constraint==='H'&&Math.abs(e.a.y-e.b.y)>.001)add('Horizontale Bedingung verletzt.');
+  if(e.constraint==='V'&&Math.abs(e.a.x-e.b.x)>.001)add('Vertikale Bedingung verletzt.');
+  if(lockedLength(e)!=null&&Math.abs(Math.hypot(e.a.x-e.b.x,e.a.y-e.b.y)-lockedLength(e))>.01)add('Gesperrte Linienlänge verletzt.');
+ }
+ if(counts.loops===0&&counts.circle===0&&n)add('Keine geschlossene Schneidkontur vorhanden.');
+ return {ok:errors.length===0,errors,warnings,counts,open:open.length,branches:branch.length};
+}
+
+function validate(){const result=cutIssueList(entities,dims);let v=$('validation');v.className='status '+(result.ok?'ok':'bad');const c=result.counts;
+v.textContent=(result.ok?'✓ Schneidkonturen geometrisch geprüft':'⚠ Schneidgeometrie prüfen')+'\n'+
+ `${c.line} Linien · ${c.arc} Bögen · ${c.circle} Kreise · ${c.loops} geschlossene Linien-/Bogenkonturen`+
+ (c.holes?' · '+c.holes+' Innenkreise':'')+'\n'+
+ (result.errors.length?'FEHLER:\n• '+result.errors.join('\n• '):'Keine offenen Endpunkte, unzulässigen Schnittpunkte oder Maßkonflikte erkannt.')+
+ (result.warnings.length?'\nHINWEISE:\n• '+result.warnings.join('\n• '):'');return result.ok}
+function dxf(){let a=[];function pair(code,val){a.push(String(code),String(val))}pair(0,'SECTION');pair(2,'HEADER');pair(9,'$ACADVER');pair(1,'AC1009');pair(9,'$INSUNITS');pair(70,4);pair(9,'$MEASUREMENT');pair(70,1);pair(0,'ENDSEC');pair(0,'SECTION');pair(2,'TABLES');pair(0,'TABLE');pair(2,'LTYPE');pair(70,1);pair(0,'LTYPE');pair(2,'CONTINUOUS');pair(70,0);pair(3,'Solid line');pair(72,65);pair(73,0);pair(40,0);pair(0,'ENDTAB');pair(0,'TABLE');pair(2,'LAYER');pair(70,1);pair(0,'LAYER');pair(2,'CUT');pair(70,0);pair(62,7);pair(6,'CONTINUOUS');pair(0,'ENDTAB');pair(0,'ENDSEC');pair(0,'SECTION');pair(2,'ENTITIES');for(let e of entities){pair(0,e.type==='line'?'LINE':e.type==='arc'?'ARC':'CIRCLE');pair(8,'CUT');if(e.type==='line'){pair(10,e.a.x);pair(20,e.a.y);pair(30,0);pair(11,e.b.x);pair(21,e.b.y);pair(31,0)}else{pair(10,e.c.x);pair(20,e.c.y);pair(30,0);pair(40,e.r);if(e.type==='arc'){let rad=180/Math.PI,norm=a=>(a*rad%360+360)%360;pair(50,norm(e.sweep>=0?e.a0:e.a0+e.sweep));pair(51,norm(e.sweep>=0?e.a0+e.sweep:e.a0))}}}pair(0,'ENDSEC');pair(0,'EOF');return a.join('\r\n')+'\r\n'}function download(name,contents,type){let blob=new Blob([contents],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('export').onclick=()=>{const check=cutIssueList(entities,dims);validate();if(!check.ok)return alert('DXF-Export gesperrt. Bitte korrigieren:\n\n• '+check.errors.slice(0,6).join('\n• '));const thickness=Number($('thickness').value);if(!Number.isFinite(thickness)||thickness<=0)return alert('Bitte eine gültige Blechdicke größer 0 mm eingeben.');download(($('partName').value.trim()||'Bauteil').replace(/[^a-z0-9_-]/gi,'_')+'_t'+thickness+'mm.dxf',dxf(),'application/dxf')};
+$('save').onclick=()=>download('plasma_projekt.json',JSON.stringify({entities,dims,nextId,partName:$('partName').value,thickness:$('thickness').value,fixPoint},null,2),'application/json');$('load').onclick=()=>$('file').click();$('file').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data.entities)||!Array.isArray(data.dims))throw Error();saveHistory();entities=data.entities;dims=data.dims;for(let d of dims){if(d.type==='radius'&&entities.some(e=>e.id===d.eid&&e.type==='circle')){d.type='diameter';if(d.target!=null)d.target*=2}}dims=dims.filter((d,i)=>!(d.type==='diameter'&&dims.findIndex(k=>k.eid===d.eid&&k.type==='diameter')!==i));fixPoint=data.fixPoint||null;normalizeConstraints();$('pinInfo').textContent=fixPoint?'📌 Fixiert: X '+fmt(fixPoint.x)+' / Y '+fmt(fixPoint.y):'Kein Fixpunkt gesetzt';$('partName').value=data.partName||'Bauteil';$('thickness').value=data.thickness||6;nextId=Math.max(data.nextId||1,...entities.map(e=>e.id+1),...dims.map(d=>d.id+1));sel=null;chain=null;fit();refresh()}catch{alert('Projektdatei ungültig.')}ev.target.value=''};$('chooseRef').onclick=()=>{if(!getEntity(sel)||getEntity(sel).type!=='circle')return alert('Zuerst einen Kreis auswählen.');refMode=true;$('circleRef').textContent='Jetzt die Referenzlinie auf der Zeichenfläche anklicken.'};$('applyOffset').onclick=()=>{let e=getEntity(sel),l=getEntity(refLineId);if(!e||e.type!=='circle'||!l||l.type!=='line')return alert('Kreis und Referenzlinie auswählen.');let d=Number($('centerOffset').value),vx=l.b.x-l.a.x,vy=l.b.y-l.a.y,len=Math.hypot(vx,vy);if(!Number.isFinite(d)||!len)return;let nx=-vy/len,ny=vx/len,projection=(e.c.x-l.a.x)*vx/len+(e.c.y-l.a.y)*vy/len;saveHistory();e.c=point(l.a.x+vx/len*projection+nx*d,l.a.y+vy/len*projection+ny*d);dims=dims.filter(dim=>!(dim.type==='offset'&&dim.eid===e.id&&dim.lineId===l.id));dims.push({id:id(),type:'offset',eid:e.id,lineId:l.id,locked:true,target:d});refresh()};$('pinPoint').onclick=()=>{setTool('select');pinMode=true;$('tip').textContent='Jetzt einen vorhandenen Endpunkt anklicken'};$('unpinPoint').onclick=()=>{saveHistory();fixPoint=null;$('pinInfo').textContent='Kein Fixpunkt gesetzt';refresh()};$('undo').onclick=undo;$('fit').onclick=fit;$('clear').onclick=()=>{if(confirm('Gesamte Zeichnung löschen?')){saveHistory();entities=[];dims=[];fixPoint=null;$('pinInfo').textContent='Kein Fixpunkt gesetzt';sel=null;chain=null;refresh()}};$('delete').onclick=removeSelection;$('addExact').onclick=()=>{if(!chain)return alert('Zuerst im Linienzug-Werkzeug einen Startpunkt setzen.');let l=+$('newLen').value,ang=+$('newAng').value*Math.PI/180;if(!(l>0))return alert('Länge muss positiv sein.');let q=point(chain.last.x+l*Math.cos(ang),chain.last.y+l*Math.sin(ang)),snap=snapped(q);if(snap.kind&&near(snap.p,q,Math.min(0.01,12/scale)))q=snap.p;addSegment(chain.last,q);chain.last=q;if(near(q,chain.start))chain=null;draw()};$('tools').onclick=e=>{let b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool)};for(let el of ['grid','snapPx','snap','gridSnap','showDims','ortho'])$(el).addEventListener('change',draw);let down=null;c.addEventListener('dblclick',ev=>{if(tool!=='select')return;let r=c.getBoundingClientRect(),b=hitDim(ev.clientX-r.left,ev.clientY-r.top);if(b){ev.preventDefault();let d=dims.find(x=>x.id===b.id);if(d)editDimension(d)}});c.addEventListener('pointerdown',ev=>{c.setPointerCapture(ev.pointerId);let r=c.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;down={x,y,ox,oy,button:ev.button};if(tool==='pan'||ev.button===1){drag=down;return}if(tool==='select'&&ev.button===0){let box=hitDim(x,y);if(box){selectedDim=box.id;sel=null;dimDrag={id:box.id,startX:x,startY:y,original:clone(dims),moved:false};refresh();return}moveDrag=beginMove(toWorld(x,y));if(moveDrag)refresh()}});c.addEventListener('pointermove',ev=>{let r=c.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;if(drag){ox=drag.ox+x-drag.x;oy=drag.oy+y-drag.y;draw();return}if(dimDrag&&down){let dx=x-dimDrag.startX,dy=y-dimDrag.startY;if(Math.hypot(dx,dy)>3)dimDrag.moved=true;
+ if(dimDrag.moved){let d=dims.find(z=>z.id===dimDrag.id),original=dimDrag.original.find(z=>z.id===dimDrag.id);if(d&&original){let axis=dimensionDragAxis(d),amount=dx*axis.x+dy*axis.y;d.labelOffset={x:(original.labelOffset?.x||0)+amount*axis.x,y:(original.labelOffset?.y||0)+amount*axis.y}}draw();return}}
+ if(moveDrag&&down&&Math.hypot(x-down.x,y-down.y)>4){updateMove(toWorld(x,y));return}mouse=toWorld(x,y);alignmentGuide=null;hover=(tool==='line'&&chain)?resolveLineSnap(mouse):snapped(mouse);$('coords').textContent='X: '+fmt(mouse.x)+' · Y: '+fmt(mouse.y)+(hover.kind?' · Fang: '+hover.kind:'');draw()});c.addEventListener('pointerup',ev=>{let r=c.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;if(drag){drag=null;down=null;return}if(dimDrag){let moved=dimDrag.moved;if(moved){history.push(JSON.stringify({entities,dims:dimDrag.original,nextId,fixPoint}));if(history.length>80)history.shift();suppressClick=true}dimDrag=null;down=null;refresh();return}
+if(moveDrag){if(moveDrag.moved){history.push(JSON.stringify({entities:moveDrag.original,dims:moveDrag.originalDims,nextId}));if(history.length>80)history.shift();moveDrag=null;down=null;refresh();return}moveDrag=null}if(down&&Math.hypot(x-down.x,y-down.y)<5&&ev.button===0)clickAt(toWorld(x,y));down=null});c.addEventListener('wheel',ev=>{ev.preventDefault();let r=c.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,p=toWorld(x,y);scale=Math.max(.05,Math.min(30,scale*(ev.deltaY<0?1.15:1/1.15)));ox=x-p.x*scale;oy=y+p.y*scale;draw()},{passive:false});c.addEventListener('contextmenu',ev=>ev.preventDefault());document.addEventListener('keydown',ev=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(ev.key==='Escape'){setTool('select')}if(ev.key==='Enter'){setTool('select')}if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'){ev.preventDefault();undo()}if((ev.key==='Delete'||ev.key==='Backspace')&&(sel!==null||selectedDim!==null)){ev.preventDefault();removeSelection()}});
+// V30: one geometry engine used by both PC and mobile UIs.
+window.PlasmaCAD30={
+  makePlate({width,height,thickness,holes=0,diameter=12,inset=25}){
+    const w=Number(width),h=Number(height),t=Number(thickness),r=Number(diameter)/2,s=Number(inset),count=Number(holes);
+    if(![w,h,t].every(x=>Number.isFinite(x)&&x>0))return{ok:false,error:'Breite, Höhe und Dicke müssen größer 0 sein.'};
+    if(count!==0&&count!==2&&count!==4)return{ok:false,error:'Ungültige Lochzahl.'};
+    if(count&&(!Number.isFinite(r)||r<=0||!Number.isFinite(s)||s<=r+0.01||2*s>=Math.min(w,h)))return{ok:false,error:'Bohrungen müssen vollständig innerhalb der Platte liegen. Randabstand vergrößern oder Plattenmaß anpassen.'};
+    const old={entities:clone(entities),dims:clone(dims),nextId,fixPoint};
+    saveHistory();entities=[];dims=[];fixPoint=null;nextId=1;let pts=[point(0,0),point(w,0),point(w,h),point(0,h)];
+    for(let i=0;i<4;i++)line(pts[i],pts[(i+1)%4]);
+    let centers=count===4?[point(s,s),point(w-s,s),point(w-s,h-s),point(s,h-s)]:count===2?[point(s,s),point(w-s,h-s)]:[];
+    for(let p of centers)entities.push({id:id(),type:'circle',c:p,r});
+    const report=cutIssueList(entities,dims);
+    if(!report.ok){entities=old.entities;dims=old.dims;nextId=old.nextId;fixPoint=old.fixPoint;history.pop();refresh();return{ok:false,error:report.errors.join(' | ')}};
+    $('thickness').value=t;$('partName').value='Blechplatte_'+w+'x'+h;sel=null;chain=null;setTool('select');fit();refresh();return{ok:true,counts:report.counts};
+  },
+  snapshot(){return{entities:clone(entities),dims:clone(dims),partName:$('partName').value,thickness:Number($('thickness').value),fixPoint:clone(fixPoint),version:'V30'}},
+  check(){return cutIssueList(entities,dims)},
+  setTool(t){setTool(t)},
+  zoom(factor){if(!(factor>0))return;let x=c.clientWidth/2,y=c.clientHeight/2,p=toWorld(x,y);scale=Math.max(.05,Math.min(30,scale*factor));ox=x-p.x*scale;oy=y+p.y*scale;draw()},
+  fit(){fit()},
+  undo(){undo()},
+  deleteSelection(){removeSelection()},
+  getTool(){return tool},
+  projectFile(filename){let pack=this.snapshot();download(filename||'Plasma_Anfrage_Projekt.json',JSON.stringify(pack,null,2),'application/json')}
+};
+window.addEventListener('resize',resize);resize();guideTool(tool);refresh()})();
+
+</script><script>
+(()=>{'use strict';const $=id=>document.getElementById(id);let role='customer',device=window.matchMedia('(max-width:760px)').matches?'handset':'desktop';if(device==='handset')choose('deviceChoices','device','handset');
+function choose(group,key,value){const parent=$(group);parent.querySelectorAll('[data-'+key+']').forEach(el=>el.classList.toggle('selected',el.dataset[key]===value));}
+$('deviceChoices').addEventListener('click',e=>{const b=e.target.closest('[data-device]');if(b){device=b.dataset.device;choose('deviceChoices','device',device)}});
+$('roleChoices').addEventListener('click',e=>{const b=e.target.closest('[data-role]');if(b){role=b.dataset.role;choose('roleChoices','role',role)}});
+function activate(){document.body.classList.toggle('customer',role==='customer');document.body.classList.toggle('handset',device==='handset');$('modeTitle').textContent=(device==='handset'?'📱 Handy':'🖥 PC')+' · '+(role==='customer'?'Kundenmodus':'Werkstatt-Vorschau');$('modeState').textContent=role==='customer'?'Nur Vorschau: Auftragsversand benötigt Server':'Werkstatt ist noch NICHT passwortgeschützt';$('startOverlay').classList.add('hidden');setTimeout(()=>window.dispatchEvent(new Event('resize')),40)}
+$('startApp').addEventListener('click',activate);
+$('changeMode').addEventListener('click',()=>{$('startOverlay').classList.remove('hidden')});
+$('quickBuild').addEventListener('click',()=>{let r=window.PlasmaCAD30.makePlate({width:$('quickW').value,height:$('quickH').value,thickness:$('quickT').value,holes:$('quickCount').value,diameter:$('quickDia').value,inset:$('quickInset').value});$('quickInfo').textContent=r.ok?'✓ Platte mit '+(r.counts.circle||0)+' Bohrungen erstellt. Weiter unten kannst du die Geometrie kontrollieren.':'⚠ '+r.error});
+$('quickSketch').addEventListener('click',()=>{document.getElementById('canvas').scrollIntoView({behavior:'smooth',block:'center'})});
+const cad=window.PlasmaCAD30;
+$('mobileToolbar').addEventListener('click',e=>{const b=e.target.closest('[data-mtool]');if(b)cad.setTool(b.dataset.mtool)});
+$('zoomPlus').addEventListener('click',()=>cad.zoom(1.3));
+$('zoomMinus').addEventListener('click',()=>cad.zoom(1/1.3));
+$('zoomAll').addEventListener('click',()=>cad.fit());
+$('mobileUndo').addEventListener('click',()=>cad.undo());
+$('mobileDelete').addEventListener('click',()=>cad.deleteSelection());
+$('mobileDock').addEventListener('click',e=>{const b=e.target.closest('[data-mnav]');if(!b)return;document.querySelectorAll('[data-mnav]').forEach(el=>el.classList.toggle('active',el===b));const dest={plate:'mobileBuilder',sketch:'canvas',request:'customerRequest'}[b.dataset.mnav];if(dest)$(dest).scrollIntoView({behavior:'smooth',block:'center'})});
+$('openRequest').addEventListener('click',()=>{$('customerRequest').scrollIntoView({behavior:'smooth',block:'center'})});
+function requestData(){let r=window.PlasmaCAD30.check();if(!r.ok){$('requestStatus').textContent='⚠ Bitte erst die Schneidgeometrie korrigieren: '+r.errors.slice(0,3).join('; ');return null}let name=$('custName').value.trim(),email=$('custEmail').value.trim(),qty=Number($('custQty').value);if(!name||!/^\S+@\S+\.\S+$/.test(email)||!Number.isInteger(qty)||qty<1){$('requestStatus').textContent='⚠ Bitte Name, gültige E-Mail und Stückzahl eingeben.';return null}return{schema:'plasma-cad-request-v1',status:'ENTWURF_NICHT_GESENDET',customer:{name,email,quantity:qty,material:$('custMat').value,notes:$('custNotes').value},createdAt:new Date().toISOString(),drawing:window.PlasmaCAD30.snapshot(),validation:{ok:true,counts:r.counts},destination:'tom.pom.ta85@gmail.com'}}
+$('prepareRequest').addEventListener('click',()=>{const d=requestData();if(!d)return;let file=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='Zuschnittanfrage_'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);$('requestStatus').textContent='✓ Anfrage-Datei gespeichert. Noch NICHT versendet! Später übermittelt ein Server diese Daten und die DXF automatisch.'});
+$('emailDraft').addEventListener('click',()=>{const d=requestData();if(!d)return;let subj='Zuschnittanfrage: '+d.drawing.partName,body='Neue Zuschnittanfrage (Prototyp)\nName: '+d.customer.name+'\nE-Mail: '+d.customer.email+'\nStück: '+d.customer.quantity+'\nMaterial: '+d.customer.material+'\nDicke: '+d.drawing.thickness+' mm\nHinweise: '+d.customer.notes+'\n\nWICHTIG: Die Anfrage-/Projektdatei muss derzeit separat angehängt werden. Ein automatischer DXF-Anhang ist noch nicht verfügbar.';location.href='mailto:tom.pom.ta85@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);$('requestStatus').textContent='E-Mail-Entwurf geöffnet, sofern dein Gerät eine Mail-App zugeordnet hat. Bitte die Anfrage-Datei separat anhängen.'});
+})();
+</script></body></html>
