@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlasmaZuschnitt CAD V47 – Blechassistent & Skizzierer</title><style>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlasmaZuschnitt CAD V48 – Blechassistent & Skizzierer</title><style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#e9f0f6;font:14px system-ui,Segoe UI,sans-serif}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#182633;padding:14px 20px;border-bottom:1px solid #324657}h1{font-size:19px;margin:0}small{color:#9fb1c2}.layout{display:grid;grid-template-columns:290px minmax(350px,1fr) 290px;gap:12px;padding:12px;height:calc(100vh - 72px);min-height:620px}.panel{background:#182633;border:1px solid #304454;border-radius:11px;padding:14px;overflow:auto}.panel h3{margin:4px 0 12px;font-size:15px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}button,input,select{font:inherit;border-radius:7px;border:1px solid #53697a;background:#0d1b28;color:#f4f7fb;padding:8px;min-width:0}button{cursor:pointer}button:hover{border-color:#6fd9c3}button.active{background:#147a6a;border-color:#49d4b5}button.wide{width:100%;margin-top:8px}button.primary{background:#1b977d;border-color:#32bda1;color:white;font-weight:700}button.danger{border-color:#b65a5a}label{display:block;color:#b8cbd7;font-size:12px;margin:9px 0 4px}.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fieldrow label{margin-top:7px}input{width:100%}.canvaswrap{position:relative;min-height:460px;border-radius:11px;border:1px solid #304454;overflow:hidden;background:#0b1520}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}.floating{position:absolute;left:12px;top:12px;background:#142332d9;border:1px solid #3b5465;border-radius:7px;padding:8px 11px;pointer-events:none;font-size:12px}.bottom{position:absolute;bottom:10px;left:10px;right:10px;display:flex;gap:10px;justify-content:space-between;pointer-events:none}.chip{background:#172c3ae8;border:1px solid #3b5465;padding:7px;border-radius:7px;font-size:12px}.muted{color:#9fb1c2}.note{font-size:12px;line-height:1.5;color:#b6c7d3}.status{padding:10px;border:1px solid #40596b;border-radius:8px;background:#0e1e2b;margin:10px 0;white-space:pre-wrap;font-size:12px}.ok{color:#64e3b8}.bad{color:#ff9898}.warn{color:#ffcb75}.divider{height:1px;background:#33495b;margin:15px 0}.dimlist{max-height:180px;overflow:auto}.dimitem{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:5px 0;border-bottom:1px solid #34495a}.dimitem button{padding:3px 7px}.dimitem.chosen{background:#60420d;border-radius:5px;outline:1px solid #ffad37}.dimitem span{cursor:pointer;flex:1}.dimitem.chosen span{color:#ffd18c}.hint{font-size:12px;color:#9fb1c2;line-height:1.45}@media(max-width:1100px){.layout{grid-template-columns:240px 1fr;grid-template-rows:minmax(500px,1fr) auto;height:auto}.canvaswrap{min-height:600px}.right{grid-column:1/-1}}@media(max-width:680px){.layout{display:flex;flex-direction:column}.canvaswrap{height:65vh;min-height:420px}.panel{overflow:visible}}
 
 .guide{margin:12px 0;padding:12px;background:#102c37;border:1px solid #3a8f91;border-radius:9px;line-height:1.5;color:#e8faf7;font-size:12.5px}
@@ -353,7 +353,7 @@ header button:hover{background:#ffffff20!important}
 #customerBanner{background:linear-gradient(90deg,#fff7ed,#fff)!important;border-bottom:1px solid #fed7aa!important;color:#9a3412!important}
 @media(max-width:740px){#modebar{gap:6px!important}#modebar button{font-size:12px!important;padding:8px 10px!important}.v37-start-actions button{width:100%}}
 
-/* V47: high contrast choice and compact technical layout */
+/* V48: high contrast choice and compact technical layout */
 #assistantScreen .as-shape{border:2px solid #d4e0e8!important;background:#fff!important;position:relative;transition:border-color .15s,box-shadow .15s,background .15s}
 #assistantScreen .as-shape.selected{border:3px solid #0d8b8a!important;background:linear-gradient(140deg,#e8f8f7,#f4fbff)!important;box-shadow:0 0 0 3px #0d8b8a24,0 9px 22px #145b7420!important}
 
@@ -371,21 +371,21 @@ header button:hover{background:#ffffff20!important}
 #assistantScreen .as-preview svg{background:repeating-linear-gradient(0deg,#f6f9fc 0 19px,#eaf1f6 20px),repeating-linear-gradient(90deg,transparent 0 19px,#eaf1f6 20px)!important;border-color:#d6e4ee!important}
 @media(max-width:740px){#assistantScreen .as-choice{align-items:stretch}.v39-check{font-size:12px}}
 
-/* V47 – mobile readability and discreet dimension typography */
+/* V48 – mobile readability and discreet dimension typography */
 #assistantScreen .as-sub{line-height:1.52;letter-spacing:.005em}
 #assistantScreen .as-preview-summary{line-height:1.5;padding-top:10px}
 #assistantScreen .as-preview svg{overflow:visible}
 #assistantScreen .as-choice p{line-height:1.55}
 @media(max-width:740px){#assistantScreen .as-preview .v35-preview-head{gap:12px}#assistantScreen .as-preview .v35-preview-head h3{letter-spacing:-.01em}#assistantScreen .as-top p{line-height:1.5}}
 
-/* V47: mobile numeric input and native sheet-thickness picker */
+/* V48: mobile numeric input and native sheet-thickness picker */
 #assistantScreen input[type="number"]{font-variant-numeric:tabular-nums}
 #assistantScreen select#asT{appearance:auto;-webkit-appearance:menulist;min-height:46px;background:#f4fafc;border:1.5px solid #8ab2b9;font-weight:720;color:#13414c;cursor:pointer}
 #assistantScreen .v40-input-note{font-size:11px;line-height:1.35;color:#6b7d87;margin:5px 0 0}
 #v40ThicknessCustom:not([hidden]){display:block;margin-top:8px;background:white}
 @media(max-width:740px){#assistantScreen input[type="number"]{font-size:16px!important}#assistantScreen select#asT{font-size:17px!important;min-height:48px}}
 
-/* V47 – Mobile: live drawing directly above the active dimension editors.
+/* V48 – Mobile: live drawing directly above the active dimension editors.
    The desktop two-column arrangement stays unchanged. */
 @media(max-width:740px){
   #assistantScreen[data-current-step="1"] .as-columns > .as-preview,
@@ -399,7 +399,7 @@ header button:hover{background:#ffffff20!important}
   #assistantScreen[data-current-step="2"] .as-preview .as-sub{display:none}
 }
 
-/* V47 – request with generated attachments */
+/* V48 – request with generated attachments */
 #assistantScreen .v43-privacy{display:flex;align-items:flex-start;gap:10px;margin:14px 0 12px;padding:12px;border:1px solid #d5e5e9;border-radius:12px;background:#f6fbfc;color:#254456;font-size:12px;line-height:1.5;font-weight:500}
 #assistantScreen .v43-privacy input{height:19px;width:19px;min-width:19px;flex:0 0 19px;accent-color:#0f766e;margin:1px 0 0}
 #assistantScreen .v43-privacy a{color:#0d6e8d;font-weight:700}
@@ -410,7 +410,7 @@ header button:hover{background:#ffffff20!important}
 #assistantScreen #asRequestStatus{margin-top:10px;line-height:1.55}
 @media(max-width:740px){#assistantScreen .v43-attachments b{flex-basis:100%}#assistantScreen .as-requestActions{gap:10px}}
 
-/* V47: clear mail order, primary CTA immediately after consent */
+/* V48: clear mail order, primary CTA immediately after consent */
 #assistantScreen .v43-submit{display:block;width:100%;min-height:52px;margin:5px 0 12px;font-size:16px;font-weight:750;letter-spacing:.01em;border-radius:12px}
 #assistantScreen .v43-privacy{margin-bottom:9px}
 #assistantScreen .v43-attachments{margin:16px 0 12px}
@@ -418,7 +418,7 @@ header button:hover{background:#ffffff20!important}
 @media(max-width:740px){#assistantScreen .v43-submit{font-size:16px;min-height:54px}}
 
 
-/* V47 – sketcher request mail with attachments + own 3D preview */
+/* V48 – sketcher request mail with attachments + own 3D preview */
 #customerRequest .v44-requestbox{margin-top:14px;padding-top:12px;border-top:1px dashed #c9ddd2}
 #customerRequest .v44-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px;color:#60788a;font-size:12px}
 #customerRequest .v44-badges span{background:#eaf6f5;border:1px solid #c6e4e1;border-radius:999px;color:#0e615c;padding:6px 10px;font-weight:650}
@@ -443,7 +443,7 @@ header button:hover{background:#ffffff20!important}
 .v44-sketch3d-note{color:#7b897e;font-size:11px;line-height:1.5;margin:12px 0 0}
 @media(max-width:740px){#customerRequest .v44-actions{flex-direction:column}#customerRequest .v44-actions button{width:100%}.v44-sketch3d-panel{padding:11px}.v44-sketch3d-head strong{font-size:16px}.v44-sketch3d-head p{font-size:11px}#v44Sketch3DCanvas{max-height:55vh}}
 
-/* V47 unified requests, consistent hierarchy and material preview */
+/* V48 unified requests, consistent hierarchy and material preview */
 #customerRequest{background:#f8fbfc;border:1px solid #cddfe5;border-radius:14px;padding:16px;color:#254456}
 #customerRequest h3{color:#123e49;font-size:18px}
 #customerRequest label{color:#365566;font-weight:650;font-size:12px}
@@ -466,32 +466,59 @@ header button:hover{background:#ffffff20!important}
 #asRequestStatus,#requestStatus{font-weight:600;line-height:1.5}
 #asMailDraft:disabled,#sketchSendRequest:disabled{opacity:.8;cursor:progress}
 
-/* V47: clear native background submission without intermediary redirect */
+/* V48: clear native background submission without intermediary redirect */
 #asRequestStatus,#requestStatus{overflow-wrap:anywhere}
+
+/* V48: nonbinding calculation preview, fast readable request UI */
+.v48-quote{color:#213f49;background:#fff;border:1px solid #b9d7d6;border-radius:14px;padding:14px;margin:17px 0 14px;font-size:13px;line-height:1.5}
+.v48-quote h4{margin:0 0 6px;font-size:16px;color:#135d57}
+.v48-quote .v48-lead{margin:0 0 11px;color:#5a737c;font-size:12px}
+.v48-quote .v48-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.v48-quote .v48-kpi{border:1px solid #e1eceb;background:#f7fbfa;border-radius:9px;padding:9px}
+.v48-quote .v48-kpi b{display:block;font-size:17px;color:#145c55;font-variant-numeric:tabular-nums}
+.v48-quote .v48-kpi small{display:block;font-size:11px;color:#5b747a}
+.v48-quote .v48-price{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 7px;border-top:1px solid #d8e7e5;margin-top:10px}
+.v48-quote .v48-price b{font-size:24px;color:#0c695b}
+.v48-quote .v48-fine{display:block;font-size:11px;color:#657b83;line-height:1.5;margin-top:7px}
+.v48-quote .v48-row{display:flex;justify-content:space-between;gap:9px;margin:3px 0;color:#496772}
+.v48-quote .v48-row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.v48-quote .v48-invalid{color:#8e4b18}
+#asRequestStatus,#requestStatus{min-height:45px;white-space:pre-wrap}
+@media(max-width:740px){.v48-quote{padding:12px}.v48-quote .v48-kpis{gap:6px}}
 </style></head><body><script>
-// V47: one lightweight PNG encoder for request images. Live 3D models stay high resolution.
+// V48: one lightweight PNG encoder for request images. Live 3D models stay high resolution.
 window.PlasmaSendOptimize={
   // Submit a native multipart form into a hidden frame: no top-level navigation.
   // Cross-origin pages cannot be inspected: a frame load is NOT delivery proof.
   backgroundSubmit(form,status,button){
     const frame=document.createElement('iframe');
     const name='plasmaMail_'+Date.now()+'_'+Math.floor(Math.random()*100000);
-    frame.name=name;
-    frame.title='Zuschnittanfrage wird übertragen';
+    frame.name=name;frame.title='Anfrage an FormSubmit übertragen';
     frame.style.cssText='position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none;left:-10000px;top:0';
-    document.body.append(frame);
-    form.target=name;
-    let started=false,complete=false;
+    document.body.append(frame);form.target=name;
+    let elapsed=0,done=false,begin=performance.now();
+    const initial='Die Dateien sind erstellt. Übertragung an FormSubmit läuft. Bitte dieses Fenster geöffnet lassen.';
+    status.textContent=initial;button.textContent='Übertragung läuft …';
+    const timer=setInterval(()=>{
+      if(done){clearInterval(timer);return}
+      elapsed=Math.round((performance.now()-begin)/1000);
+      if(elapsed<12){status.textContent=initial+' ('+elapsed+' s)'}
+      else{status.textContent='FormSubmit antwortet noch nicht ('+elapsed+' s). Das hängt nicht mehr an der DXF- oder Bilderstellung. Die Anfrage kann bereits auf dem Weg sein. Bitte nicht mehrfach klicken.';}
+      if(elapsed>=30){
+       done=true;clearInterval(timer);button.disabled=false;
+       button.textContent='Nur bei fehlender E-Mail erneut senden';
+       status.textContent='Der Versanddienst hat innerhalb von 30 Sekunden keine überprüfbare Rückmeldung geliefert. Die Übertragung kann trotzdem erfolgt sein. Bitte zunächst dein Outlook-Postfach kontrollieren, bevor du eine weitere Anfrage versendest.';
+      }
+    },1000);
+    // A cross-origin iframe load does not prove a delivered email.
     frame.addEventListener('load',()=>{
-      if(!started||complete)return;
-      complete=true;
-      status.textContent='Die Anfrage wurde an den Versanddienst übergeben. Bitte prüfe das E-Mail-Postfach auf den Eingang mit drei Anlagen. Die Zustellung kann diese Website nicht selbst bestätigen.';
-      button.textContent='✓ Anfrage übergeben';
+      if(done)return;
+      try{if(frame.contentWindow?.location?.href==='about:blank')return}catch(_){}
+      done=true;clearInterval(timer);
+      status.textContent='Die Übertragung hat eine Rückmeldung vom Versanddienst erhalten. Bitte kontrolliere Outlook auf den Eingang der drei Anhänge. Die E-Mail-Zustellung kann diese Website nicht bestätigen.';
+      button.textContent='✓ Übergabe beendet';
     });
-    // Keep the hidden form/frame alive while the browser performs the upload.
-    // Do not claim a confirmed delivery when a third-party page blocks embedding.
-    started=true;
-    form.requestSubmit();
+    try{form.requestSubmit()}catch(e){done=true;clearInterval(timer);throw e}
   },
  nextPaint:()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))),
  async png(canvas,maxW=1100,maxH=760){
@@ -504,8 +531,9 @@ window.PlasmaSendOptimize={
  format:(bytes)=>(bytes/1024).toLocaleString('de-DE',{maximumFractionDigits:0})+' KB'
 };
 </script>
-<header><div><h1>⚙ PlasmaZuschnitt CAD <small>V47 · Blechassistent & Skizzierer</small></h1><small>Maße in mm · Offline nutzbar · DXF R12 (mm)</small></div><div><button id="undo">↶ Rückgängig</button> <button id="fit">⤢ Alles anzeigen</button> <button id="save">Projekt speichern</button> <button id="load">Projekt öffnen</button><input type="file" id="file" accept=".json" hidden></div></header><div id="modebar"><strong id="modeTitle">V47 · Skizzierer</strong><span class="mode-note" id="modeState">CAD und Zuschnittanfragen</span><button id="changeMode">⌂ Startseite</button><button id="clearProject">↺ Neu beginnen</button><button id="openAssistant">▦ Blechassistent</button><button id="openRequest">✉ Zuschnitt anfragen</button></div><div id="customerBanner">Kundenansicht ohne Benutzeranmeldung. Der Versand erfolgt über den angebundenen Formulardienst.</div><section id="mobileBuilder"><div class="mobileCard"><h2>📐 Schnelle Blechplatte</h2><p class="hint">Maße eingeben und „Platte erstellen“ tippen. Dadurch wird die bisherige Zeichnung ersetzt. Im Skizzierer kannst du anschließend weiterarbeiten.</p><div class="mobileInputs"><div><label for="quickW">Breite (mm)</label><input id="quickW" type="number" value="200" min="1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickH">Höhe (mm)</label><input id="quickH" type="number" value="120" min="1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickT">Dicke (mm)</label><input id="quickT" type="number" value="8" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickCount">Bohrungen</label><select id="quickCount"><option value="0">Keine</option><option value="2">2 diagonal</option><option value="4" selected>4 an den Ecken</option></select></div><div><label for="quickDia">Bohrung Ø (mm)</label><input id="quickDia" type="number" value="12" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickInset">Randabstand Mittelpunkt (mm)</label><input id="quickInset" type="number" value="25" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div></div><div class="mobileActions"><button id="quickBuild" class="primary">✓ Platte erstellen</button><button id="quickSketch">✎ Im Skizzierer weiterzeichnen</button></div><div class="hint" id="quickInfo"></div></div></section><div id="mobileToolbar" role="toolbar" aria-label="Zeichenwerkzeuge für Handy"><button class="mobile-tool active" data-mtool="select">↖ Auswahl</button><button class="mobile-tool" data-mtool="line">╱ Linie</button><button class="mobile-tool" data-mtool="rect">▭ Rechteck</button><button class="mobile-tool" data-mtool="circle">◯ Kreis</button><button class="mobile-tool" data-mtool="dim">↔ Maß</button><button class="mobile-tool" data-mtool="fillet">◠ Rundung</button><button class="mobile-tool" data-mtool="pan">✋ Ansicht</button></div><div id="mobileTouchHint">Tippe zum Zeichnen. Mit <b>✋ Ansicht</b> verschiebst du das Blatt; mit + und − zoomst du. Für genaue Werte Bemaßung wählen.</div><main class="layout"><aside class="panel"><h3>1 · Werkzeug wählen</h3><div class="buttons" id="tools"><button data-tool="select" class="active">↖ Auswählen</button><button data-tool="line">╱ Linienzug</button><button data-tool="rect">▭ Rechteck</button><button data-tool="circle">◯ Kreis</button><button data-tool="dim">↔ Bemaßung</button><button data-tool="fillet">◠ Abrunden</button><button data-tool="pan">✋ Verschieben</button></div><div class="guide" id="guide" aria-live="polite"><div class="guide-title">↖ Auswählen</div><div id="guideText">Klicke eine Linie, einen Kreis oder einen Maßwert an. Zum Löschen <kbd>Entf</kbd> drücken. Ziehe einen Maßwert, um seine Maßlinie zu verschieben.</div><div class="guide-footer" id="guideStep">Tipp: Doppelklick auf einen Maßwert ändert das Maß.</div></div><p class="hint">Wähle ein Werkzeug. Die Anleitung zeigt dir den nächsten Schritt.</p><div class="divider"></div><h3>2 · Auftrag / Material</h3><label>Bauteilname</label><input id="partName" placeholder="z. B. Halteplatte" value="Bauteil"><label>Blechdicke t (mm)</label><input id="thickness" type="number" min="0.1" step="0.1" value="6" inputmode="decimal" enterkeyhint="done"><div class="divider"></div><details class="advanced"><summary>Weitere Einstellungen</summary><h3>Zeicheneinstellungen</h3><div class="fieldrow"><div><label>Raster (mm)</label><input type="number" id="grid" min="0.1" value="10" step="1" inputmode="decimal" enterkeyhint="done"></div><div><label>Fangradius (Pixel)</label><input type="number" id="snapPx" min="4" max="40" value="18" inputmode="decimal" enterkeyhint="done"></div></div><label><input id="snap" type="checkbox" checked style="width:auto"> Endpunkt- & Mittelpunktfang</label><label><input id="ortho" type="checkbox" checked style="width:auto"> Automatisch horizontal / vertikal (± 8°)</label><label><input id="gridSnap" type="checkbox" style="width:auto"> Rasterfang</label><label><input id="showDims" type="checkbox" checked style="width:auto"> Bemaßungen anzeigen</label><div class="divider"></div><h3>Kanten abrunden</h3><p class="hint">Abrunden auswählen, zwei angrenzende Kanten anklicken und Radius bestätigen. Das Radiusmaß kannst du anschließend doppelklicken.</p><label for="filletRadius">Vorgaberadius R (mm)</label><input id="filletRadius" type="number" min="0.01" step="0.5" value="5" inputmode="decimal" enterkeyhint="done"><div class="divider"></div><h3>Fixpunkt (optional)</h3><p class="hint">Fixpunkt wählen und einen vorhandenen Endpunkt anklicken. Das verhindert Verschieben der ganzen Kontur. Ohne Fixpunkt bleibt die Zeichnung frei verschiebbar.</p><button class="wide" id="pinPoint">📌 Fixpunkt setzen</button><button class="wide" id="unpinPoint">Fixpunkt lösen</button><div id="pinInfo" class="hint">Kein Fixpunkt gesetzt</div><div class="divider"></div><h3>Neue Geometrie exakt eingeben</h3><p class="hint">Für den Linienzug: Länge und Winkel ab dem letzten Punkt. Winkel 0° = rechts, 90° = oben.</p><div class="fieldrow"><div><label>Länge (mm)</label><input id="newLen" type="number" value="100" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label>Winkel (°)</label><input id="newAng" type="number" value="0" step="any" inputmode="decimal" enterkeyhint="done"></div></div><button class="wide" id="addExact">Linie mit Länge/Winkel setzen</button><p class="hint">Für Kreise: Mittelpunkt und Kreisrand anklicken; den Durchmesser danach per Bemaßung festlegen.</p><div class="divider"></div></details><div class="helpkeys"><b>Tastenkürzel</b><div><kbd>Entf</kbd> Auswahl oder Maß entfernen</div><div><kbd>Strg</kbd> + <kbd>Z</kbd> rückgängig</div><div><kbd>Esc</kbd> Werkzeug beenden</div><div><kbd>Mausrad</kbd> zoomen</div></div><button class="wide danger" id="delete">🗑 Ausgewähltes löschen</button><button class="wide" id="clear">Zeichnung leeren</button></aside><section class="canvaswrap"><button id="sketch3DQuick" type="button" title="3D-Vorschau der Skizze öffnen">◈ 3D-Ansicht</button><canvas id="canvas"></canvas><div id="mobileZoom"><button id="zoomPlus" aria-label="Vergrößern">+</button><button id="zoomMinus" aria-label="Verkleinern">−</button><button id="zoomAll" aria-label="Alles zeigen">⤢</button></div><div class="floating" id="tip">Werkzeug „Auswählen“ · Linie anklicken zum Bearbeiten</div><div class="bottom"><div class="chip" id="coords">X: 0,00 · Y: 0,00</div><div class="chip" id="zoom">Zoom: 100%</div></div></section><aside class="panel right"><h3>Element bearbeiten</h3><div id="editor" class="note">Wähle eine Linie oder einen Kreis. Du kannst dann Länge, Winkel, horizontale/vertikale Ausrichtung und Durchmesser exakt ändern.</div><div class="divider"></div><details class="advanced"><summary>Erweiterte Kreispositionierung</summary><h3>Kreismittelpunkt zu einer Kante</h3><p class="hint">Bemaßung → Kreismittelpunkt → gerade Bezugskante. Alternativ die Felder hier nutzen.</p><button id="chooseRef" class="wide">Referenzlinie wählen</button><div id="circleRef" class="hint">Kreis auswählen und Referenzlinie festlegen.</div><label>Abstand Mittelpunkt – Linie (mm, vorzeichenbehaftet)</label><input id="centerOffset" type="number" step="any" value="20" inputmode="decimal" enterkeyhint="done"><button id="applyOffset" class="wide">Mittelpunktabstand festlegen 🔒</button><div class="divider"></div></details><h3>Bemaßungen</h3><p class="hint">Maß anklicken = auswählen · Doppelklick = bearbeiten · Entf = lösen. Ein gesperrtes Maß ist mit 🔒 markiert.</p><div class="dimlist" id="dimlist"></div><div class="divider"></div><section id="customerRequest"><h3 style="margin:0 0 7px">✉ Zuschnittanfrage</h3><p class="hint">Kontaktdaten und Stückzahl eingeben. Die Dateien werden beim Absenden automatisch erstellt.</p><div class="requestGrid"><div><label for="custName">Name</label><input id="custName" placeholder="Vor- und Nachname" autocomplete="name"></div><div><label for="custEmail">E-Mail</label><input id="custEmail" type="email" placeholder="kunde@beispiel.de" autocomplete="email"></div><div><label for="custQty">Stückzahl</label><input id="custQty" type="number" min="1" step="1" value="1" inputmode="numeric" enterkeyhint="done"></div><div><label for="custMat">Werkstoff</label><select id="custMat"><option>S235</option><option>S355</option><option>Edelstahl</option><option>Aluminium</option><option>Sonstiges / offen</option></select></div></div><label for="custNotes">Hinweise</label><textarea id="custNotes" placeholder="z. B. entgraten, gewünschter Liefertermin ..."></textarea><div class="v44-requestbox"><div class="v44-actions"><button id="sketchOpen3D" type="button">◈ 3D-Vorschau öffnen</button></div><div class="v44-badges"><span>DXF-Datei</span><span>2D-Skizze (PNG)</span><span>3D-Ansicht (PNG)</span></div><label class="v44-privacy"><input type="checkbox" id="sketchSendConsent"> <span>Ich stimme der Übermittlung meiner Kontaktdaten und Zeichnungen zur Bearbeitung der Anfrage über <a href="https://formsubmit.co" target="_blank" rel="noopener noreferrer">FormSubmit</a> zu.</span></label><button id="sketchSendRequest" type="button" class="v44-primary">✉ Zuschnittanfrage senden</button><div class="v44-subhint">Versand ohne Roboterprüfung direkt im Hintergrund: DXF, Skizze und 3D-Bild an <b>stahl.zuschnitt@outlook.de</b> übermittelt.</div></div><div id="requestStatus" aria-live="polite"></div></section><h3>3 · Konturprüfung</h3><p class="hint">Prüfung von Endpunkten, Kreisbögen, Überschneidungen, doppelten Schneidwegen und gesperrten Maßen. Bei MyPlasma alle Konturen einschließlich Bohrungen gemeinsam auswählen.</p><div class="status" id="validation"></div><button class="wide primary" id="export">⬇ DXF exportieren</button><details class="advanced"><summary>Expertenoptionen zum DXF-Export</summary><p class="hint">Aus Sicherheitsgründen ist der Export bei offenen, widersprüchlichen oder sich schneidenden Konturen gesperrt.</p></details><p class="note">Materialdicke steht im Dateinamen und in der Projektdatei, nicht als Schneidkontur in der DXF. Nur Schneidgeometrie wird exportiert – Bemaßungen bleiben Konstruktionshilfen. Linien und Bögen bleiben getrennte DXF-Elemente. DXF enthält LINE, ARC und CIRCLE, Einheit mm. </p></aside></main><nav id="mobileDock" aria-label="Handy-Navigation"><button data-mnav="plate">▭<br>Platte</button><button data-mnav="sketch" class="active">✎<br>Zeichnen</button><button id="mobileAssistant">✦<br>Assistent</button><button id="mobileUndo">↶<br>Zurück</button><button id="mobileDelete">⌫<br>Löschen</button><button data-mnav="request">✉<br>Anfrage</button></nav><section id="assistantScreen" role="dialog" aria-label="Blechassistent" aria-modal="true">
-<div class="as-shell"><div class="as-top"><div><span class="as-pill">PlasmaZuschnitt CAD · V47</span><h2>✦ Blechassistent</h2><p>Schritt für Schritt zur fertigen Schneidkontur – auch ohne CAD-Kenntnisse.</p></div><button id="asExit">⌂ Zur Startseite</button></div>
+<header><div><h1>⚙ PlasmaZuschnitt CAD <small>V48 · Blechassistent & Skizzierer</small></h1><small>Maße in mm · Offline nutzbar · DXF R12 (mm)</small></div><div><button id="undo">↶ Rückgängig</button> <button id="fit">⤢ Alles anzeigen</button> <button id="save">Projekt speichern</button> <button id="load">Projekt öffnen</button><input type="file" id="file" accept=".json" hidden></div></header><div id="modebar"><strong id="modeTitle">V48 · Skizzierer</strong><span class="mode-note" id="modeState">CAD und Zuschnittanfragen</span><button id="changeMode">⌂ Startseite</button><button id="clearProject">↺ Neu beginnen</button><button id="openAssistant">▦ Blechassistent</button><button id="openRequest">✉ Zuschnitt anfragen</button></div><div id="customerBanner">Kundenansicht ohne Benutzeranmeldung. Der Versand erfolgt über den angebundenen Formulardienst.</div><section id="mobileBuilder"><div class="mobileCard"><h2>📐 Schnelle Blechplatte</h2><p class="hint">Maße eingeben und „Platte erstellen“ tippen. Dadurch wird die bisherige Zeichnung ersetzt. Im Skizzierer kannst du anschließend weiterarbeiten.</p><div class="mobileInputs"><div><label for="quickW">Breite (mm)</label><input id="quickW" type="number" value="200" min="1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickH">Höhe (mm)</label><input id="quickH" type="number" value="120" min="1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickT">Dicke (mm)</label><input id="quickT" type="number" value="8" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickCount">Bohrungen</label><select id="quickCount"><option value="0">Keine</option><option value="2">2 diagonal</option><option value="4" selected>4 an den Ecken</option></select></div><div><label for="quickDia">Bohrung Ø (mm)</label><input id="quickDia" type="number" value="12" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickInset">Randabstand Mittelpunkt (mm)</label><input id="quickInset" type="number" value="25" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div></div><div class="mobileActions"><button id="quickBuild" class="primary">✓ Platte erstellen</button><button id="quickSketch">✎ Im Skizzierer weiterzeichnen</button></div><div class="hint" id="quickInfo"></div></div></section><div id="mobileToolbar" role="toolbar" aria-label="Zeichenwerkzeuge für Handy"><button class="mobile-tool active" data-mtool="select">↖ Auswahl</button><button class="mobile-tool" data-mtool="line">╱ Linie</button><button class="mobile-tool" data-mtool="rect">▭ Rechteck</button><button class="mobile-tool" data-mtool="circle">◯ Kreis</button><button class="mobile-tool" data-mtool="dim">↔ Maß</button><button class="mobile-tool" data-mtool="fillet">◠ Rundung</button><button class="mobile-tool" data-mtool="pan">✋ Ansicht</button></div><div id="mobileTouchHint">Tippe zum Zeichnen. Mit <b>✋ Ansicht</b> verschiebst du das Blatt; mit + und − zoomst du. Für genaue Werte Bemaßung wählen.</div><main class="layout"><aside class="panel"><h3>1 · Werkzeug wählen</h3><div class="buttons" id="tools"><button data-tool="select" class="active">↖ Auswählen</button><button data-tool="line">╱ Linienzug</button><button data-tool="rect">▭ Rechteck</button><button data-tool="circle">◯ Kreis</button><button data-tool="dim">↔ Bemaßung</button><button data-tool="fillet">◠ Abrunden</button><button data-tool="pan">✋ Verschieben</button></div><div class="guide" id="guide" aria-live="polite"><div class="guide-title">↖ Auswählen</div><div id="guideText">Klicke eine Linie, einen Kreis oder einen Maßwert an. Zum Löschen <kbd>Entf</kbd> drücken. Ziehe einen Maßwert, um seine Maßlinie zu verschieben.</div><div class="guide-footer" id="guideStep">Tipp: Doppelklick auf einen Maßwert ändert das Maß.</div></div><p class="hint">Wähle ein Werkzeug. Die Anleitung zeigt dir den nächsten Schritt.</p><div class="divider"></div><h3>2 · Auftrag / Material</h3><label>Bauteilname</label><input id="partName" placeholder="z. B. Halteplatte" value="Bauteil"><label>Blechdicke t (mm)</label><input id="thickness" type="number" min="0.1" step="0.1" value="6" inputmode="decimal" enterkeyhint="done"><div class="divider"></div><details class="advanced"><summary>Weitere Einstellungen</summary><h3>Zeicheneinstellungen</h3><div class="fieldrow"><div><label>Raster (mm)</label><input type="number" id="grid" min="0.1" value="10" step="1" inputmode="decimal" enterkeyhint="done"></div><div><label>Fangradius (Pixel)</label><input type="number" id="snapPx" min="4" max="40" value="18" inputmode="decimal" enterkeyhint="done"></div></div><label><input id="snap" type="checkbox" checked style="width:auto"> Endpunkt- & Mittelpunktfang</label><label><input id="ortho" type="checkbox" checked style="width:auto"> Automatisch horizontal / vertikal (± 8°)</label><label><input id="gridSnap" type="checkbox" style="width:auto"> Rasterfang</label><label><input id="showDims" type="checkbox" checked style="width:auto"> Bemaßungen anzeigen</label><div class="divider"></div><h3>Kanten abrunden</h3><p class="hint">Abrunden auswählen, zwei angrenzende Kanten anklicken und Radius bestätigen. Das Radiusmaß kannst du anschließend doppelklicken.</p><label for="filletRadius">Vorgaberadius R (mm)</label><input id="filletRadius" type="number" min="0.01" step="0.5" value="5" inputmode="decimal" enterkeyhint="done"><div class="divider"></div><h3>Fixpunkt (optional)</h3><p class="hint">Fixpunkt wählen und einen vorhandenen Endpunkt anklicken. Das verhindert Verschieben der ganzen Kontur. Ohne Fixpunkt bleibt die Zeichnung frei verschiebbar.</p><button class="wide" id="pinPoint">📌 Fixpunkt setzen</button><button class="wide" id="unpinPoint">Fixpunkt lösen</button><div id="pinInfo" class="hint">Kein Fixpunkt gesetzt</div><div class="divider"></div><h3>Neue Geometrie exakt eingeben</h3><p class="hint">Für den Linienzug: Länge und Winkel ab dem letzten Punkt. Winkel 0° = rechts, 90° = oben.</p><div class="fieldrow"><div><label>Länge (mm)</label><input id="newLen" type="number" value="100" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label>Winkel (°)</label><input id="newAng" type="number" value="0" step="any" inputmode="decimal" enterkeyhint="done"></div></div><button class="wide" id="addExact">Linie mit Länge/Winkel setzen</button><p class="hint">Für Kreise: Mittelpunkt und Kreisrand anklicken; den Durchmesser danach per Bemaßung festlegen.</p><div class="divider"></div></details><div class="helpkeys"><b>Tastenkürzel</b><div><kbd>Entf</kbd> Auswahl oder Maß entfernen</div><div><kbd>Strg</kbd> + <kbd>Z</kbd> rückgängig</div><div><kbd>Esc</kbd> Werkzeug beenden</div><div><kbd>Mausrad</kbd> zoomen</div></div><button class="wide danger" id="delete">🗑 Ausgewähltes löschen</button><button class="wide" id="clear">Zeichnung leeren</button></aside><section class="canvaswrap"><button id="sketch3DQuick" type="button" title="3D-Vorschau der Skizze öffnen">◈ 3D-Ansicht</button><canvas id="canvas"></canvas><div id="mobileZoom"><button id="zoomPlus" aria-label="Vergrößern">+</button><button id="zoomMinus" aria-label="Verkleinern">−</button><button id="zoomAll" aria-label="Alles zeigen">⤢</button></div><div class="floating" id="tip">Werkzeug „Auswählen“ · Linie anklicken zum Bearbeiten</div><div class="bottom"><div class="chip" id="coords">X: 0,00 · Y: 0,00</div><div class="chip" id="zoom">Zoom: 100%</div></div></section><aside class="panel right"><h3>Element bearbeiten</h3><div id="editor" class="note">Wähle eine Linie oder einen Kreis. Du kannst dann Länge, Winkel, horizontale/vertikale Ausrichtung und Durchmesser exakt ändern.</div><div class="divider"></div><details class="advanced"><summary>Erweiterte Kreispositionierung</summary><h3>Kreismittelpunkt zu einer Kante</h3><p class="hint">Bemaßung → Kreismittelpunkt → gerade Bezugskante. Alternativ die Felder hier nutzen.</p><button id="chooseRef" class="wide">Referenzlinie wählen</button><div id="circleRef" class="hint">Kreis auswählen und Referenzlinie festlegen.</div><label>Abstand Mittelpunkt – Linie (mm, vorzeichenbehaftet)</label><input id="centerOffset" type="number" step="any" value="20" inputmode="decimal" enterkeyhint="done"><button id="applyOffset" class="wide">Mittelpunktabstand festlegen 🔒</button><div class="divider"></div></details><h3>Bemaßungen</h3><p class="hint">Maß anklicken = auswählen · Doppelklick = bearbeiten · Entf = lösen. Ein gesperrtes Maß ist mit 🔒 markiert.</p><div class="dimlist" id="dimlist"></div><div class="divider"></div><section id="customerRequest"><h3 style="margin:0 0 7px">✉ Zuschnittanfrage</h3><p class="hint">Kontaktdaten und Stückzahl eingeben. Die Dateien werden beim Absenden automatisch erstellt.</p><div class="requestGrid"><div><label for="custName">Name</label><input id="custName" placeholder="Vor- und Nachname" autocomplete="name"></div><div><label for="custEmail">E-Mail</label><input id="custEmail" type="email" placeholder="kunde@beispiel.de" autocomplete="email"></div><div><label for="custQty">Stückzahl</label><input id="custQty" type="number" min="1" step="1" value="1" inputmode="numeric" enterkeyhint="done"></div><div><label for="custMat">Werkstoff</label><select id="custMat"><option>S235</option><option>S355</option><option>Edelstahl</option><option>Aluminium</option><option>Sonstiges / offen</option></select></div></div><label for="custNotes">Hinweise</label><textarea id="custNotes" placeholder="z. B. entgraten, gewünschter Liefertermin ..."></textarea><div class="v44-requestbox"><div class="v44-actions"><button id="sketchOpen3D" type="button">◈ 3D-Vorschau öffnen</button></div><div class="v44-badges"><span>DXF-Datei</span><span>2D-Skizze (PNG)</span><span>3D-Ansicht (PNG)</span></div><div id="v48QuoteSketch" class="v48-quote" aria-live="polite"></div>
+<label class="v44-privacy"><input type="checkbox" id="sketchSendConsent"> <span>Ich stimme der Übermittlung meiner Kontaktdaten und Zeichnungen zur Bearbeitung der Anfrage über <a href="https://formsubmit.co" target="_blank" rel="noopener noreferrer">FormSubmit</a> zu.</span></label><button id="sketchSendRequest" type="button" class="v44-primary">✉ Zuschnittanfrage senden</button><div class="v44-subhint">Der Versanddienst verarbeitet die Anfrage nach der Übergabe. Bitte erst erneut senden, wenn du sicher bist, dass keine E-Mail eingetroffen ist.</div></div><div id="requestStatus" aria-live="polite"></div></section><h3>3 · Konturprüfung</h3><p class="hint">Prüfung von Endpunkten, Kreisbögen, Überschneidungen, doppelten Schneidwegen und gesperrten Maßen. Bei MyPlasma alle Konturen einschließlich Bohrungen gemeinsam auswählen.</p><div class="status" id="validation"></div><button class="wide primary" id="export">⬇ DXF exportieren</button><details class="advanced"><summary>Expertenoptionen zum DXF-Export</summary><p class="hint">Aus Sicherheitsgründen ist der Export bei offenen, widersprüchlichen oder sich schneidenden Konturen gesperrt.</p></details><p class="note">Materialdicke steht im Dateinamen und in der Projektdatei, nicht als Schneidkontur in der DXF. Nur Schneidgeometrie wird exportiert – Bemaßungen bleiben Konstruktionshilfen. Linien und Bögen bleiben getrennte DXF-Elemente. DXF enthält LINE, ARC und CIRCLE, Einheit mm. </p></aside></main><nav id="mobileDock" aria-label="Handy-Navigation"><button data-mnav="plate">▭<br>Platte</button><button data-mnav="sketch" class="active">✎<br>Zeichnen</button><button id="mobileAssistant">✦<br>Assistent</button><button id="mobileUndo">↶<br>Zurück</button><button id="mobileDelete">⌫<br>Löschen</button><button data-mnav="request">✉<br>Anfrage</button></nav><section id="assistantScreen" role="dialog" aria-label="Blechassistent" aria-modal="true">
+<div class="as-shell"><div class="as-top"><div><span class="as-pill">PlasmaZuschnitt CAD · V48</span><h2>✦ Blechassistent</h2><p>Schritt für Schritt zur fertigen Schneidkontur – auch ohne CAD-Kenntnisse.</p></div><button id="asExit">⌂ Zur Startseite</button></div>
 <div class="as-stepbar"><div class="as-step current">1 · Form</div><div class="as-step">2 · Maße</div><div class="as-step">3 · Abrunden</div><div class="as-step">4 · Bohrungen</div><div class="as-step">5 · Kontrolle</div><div class="as-step">6 · Anfrage</div></div>
 <div class="as-columns"><div class="as-card"><h3 id="asTitle">Welche Form brauchst du?</h3><p class="as-sub" id="asSubtitle">Wähle eine Vorlage. Alle Maße kannst du im nächsten Schritt ändern.</p>
 <section data-as-page="0"><div class="as-grid" id="asShapes">
@@ -514,7 +542,7 @@ window.PlasmaSendOptimize={
 <button class="as-shape" data-shape="circle"><svg viewBox="0 0 64 51"><circle cx="32" cy="25.5" r="19" stroke="#188464" stroke-width="3" fill="#d9f1e6"/></svg><span><strong>Kreis</strong><small>Runde Scheibe</small></span></button>
 <button class="as-shape" data-shape="hexagon"><svg viewBox="0 0 64 51"><path d="M17 8H47L60 25.5 47 43H17L4 25.5Z" stroke="#188464" stroke-width="3" fill="#d9f1e6"/></svg><span><strong>Sechseck</strong><small>Regelmäßig</small></span></button>
 <button class="as-shape" data-shape="triangle"><svg viewBox="0 0 64 51"><path d="M32 5L60 44H4Z" stroke="#188464" stroke-width="3" fill="#d9f1e6"/></svg><span><strong>Dreieck</strong><small>Grundseite + Höhe</small></span></button>
-<button class="as-shape" data-shape="lplate"><svg viewBox="0 0 64 51"><path d="M7 5H23V30H58V47H7Z" stroke="#188464" stroke-width="3" fill="#d9f1e6"/></svg><span><strong>L-Platte</strong><small>Stufe / Winkelkontur</small></span></button>
+<button class="as-shape" data-shape="lplate"><svg viewBox="0 0 64 51"><path d="M7 5H23V30H58V48H7Z" stroke="#188464" stroke-width="3" fill="#d9f1e6"/></svg><span><strong>L-Platte</strong><small>Stufe / Winkelkontur</small></span></button>
 </div></section>
 <section data-as-page="1" hidden><div class="as-fields">
 <div class="as-field" id="asWidthField"><label for="asW">Gesamtbreite (mm)</label><input type="number" min="1" step="any" id="asW" value="200" inputmode="decimal" enterkeyhint="done"></div>
@@ -560,14 +588,15 @@ window.PlasmaSendOptimize={
 </div>
 <div class="as-requestActions"><button id="asSaveRequest" type="button">↓ Anfrage-Datei speichern</button><button id="asDownloadDXF" type="button" hidden>↓ DXF-Testdatei</button></div>
 <div class="v43-attachments"><b>Deine Anfrage enthält:</b><span>DXF-Datei</span><span>2D-Skizze (PNG)</span><span>3D-Ansicht (PNG)</span></div>
+<div id="v48QuoteWizard" class="v48-quote" aria-live="polite"></div>
 <label class="v43-privacy"><input type="checkbox" id="asSendConsent"> <span>Ich stimme der Übermittlung meiner Kontaktdaten und Zeichnungen zur Bearbeitung der Anfrage über <a href="https://formsubmit.co" target="_blank" rel="noopener noreferrer">FormSubmit</a> zu.</span></label>
 <button id="asMailDraft" type="button" class="as-primary v43-submit">✉ Zuschnittanfrage senden</button>
-<div id="asRequestStatus" class="as-sub" aria-live="polite">Die Anfrage wird ohne Roboterprüfung im Hintergrund übertragen. Enthalten: DXF, 2D-Skizze und 3D-Ansicht.</div>
+<div id="asRequestStatus" class="as-sub" aria-live="polite">Nach dem Klick werden drei Dateien erstellt und an den Versanddienst übergeben. Die E-Mail-Zustellung wird separat geprüft.</div>
 
 </section>
 <div id="asError" role="alert" class="as-error"></div><div class="as-actions"><button id="asBack">← Zurück</button><button id="asReset" type="button">↺ Neu beginnen</button><button id="asNext" class="as-primary">Weiter zu den Maßen →</button><button id="asCreate" class="as-primary" hidden>✓ Im Skizzierer bearbeiten</button></div></div>
 <div class="as-card as-preview"><div class="v35-preview-head"><h3>Live-Vorschau</h3><button id="v35Open3D" type="button">◈ 3D-Ansicht</button></div><p class="as-sub">Die Zeichnung wird bei jeder Eingabe aktualisiert. Im Bohrungsschritt kannst du die Bohrung direkt verschieben.</p><svg id="asSvg" viewBox="0 0 360 280" aria-label="Skalierte Vorschau des Bauteils"></svg><div class="as-preview-summary" id="asSummary"></div></div></div></div></section><section id="v35ThreeD" class="v35-threeD" role="dialog" aria-modal="true" aria-label="3D-Blechvorschau" hidden><div class="v35-threeD-panel"><div class="v35-threeD-head"><div><strong>3D-Blechvorschau</strong><p>Mit Maus oder Finger drehen · Dicke aus den Bauteilmaßen</p></div><button id="v35ThreeDClose">✕ Schließen</button></div><canvas id="v35ThreeDCanvas" width="900" height="580" aria-label="Drehbares 3D-Modell"></canvas><div class="v35-threeD-actions"><button id="v35ThreeDReset">↺ Ansicht zurücksetzen</button><span id="v35ThreeDInfo"></span></div><p class="v35-threed-note">3D-Vorschau deines Bauteils · Drehen mit Maus oder Finger.</p></div></section><section id="startOverlay" aria-label="Blechassistent starten"><div class="startCard v34-welcome">
-<div class="v34-brand"><span class="v34-mark">▱</span><span>Plasma<span style="color:#16946e">Zuschnitt</span><small>PLASMA CAD · TESTVERSION V47</small></span></div>
+<div class="v34-brand"><span class="v34-mark">▱</span><span>Plasma<span style="color:#16946e">Zuschnitt</span><small>PLASMA CAD · TESTVERSION V48</small></span></div>
 <div class="v34-hero"><span class="v34-kicker">Einfach zum passenden Blechteil</span><h2>Platten zeichnen.<br><em>Einfach und präzise.</em></h2><p>Du entscheidest: Schritt für Schritt mit dem Blechassistenten oder frei zeichnen im Skizzierer. Beides funktioniert direkt im Browser.</p></div>
 <div class="v34-features"><span>◫ <b>Form wählen</b></span><span>◎ <b>Bohrungen setzen</b></span><span>✓ <b>Bauteil prüfen</b></span></div>
 <div id="deviceChoices" hidden><button data-device="desktop" class="selected"></button><button data-device="handset"></button></div>
@@ -968,8 +997,7 @@ function guidedAngleEdit(eid,angle){
   dims=dims.filter(d=>!(d.type==='angle'&&d.eid===eid));
   const e=getEntity(eid),other=movable==='a'?'b':'a';
   const old=clone(e[movable]),anchor=clone(e[other]);
-  // Preserve orientation of the directed edge a -> b.
-  const dest=movable==='b'?point(anchor.x+L*Math.cos(radians),anchor.y+L*Math.sin(radians)):
+  // Preserve orientation of the directed edge a -> b.  const dest=movable==='b'?point(anchor.x+L*Math.cos(radians),anchor.y+L*Math.sin(radians)):
         point(anchor.x-L*Math.cos(radians),anchor.y-L*Math.sin(radians));
   if(fixPoint&&near(old,fixPoint,1e-5)&&!near(old,dest,1e-5))continue;
   let released=[],changed=[];
@@ -997,7 +1025,8 @@ function guidedAngleEdit(eid,angle){
    if(d[k]&&near(d[k],old,1e-5))d[k]=clone(dest);
   }
   const result=syncFillets();
-  if(result.ok){    choices.push({entities:clone(entities),dims:clone(dims),released,movable,displacement:dist(old,dest)});
+  if(result.ok){
+    choices.push({entities:clone(entities),dims:clone(dims),released,movable,displacement:dist(old,dest)});
   }
  }
  entities=origin;dims=originDims;
@@ -1379,7 +1408,7 @@ window.PlasmaCAD30={
     if(!report.ok)return rollback('Konturprüfung: '+report.errors.slice(0,3).join(' · '));
     $('thickness').value=t;$('partName').value=(name||'Blechbauteil').trim();sel=null;chain=null;setTool('select');fit();refresh();return{ok:true,counts:report.counts,dimensions:dims.length};
   },
-  snapshot(){return{entities:clone(entities),dims:clone(dims),partName:$('partName').value,thickness:Number($('thickness').value),fixPoint:clone(fixPoint),version:'V47'}},
+  snapshot(){return{entities:clone(entities),dims:clone(dims),partName:$('partName').value,thickness:Number($('thickness').value),fixPoint:clone(fixPoint),version:'V48'}},
   check(){return cutIssueList(entities,dims)},
   exportDXFContent(){const result=cutIssueList(entities,dims);if(!result.ok)throw Error('Konturprüfung fehlgeschlagen: '+(result.errors||[]).join(' · '));return dxf()},
   setTool(t){setTool(t)},
@@ -1438,7 +1467,7 @@ const wizardDefaults={shape:'rectangle',step:0,fields:Object.fromEntries(wizardT
 function currentMaterial(){return $('asMaterial')?.value||$('custMat')?.value||'S235'}
 function materialPalette(raw){const v=(raw||'').toLowerCase(); if(v.includes('alu'))return{fill:'#edf2f7',stroke:'#7a8a99',dim:'#a35f1f',label:'Aluminium'}; if(v.includes('edel'))return{fill:'#e5ebef',stroke:'#6b7884',dim:'#9f6522',label:'Edelstahl'}; if(v.includes('355'))return{fill:'#e7f0f2',stroke:'#44687a',dim:'#a16725',label:'S355'}; if(v.includes('sonst'))return{fill:'#f3ece6',stroke:'#816854',dim:'#955f26',label:'Werkstoff'}; return{fill:'#edf3f6',stroke:'#496474',dim:'#9d6322',label:'S235'};}
 function hasWizardProgress(){if(step!==wizardDefaults.step||shape!==wizardDefaults.shape||holes.length||pattern||selected>=0)return true;return wizardTrackedIds.some(id=>String($(id)?.value??'')!==String(wizardDefaults.fields[id]??''));}
-function resetWizard(newShape='rectangle'){$('v40ThicknessCustom').value='';$('v40ThicknessCustom').hidden=true;visitedNextPage=false;wizardTrackedIds.forEach(id=>{if($(id))$(id).value=wizardDefaults.fields[id]??''});shape=newShape;step=0;holes=[];selected=-1;dragging=false;geometry=null;pattern=null;dragAnchor=null;patternWarning='';if(shape==='circle')$('asRoundMode').value='none';else if(shape==='rounded')$('asRoundMode').value='all';clearError();$('asRequestStatus').textContent='Die Anfrage wird ohne Roboterprüfung im Hintergrund übertragen. Enthalten: DXF, 2D-Skizze und 3D-Ansicht.';render();}
+function resetWizard(newShape='rectangle'){$('v40ThicknessCustom').value='';$('v40ThicknessCustom').hidden=true;visitedNextPage=false;wizardTrackedIds.forEach(id=>{if($(id))$(id).value=wizardDefaults.fields[id]??''});shape=newShape;step=0;holes=[];selected=-1;dragging=false;geometry=null;pattern=null;dragAnchor=null;patternWarning='';if(shape==='circle')$('asRoundMode').value='none';else if(shape==='rounded')$('asRoundMode').value='all';clearError();$('asRequestStatus').textContent='Nach dem Klick werden drei Dateien erstellt und an den Versanddienst übergeben. Die E-Mail-Zustellung wird separat geprüft.';render();}
 // The exact polygon is also used to validate individual holes, pattern holes and the 3D preview.
 function baseVertices(){const {w,h}=sizes(),p=values();if(shape==='circle')return null;
  return shape==='triangle'?[[0,0],[w,0],[w/2,h]]:
@@ -1623,8 +1652,8 @@ function preparePart(){const error=validate();if(error){showError(error);return 
 function validRequest(){if(!preparePart())return false;const name=$('asCustomerName').value.trim(),email=$('asCustomerEmail').value.trim(),qty=Number($('asQuantity').value);if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!Number.isInteger(qty)||qty<1){$('asRequestStatus').textContent='⚠ Bitte Name, gültige E-Mail und Stückzahl eintragen.';return false}for(const [a,b] of [['asCustomerName','custName'],['asCustomerEmail','custEmail'],['asQuantity','custQty'],['asMaterial','custMat'],['asNotes','custNotes']])$(b).value=$(a).value;return true}
 $('asSaveRequest').onclick=()=>{if(!validRequest())return;const info={schema:'plasma-cad-request-v45',status:'LOKAL_GESPEICHERT',createdAt:new Date().toISOString(),customer:{name:$('asCustomerName').value.trim(),email:$('asCustomerEmail').value.trim(),quantity:Number($('asQuantity').value),material:$('asMaterial').value,notes:$('asNotes').value.trim()},drawing:CAD.snapshot(),destination:'stahl.zuschnitt@outlook.de'};const b=new Blob([JSON.stringify(info,null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='Zuschnittanfrage_'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);$('asRequestStatus').textContent='✓ Anfrage-Daten lokal gespeichert.'};
 // Generate three files locally. FormSubmit handles the server-side email with multipart attachments.
-const V47_RECIPIENT='stahl.zuschnitt@outlook.de';
-const V47_MAX_BYTES=10*1024*1024;
+const V48_RECIPIENT='stahl.zuschnitt@outlook.de';
+const V48_MAX_BYTES=10*1024*1024;
 function v43SafeName(name){return (name||'Blechbauteil').normalize('NFKD').replace(/[^a-zA-Z0-9_-]/g,'_').replace(/_+/g,'_').slice(0,55)||'Blechbauteil'}
 function v43CanvasBlob(canvas,type='image/png'){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Bilddatei konnte nicht erzeugt werden.')),type))}
 async function v43SketchBlob(){
@@ -1634,9 +1663,9 @@ async function v43SketchBlob(){
  const source=new XMLSerializer().serializeToString(copy);const url=URL.createObjectURL(new Blob([source],{type:'image/svg+xml;charset=utf-8'}));
  try{
   const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Die Skizze konnte nicht als Bild verarbeitet werden.'));img.src=url});
-  const canvas=document.createElement('canvas');canvas.width=1440;canvas.height=1120;
-  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,1440,1120);ctx.drawImage(img,0,0,1440,1120);
-  return await window.PlasmaSendOptimize.png(canvas,1100,760);
+  const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=760;
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,1000,760);ctx.drawImage(img,0,0,1000,760);
+  return await window.PlasmaSendOptimize.png(canvas,1000,760);
  }finally{URL.revokeObjectURL(url)}
 }
 function v43Hidden(form,name,value){const input=document.createElement('input');input.type='hidden';input.name=name;input.value=String(value);form.append(input)}
@@ -1646,25 +1675,27 @@ function v43AttachFile(form,name,file){
  if(input.files.length!==1)throw Error('Anhänge werden von diesem Browser nicht unterstützt.');form.append(input);
 }
 function v43CreateForm(files,part){
- const f=document.createElement('form');f.method='POST';f.action='https://formsubmit.co/'+V47_RECIPIENT;f.enctype='multipart/form-data';f.acceptCharset='UTF-8';f.style.position='fixed';f.style.left='-99999px';f.style.top='0';f.style.opacity='0';
+ const f=document.createElement('form');f.method='POST';f.action='https://formsubmit.co/'+V48_RECIPIENT;f.enctype='multipart/form-data';f.acceptCharset='UTF-8';f.style.position='fixed';f.style.left='-99999px';f.style.top='0';f.style.opacity='0';
  const customer=$('asCustomerName').value.trim(),email=$('asCustomerEmail').value.trim(),qty=$('asQuantity').value,mat=$('asMaterial').value;
  const p=values();const name=p.name||'Blechbauteil';
  v43Hidden(f,'_captcha','false');
  v43Hidden(f,'_subject','Zuschnittanfrage – '+name+' – '+customer);
  v43Hidden(f,'_template','table');v43Hidden(f,'name',customer);v43Hidden(f,'email',email);v43Hidden(f,'_replyto',email);
- v43Hidden(f,'Nachricht','Neue Zuschnittanfrage über PlasmaZuschnitt CAD V47. Die Fertigungsdatei (DXF) sowie die 2D-Skizze und 3D-Ansicht sind beigefügt.');
+ v43Hidden(f,'Nachricht','Neue Zuschnittanfrage über PlasmaZuschnitt CAD V48. Die Fertigungsdatei (DXF) sowie die 2D-Skizze und 3D-Ansicht sind beigefügt.');
  v43Hidden(f,'Kundenname',customer);v43Hidden(f,'Kunden-E-Mail',email);
  v43Hidden(f,'Bauteil',name);v43Hidden(f,'Grundform',textShape[shape]);
  v43Hidden(f,'Abmessungen',shape==='circle'?'Durchmesser '+p.d+' mm':p.w+' x '+p.h+' mm');
  v43Hidden(f,'Dicke',p.t+' mm');v43Hidden(f,'Werkstoff',mat);v43Hidden(f,'Stückzahl',qty);v43Hidden(f,'Bohrungen',holes.length);
  v43Hidden(f,'Zusätzliche Hinweise',$('asNotes').value.trim()||'Keine');
  v43Hidden(f,'Anlagen','DXF-Datei, 2D-Skizze (PNG), 3D-Ansicht (PNG)');
- v43Hidden(f,'Quelle','PlasmaZuschnitt CAD V47');
+ v43Hidden(f,'Quelle','PlasmaZuschnitt CAD V48');
+ window.PlasmaQuoteV48?.mailFields('wizard',f);
  const honeypot=document.createElement('input');honeypot.type='text';honeypot.name='_honey';honeypot.value='';honeypot.style.display='none';honeypot.tabIndex=-1;f.append(honeypot);
  v43AttachFile(f,'attachment',files[0]);v43AttachFile(f,'attachment_2',files[1]);v43AttachFile(f,'attachment_3',files[2]);
  document.body.append(f);return f;
 }
 $('asMailDraft').onclick=async()=>{
+ $('asRequestStatus').textContent='Sendevorbereitung gestartet. Bitte Seite geöffnet lassen …';
  if(!$('asSendConsent').checked){$('asRequestStatus').textContent='Bitte zuerst der Übermittlung der Anfrage über FormSubmit zustimmen.';return}
  if(!validRequest())return;
  if(!window.navigator.onLine){$('asRequestStatus').textContent='Keine Internetverbindung. Bitte erneut versuchen, wenn du online bist.';return}
@@ -1680,7 +1711,7 @@ $('asMailDraft').onclick=async()=>{
   const base=v43SafeName(values().name);
   const files=[new File([dxfData],base+'.dxf',{type:'application/dxf'}),new File([sketch],base+'_Skizze.png',{type:'image/png'}),new File([preview3d],base+'_3D.png',{type:'image/png'})];
   const total=files.reduce((n,f)=>n+f.size,0);
-  if(files.some(f=>!f.size)||total>V47_MAX_BYTES)throw Error('Die drei Dateien überschreiten zusammen die erlaubten 10 MB.');
+  if(files.some(f=>!f.size)||total>V48_MAX_BYTES)throw Error('Die drei Dateien überschreiten zusammen die erlaubten 10 MB.');
   const form=v43CreateForm(files);
   ui.progress($('asRequestStatus'),button,'4/4 · Übergabe von 3 Dateien ('+ui.format(total)+') an FormSubmit …');await ui.nextPaint();
   ui.backgroundSubmit(form,$('asRequestStatus'),button);
@@ -1751,7 +1782,7 @@ window.Plasma3DPreview={
   const wasHidden=modal.hidden;const previousVisibility=modal.style.visibility;
   if(wasHidden){modal.style.visibility='hidden';modal.hidden=false}
   const previousWidth=canvas.width,previousHeight=canvas.height;
-  try{canvas.width=1100;canvas.height=710;draw();return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('3D-Bild konnte nicht erstellt werden.')),'image/png'))}
+  try{canvas.width=850;canvas.height=550;draw();return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('3D-Bild konnte nicht erstellt werden.')),'image/png'))}
   finally{canvas.width=previousWidth;canvas.height=previousHeight;if(wasHidden)modal.hidden=true;modal.style.visibility=previousVisibility;if(!modal.hidden)draw()}
  }
 };
@@ -1926,7 +1957,7 @@ function openSketch3D(){try{drawCurrentSketch3D();modal.hidden=false;yaw=-.58;pi
 function closeSketch3D(){modal.hidden=true}
 window.PlasmaSketch3D={
  open:openSketch3D,
- async captureBlob(){const wasHidden=modal.hidden,vis=modal.style.visibility,priorW=canvas.width,priorH=canvas.height;try{if(wasHidden){modal.style.visibility='hidden';modal.hidden=false}canvas.width=1100;canvas.height=710;renderSketch3D(sketch3DData());return await canvasBlob(canvas)}finally{canvas.width=priorW;canvas.height=priorH;if(wasHidden)modal.hidden=true;modal.style.visibility=vis;if(!modal.hidden)renderSketch3D(sketch3DData())}}
+ async captureBlob(){const wasHidden=modal.hidden,vis=modal.style.visibility,priorW=canvas.width,priorH=canvas.height;try{if(wasHidden){modal.style.visibility='hidden';modal.hidden=false}canvas.width=850;canvas.height=550;renderSketch3D(sketch3DData());return await canvasBlob(canvas)}finally{canvas.width=priorW;canvas.height=priorH;if(wasHidden)modal.hidden=true;modal.style.visibility=vis;if(!modal.hidden)renderSketch3D(sketch3DData())}}
 };
 $('sketchOpen3D')?.addEventListener('click',openSketch3D);$('sketch3DQuick')?.addEventListener('click',openSketch3D);
 $('v44Sketch3DClose')?.addEventListener('click',closeSketch3D);
@@ -1942,12 +1973,14 @@ function createSketchForm(files){
  hidden(form,'_captcha','false');
  hidden(form,'_subject','Zuschnittanfrage – '+info.part+' – '+info.name);
  hidden(form,'_template','table');hidden(form,'name',info.name);hidden(form,'email',info.email);hidden(form,'_replyto',info.email);
- hidden(form,'Nachricht','Neue Zuschnittanfrage über PlasmaZuschnitt CAD V47 (Skizzierer). DXF-Datei, 2D-Skizze und 3D-Ansicht sind beigefügt.');
- hidden(form,'Kundenname',info.name);hidden(form,'Kunden-E-Mail',info.email);hidden(form,'Bauteil',info.part);hidden(form,'Dicke',info.thickness+' mm');hidden(form,'Werkstoff',info.material);hidden(form,'Stückzahl',info.qty);hidden(form,'Zusätzliche Hinweise',info.notes||'Keine');hidden(form,'Anlagen','DXF-Datei, 2D-Skizze (PNG), 3D-Ansicht (PNG)');hidden(form,'Quelle','PlasmaZuschnitt CAD V47 / Skizzierer');
+ hidden(form,'Nachricht','Neue Zuschnittanfrage über PlasmaZuschnitt CAD V48 (Skizzierer). DXF-Datei, 2D-Skizze und 3D-Ansicht sind beigefügt.');
+ hidden(form,'Kundenname',info.name);hidden(form,'Kunden-E-Mail',info.email);hidden(form,'Bauteil',info.part);hidden(form,'Dicke',info.thickness+' mm');hidden(form,'Werkstoff',info.material);hidden(form,'Stückzahl',info.qty);hidden(form,'Zusätzliche Hinweise',info.notes||'Keine');hidden(form,'Anlagen','DXF-Datei, 2D-Skizze (PNG), 3D-Ansicht (PNG)');hidden(form,'Quelle','PlasmaZuschnitt CAD V48 / Skizzierer');
+ window.PlasmaQuoteV48?.mailFields('sketch',form);
  const honey=document.createElement('input');honey.type='text';honey.name='_honey';honey.value='';honey.style.display='none';honey.tabIndex=-1;form.append(honey);
  attachFile(form,'attachment',files[0]);attachFile(form,'attachment_2',files[1]);attachFile(form,'attachment_3',files[2]);document.body.append(form);return form;
  }
  $('sketchSendRequest')?.addEventListener('click',async()=>{
+  setReqStatus('Sendevorbereitung gestartet. Bitte Seite geöffnet lassen …');
   if(!$('sketchSendConsent')?.checked){setReqStatus('Bitte zuerst der Übermittlung der Anfrage über FormSubmit zustimmen.');return}
   const valid=validSketchRequest();if(!valid)return;
   if(!window.navigator.onLine){setReqStatus('Keine Internetverbindung. Bitte erneut versuchen, wenn du online bist.');return}
@@ -1963,10 +1996,154 @@ function createSketchForm(files){
    const files=[new File([dxfData],base+'.dxf',{type:'application/dxf'}),new File([sketch],base+'_Skizze.png',{type:'image/png'}),new File([preview3d],base+'_3D.png',{type:'image/png'})];
    if(files.some(f=>!f.size))throw Error('Mindestens eine Anlage konnte nicht erzeugt werden.');
    const total=files.reduce((n,f)=>n+f.size,0);if(total>MAX_BYTES)throw Error('Die drei Dateien überschreiten zusammen die erlaubten 10 MB.');
-   const form=createSketchForm(files);
-   ui.progress($('requestStatus'),btn,'4/4 · Übergabe von 3 Dateien ('+ui.format(total)+') an FormSubmit …');await ui.nextPaint();ui.backgroundSubmit(form,$('requestStatus'),btn);
+   const form=createSketchForm(files);   ui.progress($('requestStatus'),btn,'4/4 · Übergabe von 3 Dateien ('+ui.format(total)+') an FormSubmit …');await ui.nextPaint();ui.backgroundSubmit(form,$('requestStatus'),btn);
   }catch(err){setReqStatus('Versand nicht gestartet: '+(err?.message||String(err)));btn.disabled=false;btn.textContent=old}
  });
+})();
+</script>
+
+<script>
+// V48: preliminary pricing model. Settings are deliberately in the repository source,
+// editable by its owners on GitHub. Client-side source is NOT access-controlled.
+(()=>{'use strict';
+const $=id=>document.getElementById(id),CAD=window.PlasmaCAD30;
+const MODEL=Object.freeze({
+ setup:5.00,minimum:12.00,cutPerMeter:{thin:0.85,medium:1.20,thick:1.70,heavy:2.40},
+ pierce:0.25,materialWaste:1.18,handlingFactor:1.08,
+ materials:{S235:{kgPrice:1.55,density:7850},S355:{kgPrice:1.90,density:7850},Edelstahl:{kgPrice:4.20,density:7930},Aluminium:{kgPrice:3.60,density:2700}}
+});
+const fmt=(n,d=2)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}),money=n=>fmt(n)+' €';
+const okPt=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
+function polygonArea(ps){let a=0;for(let i=0;i<ps.length;i++){let p=ps[i],q=ps[(i+1)%ps.length];a+=p.x*q.y-p.y*q.x}return a/2}
+function inside(pt,poly){let flag=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+ const a=poly[i],b=poly[j];if((a.y>pt.y)!==(b.y>pt.y)&&pt.x<(b.x-a.x)*(pt.y-a.y)/(b.y-a.y)+a.x)flag=!flag;
+}return flag}
+function centroid(poly){const sum=poly.reduce((r,p)=>({x:r.x+p.x,y:r.y+p.y}),{x:0,y:0});return {x:sum.x/poly.length,y:sum.y/poly.length}}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function arcPoly(e,forward=true){const n=Math.min(400,Math.max(16,Math.ceil(Math.abs(e.sweep)*e.r/1.2))),out=[];
+ for(let i=0;i<=n;i++){const t=forward?i/n:1-i/n,a=e.a0+e.sweep*t;out.push({x:e.c.x+e.r*Math.cos(a),y:e.c.y+e.r*Math.sin(a)})}
+ return out;}
+function geomFromCAD(snapshot){
+ const es=(snapshot?.entities||[]).filter(e=>['line','arc','circle'].includes(e.type));
+ if(!es.length)return null;
+ const cutLength=es.reduce((sum,e)=>sum+(e.type==='line'?dist(e.a,e.b):e.type==='arc'?Math.abs(e.sweep)*e.r:2*Math.PI*e.r),0);
+ const circles=es.filter(e=>e.type==='circle');const edges=es.filter(e=>e.type!=='circle');
+ const nodes=[],links=[];
+ function find(p){let i=nodes.findIndex(q=>dist(q.p,p)<.001);if(i<0){nodes.push({p,refs:[]});i=nodes.length-1}return i}
+ for(const e of edges){if(!okPt(e.a)||!okPt(e.b))continue;let a=find(e.a),b=find(e.b),id=links.length;links.push({a,b,e});nodes[a].refs.push(id);nodes[b].refs.push(id)}
+ let used=new Set(),contours=[];
+ for(let i=0;i<links.length;i++){if(used.has(i))continue;
+  const comp=new Set(),vertices=new Set(),queue=[i];while(queue.length){let id=queue.pop();if(comp.has(id))continue;comp.add(id);const l=links[id];vertices.add(l.a);vertices.add(l.b);for(const k of [...nodes[l.a].refs,...nodes[l.b].refs])if(!comp.has(k))queue.push(k)}
+  comp.forEach(id=>used.add(id));if(![...vertices].every(v=>nodes[v].refs.length===2))continue;
+  let start=links[i].a,node=start,last=-1,poly=[],guard=0;
+  do{let edgeId=nodes[node].refs.find(k=>k!==last&&comp.has(k));if(edgeId===undefined)break;const edge=links[edgeId];let forward=edge.a===node;
+   let points=edge.e.type==='line'?(forward?[edge.e.a,edge.e.b]:[edge.e.b,edge.e.a]):arcPoly(edge.e,forward);
+   if(poly.length&&dist(poly[poly.length-1],points[0])<.001)points=points.slice(1);
+   poly.push(...points);node=forward?edge.b:edge.a;last=edgeId;guard++;
+  }while(node!==start&&guard<comp.size+2);
+  if(node===start&&poly.length>=3){if(dist(poly[0],poly[poly.length-1])<.001)poly.pop();contours.push(poly)}
+ }
+ for(const c of circles)contours.push(Array.from({length:96},(_,k)=>{let a=k*Math.PI*2/96;return{x:c.c.x+c.r*Math.cos(a),y:c.c.y+c.r*Math.sin(a)}}));
+ if(!contours.length)return null;
+ // Nesting level: each contained closed contour alternates material/void.
+ const sorted=contours.map(poly=>({poly,area:Math.abs(polygonArea(poly))})).sort((a,b)=>b.area-a.area);
+ let area=0;for(let i=0;i<sorted.length;i++){const target=sorted[i];let p=target.poly[0];let depth=sorted.slice(0,i).filter(parent=>inside(p,parent.poly)).length;area+=(depth%2?-1:1)*target.area}
+ const all=es.flatMap(e=>e.type==='line'?[e.a,e.b]:e.type==='arc'?arcPoly(e):[{x:e.c.x-e.r,y:e.c.y-e.r},{x:e.c.x+e.r,y:e.c.y+e.r}]);
+ const width=Math.max(...all.map(p=>p.x))-Math.min(...all.map(p=>p.x)),height=Math.max(...all.map(p=>p.y))-Math.min(...all.map(p=>p.y));
+ return{area:Math.max(0,area),cutLength,pierces:sorted.length,holes:Math.max(0,sorted.length-1),segments:es.length,width,height};
+}
+function polygonShape(shape,p){const w=shape==='circle'?p.d:p.w,h=shape==='circle'?p.d:p.h;
+ if(shape==='circle')return null;
+ return (shape==='triangle'?[[0,0],[w,0],[w/2,h]]:
+ shape==='hexagon'?[[w*.25,0],[w*.75,0],[w,h/2],[w*.75,h],[w*.25,h],[0,h/2]]:
+ shape==='lplate'?[[0,0],[w,0],[w,p.lh],[p.lw,p.lh],[p.lw,h],[0,h]]:
+ [[0,0],[w,0],[w,h],[0,h]]).map(([x,y])=>({x,y}));}
+function geomFromWizard(){
+ const num=id=>Number($(id)?.value),p={w:num('asW'),h:num('asH'),d:num('asD'),lw:num('asLegW'),lh:num('asLegH'),r:num('asRoundR'),mode:$('asRoundMode')?.value};
+ const shape=document.querySelector('#asShapes .selected')?.dataset.shape||'rectangle',circle=shape==='circle';
+ const w=circle?p.d:p.w,h=circle?p.d:p.h;
+ if(!(w>0&&h>0)||!Number.isFinite(w+h))return null;
+ let area=0,perimeter=0,segments=circle?1:0;
+ if(circle){area=Math.PI*p.d*p.d/4;perimeter=Math.PI*p.d}else{
+  const poly=polygonShape(shape,p);if(!poly||poly.some(q=>!okPt(q)))return null;
+  area=Math.abs(polygonArea(poly));perimeter=poly.reduce((s,q,i)=>s+dist(q,poly[(i+1)%poly.length]),0);segments=poly.length;
+  if(p.mode==='all'&&p.r>0){
+   let orientation=Math.sign(polygonArea(poly))||1;
+   for(let i=0;i<poly.length;i++){
+    const prev=poly[(i+poly.length-1)%poly.length],v=poly[i],next=poly[(i+1)%poly.length];
+    let ax=prev.x-v.x,ay=prev.y-v.y,bx=next.x-v.x,by=next.y-v.y;
+    let la=Math.hypot(ax,ay),lb=Math.hypot(bx,by);if(!la||!lb)continue;
+    let cross=(v.x-prev.x)*(next.y-v.y)-(v.y-prev.y)*(next.x-v.x);
+    if(Math.sign(cross)!==orientation)continue;
+    const theta=Math.acos(Math.max(-1,Math.min(1,(ax*bx+ay*by)/(la*lb))));
+    const tangent=p.r/Math.tan(theta/2);if(!(tangent>0)||tangent>=Math.min(la,lb))continue;
+    const turn=Math.PI-theta;
+    perimeter+=p.r*turn-2*tangent;
+    area-=p.r*p.r*(1/Math.tan(theta/2)-turn/2);
+    segments++;
+   }
+  }
+ }
+ // The wizard already renders validated holes in SVG. Read only circles marked as cut holes.
+ const svg=$('asSvg');let holes=[];
+ if(svg){holes=[...svg.querySelectorAll('circle')].filter(c=>c.hasAttribute('data-hole')||c.getAttribute('stroke-width')==='2.2').map(c=>Number(c.getAttribute('r'))).filter(r=>r>0)}
+ // Prefer explicit hole count from summary if generated SVG has decorative circles.
+ const summary=$('asSummary')?.textContent||'';const countMatch=summary.match(/(\d+) Bohrung/);const count=countMatch?Number(countMatch[1]):holes.length;
+ // Hole diameters come from displayed SVG scaled coordinates, so use wizard control JSON when possible.
+ const data=window.PlasmaV35PreviewData?.();if(data?.holes)holes=data.holes.map(h=>Number(h.d)/2).filter(r=>r>0);
+ if(count!==holes.length&&holes.length===0&&count>0)return null;
+ for(const r of holes){area-=Math.PI*r*r;perimeter+=2*Math.PI*r}
+ return{area:Math.max(0,area),cutLength:perimeter,pierces:1+holes.length,holes:holes.length,segments:segments+holes.length,width:w,height:h};
+}
+function compute(data,material,thickness,qty){
+ const mat=MODEL.materials[material];if(!data||!mat||!(thickness>0)||!(data.area>0)||!(data.cutLength>0))return null;
+ const m=data.area*thickness/1e9*mat.density;
+ const perM=thickness<=4?MODEL.cutPerMeter.thin:thickness<=6?MODEL.cutPerMeter.medium:thickness<=10?MODEL.cutPerMeter.thick:MODEL.cutPerMeter.heavy;
+ const materialUnit=m*mat.kgPrice*MODEL.materialWaste;
+ const cutUnit=data.cutLength/1000*perM;
+ const pierceUnit=data.pierces*MODEL.pierce;
+ const n=Math.max(1,Number.isFinite(qty)?Math.floor(qty):1);
+ const beforeMin=MODEL.setup+(materialUnit+cutUnit+pierceUnit)*n*MODEL.handlingFactor;
+ const total=Math.max(MODEL.minimum,beforeMin);
+ return{...data,weightKg:m,materialUnit,cutUnit,pierceUnit,quantity:n,priceUnit:total/n,total,setup:MODEL.setup,cutPerMeter:perM,kgPrice:mat.kgPrice,material};
+}
+function calculate(mode){if(mode==='wizard'){
+ const val=$('asT')?.value;const thick=val==='other'?Number($('v40ThicknessCustom')?.value):Number(val);
+ return compute(geomFromWizard(),$('asMaterial')?.value||'S235',thick,Number($('asQuantity')?.value));
+ }const snap=CAD?.snapshot();return compute(geomFromCAD(snap),$('custMat')?.value||'S235',Number(snap?.thickness),Number($('custQty')?.value));}
+function render(mode){const el=$(mode==='wizard'?'v48QuoteWizard':'v48QuoteSketch');if(!el)return;
+ try{const q=calculate(mode);if(!q){el.innerHTML='<h4>Unverbindliche Preisschätzung</h4><p class="v48-invalid">Bitte gültige Maße, Blechdicke und eine geschlossene Kontur angeben. Für andere Werkstoffe erstellen wir ein individuelles Angebot.</p>';return}
+ const length=fmt(q.cutLength/1000,2),weight=fmt(q.weightKg,2),unit=money(q.priceUnit),total=money(q.total);
+ el.innerHTML=`<h4>Unverbindlicher Kostenvoranschlag</h4><p class="v48-lead">Automatisch aus Bauteilmaßen, Schnittlänge und Werkstoff berechnet.</p>
+ <div class="v48-kpis"><div class="v48-kpi"><small>Gewicht je Teil</small><b>${weight} kg</b></div><div class="v48-kpi"><small>Schnittlänge je Teil</small><b>${length} m</b></div><div class="v48-kpi"><small>Geschlossene Schneidkonturen / Einstiche</small><b>${q.pierces}</b></div><div class="v48-kpi"><small>Benötigte Schneidelemente</small><b>${q.segments}</b></div></div>
+ <div class="v48-row"><span>Materialansatz je Teil</span><span>${money(q.materialUnit)}</span></div><div class="v48-row"><span>Plasmaschnitt je Teil</span><span>${money(q.cutUnit)}</span></div><div class="v48-row"><span>Einstiche je Teil</span><span>${money(q.pierceUnit)}</span></div><div class="v48-row"><span>Einmalige Einrichtung</span><span>${money(q.setup)}</span></div>
+ <div class="v48-price"><span>Richtwert für ${q.quantity} Stück</span><b>${total}</b></div>
+ <div class="v48-row"><span>Rechnerischer Stückpreis</span><span>${unit}</span></div>
+ <small class="v48-fine">Nur eine unverbindliche, automatisch ermittelte Schätzung – kein verbindliches Angebot und keine Bestellung. Vor Fertigung prüfen wir die Geometrie, Verfügbarkeit, Materialausnutzung, Schnittparameter, Nebenkosten und den endgültigen Preis. Ohne Versand, Nacharbeit und etwaige Steuern; diese werden im individuellen Angebot geklärt.</small>`;
+ }catch(err){el.textContent='Preisvorschau derzeit nicht verfügbar: '+(err?.message||String(err))}}
+function mailFields(mode,form){const q=calculate(mode);if(!q)return;
+ for(const [key,val] of Object.entries({'Preisstatus':'Unverbindliche Schätzung, prüfpflichtig','Gewicht je Teil (kg)':fmt(q.weightKg,3),'Schnittlänge je Teil (m)':fmt(q.cutLength/1000,3),'Einstiche je Teil':q.pierces,'Schneidelemente je Teil':q.segments,'Geschätzter Stückpreis':money(q.priceUnit),'Geschätzter Auftragswert':money(q.total)})){
+  const input=document.createElement('input');input.type='hidden';input.name=key;input.value=String(val);form.appendChild(input);
+ }
+}
+window.PlasmaQuoteV48={calculate,render,mailFields,model:MODEL};
+const watchWizard=['asW','asH','asD','asLegW','asLegH','asRoundMode','asRoundR','asT','v40ThicknessCustom','asQuantity','asMaterial'];
+for(const id of watchWizard){const el=$(id);if(el){el.addEventListener('input',()=>render('wizard'));el.addEventListener('change',()=>render('wizard'))}}
+for(const id of ['custQty','custMat','thickness']){const el=$(id);if(el){el.addEventListener('input',()=>render('sketch'));el.addEventListener('change',()=>render('sketch'))}}
+// React to geometry changes without altering the editor's validation or drawing handlers.
+let last='',lastSketch='';const update=()=>{
+ if(document.querySelector('#assistantScreen')?.dataset.currentStep==='5'){
+  let key=watchWizard.map(id=>$(id)?.value).join('|')+'|'+($('asSummary')?.textContent||'');if(key!==last){last=key;render('wizard')}
+ }
+ const root=$('customerRequest');if(root&&root.getBoundingClientRect().width>0){
+  const snap=CAD?.snapshot();let signature=JSON.stringify([snap?.entities,snap?.thickness,$('custQty')?.value,$('custMat')?.value]);if(signature!==lastSketch){lastSketch=signature;render('sketch')}
+ }
+};
+// Update quotes only on relevant UI events instead of polling the entire CAD state every 1.8 seconds.
+let scheduled=false;function scheduleQuote(){if(scheduled)return;scheduled=true;setTimeout(()=>{scheduled=false;last='';lastSketch='';update()},120)}
+for(const evt of ['pointerup','change','input'])document.addEventListener(evt,scheduleQuote,{passive:true});
+for(const id of ['asNext','asBack','asCreate','quickBuild','openRequest'])$(id)?.addEventListener('click',scheduleQuote);
+render('sketch');render('wizard');
 })();
 </script>
 </body></html>
