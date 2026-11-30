@@ -1928,7 +1928,10 @@ function boundaryPoints(shape){
 }
 function renderSketch3D(data){
  const mat=appearance(data.material);canvas.style.background=mat.canvas;ctx.clearRect(0,0,canvas.width,canvas.height);
- const outer=(data.outer||[]).map(q=>p(q.x,q.y));const holes=(data.holeShapes||[]).map(h=>({type:h.type||'polygon',points:boundaryPoints(h),x:h.x,y:h.y,r:h.r,d:h.d}));
+ // 3D display is a preview only; cap polygon tessellation to keep mobile drawing fast.
+ const decimate=(points,max=140)=>{const n=points.length,step=Math.max(1,Math.ceil(n/max));return step===1?points:points.filter((_,i)=>i%step===0)};
+ const outer=decimate((data.outer||[]).map(q=>p(q.x,q.y)),160);
+ const holes=(data.holeShapes||[]).map(h=>({type:h.type||'polygon',points:decimate(boundaryPoints(h),64),x:h.x,y:h.y,r:h.r,d:h.d}));
  const allBase=[...outer,...holes.flatMap(h=>h.points||[])];
  const xs=allBase.map(q=>q.x),ys=allBase.map(q=>q.y),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),W=Math.max(1,maxX-minX),H=Math.max(1,maxY-minY),T=clamp(data.t||8,.1,Math.max(W,H));
  const cx=(minX+maxX)/2,cy=(minY+maxY)/2,rz=T/2,rotY=Math.cos(yaw),rotYS=Math.sin(yaw),rotX=Math.cos(pitch),rotXS=Math.sin(pitch);
@@ -1993,10 +1996,10 @@ function createSketchForm(files){
    ui.progress($('requestStatus'),btn,'3/4 · Erstelle optimiertes 3D-Bild …');await ui.nextPaint();
    const preview3d=await window.PlasmaSketch3D.captureBlob();
    const base=safeName(valid.data.part);
-   const files=[new File([dxfData],base+'.dxf',{type:'application/dxf'}),new File([sketch],base+'_Skizze.png',{type:'image/png'}),new File([preview3d],base+'_3D.png',{type:'image/png'})];
-   if(files.some(f=>!f.size))throw Error('Mindestens eine Anlage konnte nicht erzeugt werden.');
+   const files=[new File([dxfData],base+'.dxf',{type:'application/dxf'}),new File([sketch],base+'_Skizze.png',{type:'image/png'}),new File([preview3d],base+'_3D.png',{type:'image/png'})];   if(files.some(f=>!f.size))throw Error('Mindestens eine Anlage konnte nicht erzeugt werden.');
    const total=files.reduce((n,f)=>n+f.size,0);if(total>MAX_BYTES)throw Error('Die drei Dateien überschreiten zusammen die erlaubten 10 MB.');
-   const form=createSketchForm(files);   ui.progress($('requestStatus'),btn,'4/4 · Übergabe von 3 Dateien ('+ui.format(total)+') an FormSubmit …');await ui.nextPaint();ui.backgroundSubmit(form,$('requestStatus'),btn);
+   const form=createSketchForm(files);
+   ui.progress($('requestStatus'),btn,'4/4 · Übergabe von 3 Dateien ('+ui.format(total)+') an FormSubmit …');await ui.nextPaint();ui.backgroundSubmit(form,$('requestStatus'),btn);
   }catch(err){setReqStatus('Versand nicht gestartet: '+(err?.message||String(err)));btn.disabled=false;btn.textContent=old}
  });
 })();
