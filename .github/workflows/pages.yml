@@ -40,6 +40,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp v52.html _site/v52.html
           touch _site/.nojekyll
           printf 'Version: V52\nCommit: %s\n' "$(git rev-parse HEAD)" > _site/version.txt
 
