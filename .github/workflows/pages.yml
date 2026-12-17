@@ -54,6 +54,10 @@ jobs:
         with:
           path: _site
 
+      - name: Let GitHub register the uploaded Pages artifact
+        shell: bash
+        run: sleep 25
+
       - name: Publish site
         id: deployment
         uses: actions/deploy-pages@v4
