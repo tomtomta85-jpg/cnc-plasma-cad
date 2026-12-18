@@ -31,7 +31,10 @@ jobs:
         shell: bash
         run: |
           test -s index.html
-          grep -q 'PlasmaZuschnitt CAD V55' index.html
+          version=$(grep -oE '<title>PlasmaZuschnitt CAD V[0-9]+' index.html | sed 's/.* V//')
+          [[ "$version" =~ ^[0-9]+$ ]]
+          cmp index.html "v$version.html"
+          echo "CAD_VERSION=V$version" >> "$GITHUB_ENV"
           echo "Source revision: $(git rev-parse HEAD)"
           grep -o 'PlasmaZuschnitt CAD V[0-9]*' index.html | head -1
 
@@ -40,12 +43,11 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
-          cp v52.html _site/v52.html
-          cp v53.html _site/v53.html
-          cp v54.html _site/v54.html
-          cp v55.html _site/v55.html
+          for page in v[0-9]*.html; do
+            [[ "$page" =~ ^v[0-9]+\.html$ ]] && cp "$page" _site/
+          done
           touch _site/.nojekyll
-          printf 'Version: V55\nCommit: %s\n' "$(git rev-parse HEAD)" > _site/version.txt
+          printf 'Version: %s\nCommit: %s\n' "$CAD_VERSION" "$(git rev-parse HEAD)" > _site/version.txt
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
