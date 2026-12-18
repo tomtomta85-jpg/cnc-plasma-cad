@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlasmaZuschnitt CAD V55 – Blechassistent & Skizzierer</title><style>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlasmaZuschnitt CAD V56 – Blechassistent & Skizzierer</title><style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d141d;color:#e9f0f6;font:14px system-ui,Segoe UI,sans-serif}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:#182633;padding:14px 20px;border-bottom:1px solid #324657}h1{font-size:19px;margin:0}small{color:#9fb1c2}.layout{display:grid;grid-template-columns:290px minmax(350px,1fr) 290px;gap:12px;padding:12px;height:calc(100vh - 72px);min-height:620px}.panel{background:#182633;border:1px solid #304454;border-radius:11px;padding:14px;overflow:auto}.panel h3{margin:4px 0 12px;font-size:15px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}button,input,select{font:inherit;border-radius:7px;border:1px solid #53697a;background:#0d1b28;color:#f4f7fb;padding:8px;min-width:0}button{cursor:pointer}button:hover{border-color:#6fd9c3}button.active{background:#147a6a;border-color:#49d4b5}button.wide{width:100%;margin-top:8px}button.primary{background:#1b977d;border-color:#32bda1;color:white;font-weight:700}button.danger{border-color:#b65a5a}label{display:block;color:#b8cbd7;font-size:12px;margin:9px 0 4px}.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fieldrow label{margin-top:7px}input{width:100%}.canvaswrap{position:relative;min-height:460px;border-radius:11px;border:1px solid #304454;overflow:hidden;background:#0b1520}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}.floating{position:absolute;left:12px;top:12px;background:#142332d9;border:1px solid #3b5465;border-radius:7px;padding:8px 11px;pointer-events:none;font-size:12px}.bottom{position:absolute;bottom:10px;left:10px;right:10px;display:flex;gap:10px;justify-content:space-between;pointer-events:none}.chip{background:#172c3ae8;border:1px solid #3b5465;padding:7px;border-radius:7px;font-size:12px}.muted{color:#9fb1c2}.note{font-size:12px;line-height:1.5;color:#b6c7d3}.status{padding:10px;border:1px solid #40596b;border-radius:8px;background:#0e1e2b;margin:10px 0;white-space:pre-wrap;font-size:12px}.ok{color:#64e3b8}.bad{color:#ff9898}.warn{color:#ffcb75}.divider{height:1px;background:#33495b;margin:15px 0}.dimlist{max-height:180px;overflow:auto}.dimitem{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:5px 0;border-bottom:1px solid #34495a}.dimitem button{padding:3px 7px}.dimitem.chosen{background:#60420d;border-radius:5px;outline:1px solid #ffad37}.dimitem span{cursor:pointer;flex:1}.dimitem.chosen span{color:#ffd18c}.hint{font-size:12px;color:#9fb1c2;line-height:1.45}@media(max-width:1100px){.layout{grid-template-columns:240px 1fr;grid-template-rows:minmax(500px,1fr) auto;height:auto}.canvaswrap{min-height:600px}.right{grid-column:1/-1}}@media(max-width:680px){.layout{display:flex;flex-direction:column}.canvaswrap{height:65vh;min-height:420px}.panel{overflow:visible}}
 
 .guide{margin:12px 0;padding:12px;background:#102c37;border:1px solid #3a8f91;border-radius:9px;line-height:1.5;color:#e8faf7;font-size:12.5px}
@@ -353,7 +353,7 @@ header button:hover{background:#ffffff20!important}
 #customerBanner{background:linear-gradient(90deg,#fff7ed,#fff)!important;border-bottom:1px solid #fed7aa!important;color:#9a3412!important}
 @media(max-width:740px){#modebar{gap:6px!important}#modebar button{font-size:12px!important;padding:8px 10px!important}.v37-start-actions button{width:100%}}
 
-/* V55: high contrast choice and compact technical layout */
+/* V56: high contrast choice and compact technical layout */
 #assistantScreen .as-shape{border:2px solid #d4e0e8!important;background:#fff!important;position:relative;transition:border-color .15s,box-shadow .15s,background .15s}
 #assistantScreen .as-shape.selected{border:3px solid #0d8b8a!important;background:linear-gradient(140deg,#e8f8f7,#f4fbff)!important;box-shadow:0 0 0 3px #0d8b8a24,0 9px 22px #145b7420!important}
 
@@ -371,21 +371,21 @@ header button:hover{background:#ffffff20!important}
 #assistantScreen .as-preview svg{background:repeating-linear-gradient(0deg,#f6f9fc 0 19px,#eaf1f6 20px),repeating-linear-gradient(90deg,transparent 0 19px,#eaf1f6 20px)!important;border-color:#d6e4ee!important}
 @media(max-width:740px){#assistantScreen .as-choice{align-items:stretch}.v39-check{font-size:12px}}
 
-/* V55 – mobile readability and discreet dimension typography */
+/* V56 – mobile readability and discreet dimension typography */
 #assistantScreen .as-sub{line-height:1.52;letter-spacing:.005em}
 #assistantScreen .as-preview-summary{line-height:1.5;padding-top:10px}
 #assistantScreen .as-preview svg{overflow:visible}
 #assistantScreen .as-choice p{line-height:1.55}
 @media(max-width:740px){#assistantScreen .as-preview .v35-preview-head{gap:12px}#assistantScreen .as-preview .v35-preview-head h3{letter-spacing:-.01em}#assistantScreen .as-top p{line-height:1.5}}
 
-/* V55: mobile numeric input and native sheet-thickness picker */
+/* V56: mobile numeric input and native sheet-thickness picker */
 #assistantScreen input[type="number"]{font-variant-numeric:tabular-nums}
 #assistantScreen select#asT{appearance:auto;-webkit-appearance:menulist;min-height:46px;background:#f4fafc;border:1.5px solid #8ab2b9;font-weight:720;color:#13414c;cursor:pointer}
 #assistantScreen .v40-input-note{font-size:11px;line-height:1.35;color:#6b7d87;margin:5px 0 0}
 #v40ThicknessCustom:not([hidden]){display:block;margin-top:8px;background:white}
 @media(max-width:740px){#assistantScreen input[type="number"]{font-size:16px!important}#assistantScreen select#asT{font-size:17px!important;min-height:48px}}
 
-/* V55 – Mobile: live drawing directly above the active dimension editors.
+/* V56 – Mobile: live drawing directly above the active dimension editors.
    The desktop two-column arrangement stays unchanged. */
 @media(max-width:740px){
   #assistantScreen[data-current-step="1"] .as-columns > .as-preview,
@@ -399,7 +399,7 @@ header button:hover{background:#ffffff20!important}
   #assistantScreen[data-current-step="2"] .as-preview .as-sub{display:none}
 }
 
-/* V55 – request with generated attachments */
+/* V56 – request with generated attachments */
 #assistantScreen .v43-privacy{display:flex;align-items:flex-start;gap:10px;margin:14px 0 12px;padding:12px;border:1px solid #d5e5e9;border-radius:12px;background:#f6fbfc;color:#254456;font-size:12px;line-height:1.5;font-weight:500}
 #assistantScreen .v43-privacy input{height:19px;width:19px;min-width:19px;flex:0 0 19px;accent-color:#0f766e;margin:1px 0 0}
 #assistantScreen .v43-privacy a{color:#0d6e8d;font-weight:700}
@@ -410,7 +410,7 @@ header button:hover{background:#ffffff20!important}
 #assistantScreen #asRequestStatus{margin-top:10px;line-height:1.55}
 @media(max-width:740px){#assistantScreen .v43-attachments b{flex-basis:100%}#assistantScreen .as-requestActions{gap:10px}}
 
-/* V55: clear mail order, primary CTA immediately after consent */
+/* V56: clear mail order, primary CTA immediately after consent */
 #assistantScreen .v43-submit{display:block;width:100%;min-height:52px;margin:5px 0 12px;font-size:16px;font-weight:750;letter-spacing:.01em;border-radius:12px}
 #assistantScreen .v43-privacy{margin-bottom:9px}
 #assistantScreen .v43-attachments{margin:16px 0 12px}
@@ -418,7 +418,7 @@ header button:hover{background:#ffffff20!important}
 @media(max-width:740px){#assistantScreen .v43-submit{font-size:16px;min-height:54px}}
 
 
-/* V55 – sketcher request mail with attachments + own 3D preview */
+/* V56 – sketcher request mail with attachments + own 3D preview */
 #customerRequest .v44-requestbox{margin-top:14px;padding-top:12px;border-top:1px dashed #c9ddd2}
 #customerRequest .v44-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px;color:#60788a;font-size:12px}
 #customerRequest .v44-badges span{background:#eaf6f5;border:1px solid #c6e4e1;border-radius:999px;color:#0e615c;padding:6px 10px;font-weight:650}
@@ -443,7 +443,7 @@ header button:hover{background:#ffffff20!important}
 .v44-sketch3d-note{color:#7b897e;font-size:11px;line-height:1.5;margin:12px 0 0}
 @media(max-width:740px){#customerRequest .v44-actions{flex-direction:column}#customerRequest .v44-actions button{width:100%}.v44-sketch3d-panel{padding:11px}.v44-sketch3d-head strong{font-size:16px}.v44-sketch3d-head p{font-size:11px}#v44Sketch3DCanvas{max-height:55vh}}
 
-/* V55 unified requests, consistent hierarchy and material preview */
+/* V56 unified requests, consistent hierarchy and material preview */
 #customerRequest{background:#f8fbfc;border:1px solid #cddfe5;border-radius:14px;padding:16px;color:#254456}
 #customerRequest h3{color:#123e49;font-size:18px}
 #customerRequest label{color:#365566;font-weight:650;font-size:12px}
@@ -466,10 +466,10 @@ header button:hover{background:#ffffff20!important}
 #asRequestStatus,#requestStatus{font-weight:600;line-height:1.5}
 #asMailDraft:disabled,#sketchSendRequest:disabled{opacity:.8;cursor:progress}
 
-/* V55: clear native background submission without intermediary redirect */
+/* V56: clear native background submission without intermediary redirect */
 #asRequestStatus,#requestStatus{overflow-wrap:anywhere}
 
-/* V55: nonbinding calculation preview, fast readable request UI */
+/* V56: nonbinding calculation preview, fast readable request UI */
 .v48-quote{color:#213f49;background:#fff;border:1px solid #b9d7d6;border-radius:14px;padding:14px;margin:17px 0 14px;font-size:13px;line-height:1.5}
 .v48-quote h4{margin:0 0 6px;font-size:16px;color:#135d57}
 .v48-quote .v48-lead{margin:0 0 11px;color:#5a737c;font-size:12px}
@@ -486,13 +486,13 @@ header button:hover{background:#ffffff20!important}
 #asRequestStatus,#requestStatus{min-height:45px;white-space:pre-wrap}
 @media(max-width:740px){.v48-quote{padding:12px}.v48-quote .v48-kpis{gap:6px}}
 
-/* V55: simple customer-friendly quote; no internal costing breakdown in the UI. */
+/* V56: simple customer-friendly quote; no internal costing breakdown in the UI. */
 .v48-quote .v49-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 .v48-quote .v48-price{align-items:center}
 .v48-quote .v48-price b{font-size:23px}
 @media(max-width:450px){.v48-quote .v49-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* V55: form-aware drilling pattern assistant */
+/* V56: form-aware drilling pattern assistant */
 #assistantScreen .v50-guide{background:#e8f7f1;border:1px solid #bee2d1;padding:13px;border-radius:12px;color:#1b5b43;margin:0 0 16px}
 #assistantScreen .v50-guide strong{display:block;font-size:15px;margin-bottom:7px}
 #assistantScreen .v50-guide span{font-size:12px;font-weight:650}
@@ -508,7 +508,7 @@ header button:hover{background:#ffffff20!important}
 #assistantScreen .v50-pattern-edit [hidden],#assistantScreen .v50-hole-page [hidden]{display:none!important}
 @media(max-width:740px){#assistantScreen .v50-guide{padding:11px}#assistantScreen .v50-config-head{flex-wrap:wrap}#assistantScreen .v50-pattern-edit{padding:11px}}
 
-/* V55: photo drafting and slotted fire barrel modules */
+/* V56: photo drafting and slotted fire barrel modules */
 #v51PhotoPage[hidden],#v51FirePage[hidden]{display:none!important}
 .v51-start-extra{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
 .v34-welcome .v51-start-tile{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:16px;text-align:left;border:1.5px solid #add3bd;background:#f5fffa;color:#194f38;border-radius:14px;min-height:84px;cursor:pointer}
@@ -538,7 +538,7 @@ header button:hover{background:#ffffff20!important}
 .v51-mini{font-size:11px;color:#6b8074}
 @media(max-width:760px){.v51-start-extra{grid-template-columns:1fr}.v51-cols{grid-template-columns:1fr}.v51-head h2{font-size:21px}.v51-panel{padding:12px}.v51-preview{min-height:250px}}
 
-/* V55 – photo first, real simplified fire-tower journey */
+/* V56 – photo first, real simplified fire-tower journey */
 #v51FirePage [hidden],#v52FireOptions[hidden]{display:none!important}
 .v52-step{display:flex;align-items:flex-start;gap:12px;margin:17px 0 12px}
 .v52-step>span{background:#158763;color:white;display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;font-weight:800}
@@ -554,7 +554,7 @@ header button:hover{background:#ffffff20!important}
 .v52-stage-note{color:#527566;font-size:12px}
 @media(max-width:740px){.v51-cols{grid-template-columns:1fr!important}.v52-upload{padding:15px!important}.v51-panel{padding:14px}}
 
-/* V55: restrained motif workflow and horizontal-only turntable */
+/* V56: restrained motif workflow and horizontal-only turntable */
 .v53-motif-control{border:1px solid #b8d9c7;border-radius:14px;background:#f1faf4;padding:14px;margin:14px 0}
 .v53-motif-control h3{font-size:16px;margin:0 0 10px}.v53-motif-control>label{display:block;margin:10px 0;font-size:13px;font-weight:700;color:#205c49}
 .v53-motif-control select{display:block;width:100%;min-height:45px;margin-top:6px;padding:9px;border-radius:9px;background:white;border:1px solid #bdd7cb;color:#174c3e}
@@ -567,13 +567,13 @@ header button:hover{background:#ffffff20!important}
 .v53-face-nav button.selected{background:#d5f2e3;border-color:#159267}
 #v51FireCanvas{touch-action:pan-y}
 
-/* V55: editing typography and full orbit */
+/* V56: editing typography and full orbit */
 .v54-text{border-top:1px solid #c5dfd0;margin-top:14px;padding-top:14px}.v54-text h3{margin:0 0 8px}.v54-text p{font-size:12px;color:#526b5b}.v54-text input,.v54-text select{width:100%;padding:10px;border:1px solid #bad6c7;border-radius:9px;background:white;color:#194f3c;min-height:42px}.v54-text label{display:block;font-weight:700;font-size:12px;margin:10px 0;color:#245640}.v54-text-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v54-3d-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.v54-3d-actions button{flex:1;min-width:110px;padding:10px;border:1px solid #bfd9c9;background:#eef8f2;border-radius:9px;color:#205e49;font-weight:700}@media(max-width:420px){.v54-text-grid{grid-template-columns:1fr}}
 
-/* V55: fixed customer dimensions and verified motif holding bridges */
+/* V56: fixed customer dimensions and verified motif holding bridges */
 .v55-static-size{background:#f0f8f3;border:1px solid #bcdcc9;border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:4px;min-height:80px}.v55-static-size strong{font-size:19px;color:#115b42}.v55-static-size span{font-size:12px;color:#557466}.v55-bridge-note{padding:13px 15px;background:#eaf7ef;border:1px solid #a9d4bd;border-radius:12px;font-size:13px;line-height:1.55;color:#14583f;margin:12px 0}.v55-bridge-note strong{display:block;margin-bottom:2px}
 </style></head><body><script>
-// V55: one lightweight PNG encoder for request images. Live 3D models stay high resolution.
+// V56: one lightweight PNG encoder for request images. Live 3D models stay high resolution.
 window.PlasmaSendOptimize={
   // Submit a native multipart form into a hidden frame: no top-level navigation.
   // Cross-origin pages cannot be inspected: a frame load is NOT delivery proof.
@@ -618,9 +618,9 @@ window.PlasmaSendOptimize={
  format:(bytes)=>(bytes/1024).toLocaleString('de-DE',{maximumFractionDigits:0})+' KB'
 };
 </script>
-<header><div><h1>⚙ PlasmaZuschnitt CAD <small>V55 · Blechassistent & Skizzierer</small></h1><small>Maße in mm · Offline nutzbar · DXF R12 (mm)</small></div><div><button id="undo">↶ Rückgängig</button> <button id="fit">⤢ Alles anzeigen</button> <button id="save">Projekt speichern</button> <button id="load">Projekt öffnen</button><input type="file" id="file" accept=".json" hidden></div></header><div id="modebar"><strong id="modeTitle">V55 · Skizzierer</strong><span class="mode-note" id="modeState">CAD und Zuschnittanfragen</span><button id="changeMode">⌂ Startseite</button><button id="clearProject">↺ Neu beginnen</button><button id="openAssistant">▦ Blechassistent</button><button id="openRequest">✉ Zuschnitt anfragen</button></div><div id="customerBanner">Kundenansicht ohne Benutzeranmeldung. Der Versand erfolgt über den angebundenen Formulardienst.</div><section id="mobileBuilder"><div class="mobileCard"><h2>📐 Schnelle Blechplatte</h2><p class="hint">Maße eingeben und „Platte erstellen“ tippen. Dadurch wird die bisherige Zeichnung ersetzt. Im Skizzierer kannst du anschließend weiterarbeiten.</p><div class="mobileInputs"><div><label for="quickW">Breite (mm)</label><input id="quickW" type="number" value="200" min="1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickH">Höhe (mm)</label><input id="quickH" type="number" value="120" min="1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickT">Dicke (mm)</label><input id="quickT" type="number" value="8" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickCount">Bohrungen</label><select id="quickCount"><option value="0">Keine</option><option value="2">2 diagonal</option><option value="4" selected>4 an den Ecken</option></select></div><div><label for="quickDia">Bohrung Ø (mm)</label><input id="quickDia" type="number" value="12" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickInset">Randabstand Mittelpunkt (mm)</label><input id="quickInset" type="number" value="25" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div></div><div class="mobileActions"><button id="quickBuild" class="primary">✓ Platte erstellen</button><button id="quickSketch">✎ Im Skizzierer weiterzeichnen</button></div><div class="hint" id="quickInfo"></div></div></section><div id="mobileToolbar" role="toolbar" aria-label="Zeichenwerkzeuge für Handy"><button class="mobile-tool active" data-mtool="select">↖ Auswahl</button><button class="mobile-tool" data-mtool="line">╱ Linie</button><button class="mobile-tool" data-mtool="rect">▭ Rechteck</button><button class="mobile-tool" data-mtool="circle">◯ Kreis</button><button class="mobile-tool" data-mtool="dim">↔ Maß</button><button class="mobile-tool" data-mtool="fillet">◠ Rundung</button><button class="mobile-tool" data-mtool="pan">✋ Ansicht</button></div><div id="mobileTouchHint">Tippe zum Zeichnen. Mit <b>✋ Ansicht</b> verschiebst du das Blatt; mit + und − zoomst du. Für genaue Werte Bemaßung wählen.</div><main class="layout"><aside class="panel"><h3>1 · Werkzeug wählen</h3><div class="buttons" id="tools"><button data-tool="select" class="active">↖ Auswählen</button><button data-tool="line">╱ Linienzug</button><button data-tool="rect">▭ Rechteck</button><button data-tool="circle">◯ Kreis</button><button data-tool="dim">↔ Bemaßung</button><button data-tool="fillet">◠ Abrunden</button><button data-tool="pan">✋ Verschieben</button></div><div class="guide" id="guide" aria-live="polite"><div class="guide-title">↖ Auswählen</div><div id="guideText">Klicke eine Linie, einen Kreis oder einen Maßwert an. Zum Löschen <kbd>Entf</kbd> drücken. Ziehe einen Maßwert, um seine Maßlinie zu verschieben.</div><div class="guide-footer" id="guideStep">Tipp: Doppelklick auf einen Maßwert ändert das Maß.</div></div><p class="hint">Wähle ein Werkzeug. Die Anleitung zeigt dir den nächsten Schritt.</p><div class="divider"></div><h3>2 · Auftrag / Material</h3><label>Bauteilname</label><input id="partName" placeholder="z. B. Halteplatte" value="Bauteil"><label>Blechdicke t (mm)</label><input id="thickness" type="number" min="0.1" step="0.1" value="6" inputmode="decimal" enterkeyhint="done"><div class="divider"></div><details class="advanced"><summary>Weitere Einstellungen</summary><h3>Zeicheneinstellungen</h3><div class="fieldrow"><div><label>Raster (mm)</label><input type="number" id="grid" min="0.1" value="10" step="1" inputmode="decimal" enterkeyhint="done"></div><div><label>Fangradius (Pixel)</label><input type="number" id="snapPx" min="4" max="40" value="18" inputmode="decimal" enterkeyhint="done"></div></div><label><input id="snap" type="checkbox" checked style="width:auto"> Endpunkt- & Mittelpunktfang</label><label><input id="ortho" type="checkbox" checked style="width:auto"> Automatisch horizontal / vertikal (± 8°)</label><label><input id="gridSnap" type="checkbox" style="width:auto"> Rasterfang</label><label><input id="showDims" type="checkbox" checked style="width:auto"> Bemaßungen anzeigen</label><div class="divider"></div><h3>Kanten abrunden</h3><p class="hint">Abrunden auswählen, zwei angrenzende Kanten anklicken und Radius bestätigen. Das Radiusmaß kannst du anschließend doppelklicken.</p><label for="filletRadius">Vorgaberadius R (mm)</label><input id="filletRadius" type="number" min="0.01" step="0.5" value="5" inputmode="decimal" enterkeyhint="done"><div class="divider"></div><h3>Fixpunkt (optional)</h3><p class="hint">Fixpunkt wählen und einen vorhandenen Endpunkt anklicken. Das verhindert Verschieben der ganzen Kontur. Ohne Fixpunkt bleibt die Zeichnung frei verschiebbar.</p><button class="wide" id="pinPoint">📌 Fixpunkt setzen</button><button class="wide" id="unpinPoint">Fixpunkt lösen</button><div id="pinInfo" class="hint">Kein Fixpunkt gesetzt</div><div class="divider"></div><h3>Neue Geometrie exakt eingeben</h3><p class="hint">Für den Linienzug: Länge und Winkel ab dem letzten Punkt. Winkel 0° = rechts, 90° = oben.</p><div class="fieldrow"><div><label>Länge (mm)</label><input id="newLen" type="number" value="100" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label>Winkel (°)</label><input id="newAng" type="number" value="0" step="any" inputmode="decimal" enterkeyhint="done"></div></div><button class="wide" id="addExact">Linie mit Länge/Winkel setzen</button><p class="hint">Für Kreise: Mittelpunkt und Kreisrand anklicken; den Durchmesser danach per Bemaßung festlegen.</p><div class="divider"></div></details><div class="helpkeys"><b>Tastenkürzel</b><div><kbd>Entf</kbd> Auswahl oder Maß entfernen</div><div><kbd>Strg</kbd> + <kbd>Z</kbd> rückgängig</div><div><kbd>Esc</kbd> Werkzeug beenden</div><div><kbd>Mausrad</kbd> zoomen</div></div><button class="wide danger" id="delete">🗑 Ausgewähltes löschen</button><button class="wide" id="clear">Zeichnung leeren</button></aside><section class="canvaswrap"><button id="sketch3DQuick" type="button" title="3D-Vorschau der Skizze öffnen">◈ 3D-Ansicht</button><canvas id="canvas"></canvas><div id="mobileZoom"><button id="zoomPlus" aria-label="Vergrößern">+</button><button id="zoomMinus" aria-label="Verkleinern">−</button><button id="zoomAll" aria-label="Alles zeigen">⤢</button></div><div class="floating" id="tip">Werkzeug „Auswählen“ · Linie anklicken zum Bearbeiten</div><div class="bottom"><div class="chip" id="coords">X: 0,00 · Y: 0,00</div><div class="chip" id="zoom">Zoom: 100%</div></div></section><aside class="panel right"><h3>Element bearbeiten</h3><div id="editor" class="note">Wähle eine Linie oder einen Kreis. Du kannst dann Länge, Winkel, horizontale/vertikale Ausrichtung und Durchmesser exakt ändern.</div><div class="divider"></div><details class="advanced"><summary>Erweiterte Kreispositionierung</summary><h3>Kreismittelpunkt zu einer Kante</h3><p class="hint">Bemaßung → Kreismittelpunkt → gerade Bezugskante. Alternativ die Felder hier nutzen.</p><button id="chooseRef" class="wide">Referenzlinie wählen</button><div id="circleRef" class="hint">Kreis auswählen und Referenzlinie festlegen.</div><label>Abstand Mittelpunkt – Linie (mm, vorzeichenbehaftet)</label><input id="centerOffset" type="number" step="any" value="20" inputmode="decimal" enterkeyhint="done"><button id="applyOffset" class="wide">Mittelpunktabstand festlegen 🔒</button><div class="divider"></div></details><h3>Bemaßungen</h3><p class="hint">Maß anklicken = auswählen · Doppelklick = bearbeiten · Entf = lösen. Ein gesperrtes Maß ist mit 🔒 markiert.</p><div class="dimlist" id="dimlist"></div><div class="divider"></div><section id="customerRequest"><h3 style="margin:0 0 7px">✉ Zuschnittanfrage</h3><p class="hint">Kontaktdaten und Stückzahl eingeben. Die Dateien werden beim Absenden automatisch erstellt.</p><div class="requestGrid"><div><label for="custName">Name</label><input id="custName" placeholder="Vor- und Nachname" autocomplete="name"></div><div><label for="custEmail">E-Mail</label><input id="custEmail" type="email" placeholder="kunde@beispiel.de" autocomplete="email"></div><div><label for="custQty">Stückzahl</label><input id="custQty" type="number" min="1" step="1" value="1" inputmode="numeric" enterkeyhint="done"></div><div><label for="custMat">Werkstoff</label><select id="custMat"><option>S235</option><option>S355</option><option>Edelstahl</option><option>Aluminium</option><option>Sonstiges / offen</option></select></div></div><label for="custNotes">Hinweise</label><textarea id="custNotes" placeholder="z. B. entgraten, gewünschter Liefertermin ..."></textarea><div class="v44-requestbox"><div class="v44-actions"><button id="sketchOpen3D" type="button">◈ 3D-Vorschau öffnen</button></div><div class="v44-badges"><span>DXF-Datei</span><span>2D-Skizze (PNG)</span><span>3D-Ansicht (PNG)</span></div><div id="v48QuoteSketch" class="v48-quote" aria-live="polite"></div>
+<header><div><h1>⚙ PlasmaZuschnitt CAD <small>V56 · Blechassistent & Skizzierer</small></h1><small>Maße in mm · Offline nutzbar · DXF R12 (mm)</small></div><div><button id="undo">↶ Rückgängig</button> <button id="fit">⤢ Alles anzeigen</button> <button id="save">Projekt speichern</button> <button id="load">Projekt öffnen</button><input type="file" id="file" accept=".json" hidden></div></header><div id="modebar"><strong id="modeTitle">V56 · Skizzierer</strong><span class="mode-note" id="modeState">CAD und Zuschnittanfragen</span><button id="changeMode">⌂ Startseite</button><button id="clearProject">↺ Neu beginnen</button><button id="openAssistant">▦ Blechassistent</button><button id="openRequest">✉ Zuschnitt anfragen</button></div><div id="customerBanner">Kundenansicht ohne Benutzeranmeldung. Der Versand erfolgt über den angebundenen Formulardienst.</div><section id="mobileBuilder"><div class="mobileCard"><h2>📐 Schnelle Blechplatte</h2><p class="hint">Maße eingeben und „Platte erstellen“ tippen. Dadurch wird die bisherige Zeichnung ersetzt. Im Skizzierer kannst du anschließend weiterarbeiten.</p><div class="mobileInputs"><div><label for="quickW">Breite (mm)</label><input id="quickW" type="number" value="200" min="1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickH">Höhe (mm)</label><input id="quickH" type="number" value="120" min="1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickT">Dicke (mm)</label><input id="quickT" type="number" value="8" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickCount">Bohrungen</label><select id="quickCount"><option value="0">Keine</option><option value="2">2 diagonal</option><option value="4" selected>4 an den Ecken</option></select></div><div><label for="quickDia">Bohrung Ø (mm)</label><input id="quickDia" type="number" value="12" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label for="quickInset">Randabstand Mittelpunkt (mm)</label><input id="quickInset" type="number" value="25" min="0.1" step="any" inputmode="decimal" enterkeyhint="done"></div></div><div class="mobileActions"><button id="quickBuild" class="primary">✓ Platte erstellen</button><button id="quickSketch">✎ Im Skizzierer weiterzeichnen</button></div><div class="hint" id="quickInfo"></div></div></section><div id="mobileToolbar" role="toolbar" aria-label="Zeichenwerkzeuge für Handy"><button class="mobile-tool active" data-mtool="select">↖ Auswahl</button><button class="mobile-tool" data-mtool="line">╱ Linie</button><button class="mobile-tool" data-mtool="rect">▭ Rechteck</button><button class="mobile-tool" data-mtool="circle">◯ Kreis</button><button class="mobile-tool" data-mtool="dim">↔ Maß</button><button class="mobile-tool" data-mtool="fillet">◠ Rundung</button><button class="mobile-tool" data-mtool="pan">✋ Ansicht</button></div><div id="mobileTouchHint">Tippe zum Zeichnen. Mit <b>✋ Ansicht</b> verschiebst du das Blatt; mit + und − zoomst du. Für genaue Werte Bemaßung wählen.</div><main class="layout"><aside class="panel"><h3>1 · Werkzeug wählen</h3><div class="buttons" id="tools"><button data-tool="select" class="active">↖ Auswählen</button><button data-tool="line">╱ Linienzug</button><button data-tool="rect">▭ Rechteck</button><button data-tool="circle">◯ Kreis</button><button data-tool="dim">↔ Bemaßung</button><button data-tool="fillet">◠ Abrunden</button><button data-tool="pan">✋ Verschieben</button></div><div class="guide" id="guide" aria-live="polite"><div class="guide-title">↖ Auswählen</div><div id="guideText">Klicke eine Linie, einen Kreis oder einen Maßwert an. Zum Löschen <kbd>Entf</kbd> drücken. Ziehe einen Maßwert, um seine Maßlinie zu verschieben.</div><div class="guide-footer" id="guideStep">Tipp: Doppelklick auf einen Maßwert ändert das Maß.</div></div><p class="hint">Wähle ein Werkzeug. Die Anleitung zeigt dir den nächsten Schritt.</p><div class="divider"></div><h3>2 · Auftrag / Material</h3><label>Bauteilname</label><input id="partName" placeholder="z. B. Halteplatte" value="Bauteil"><label>Blechdicke t (mm)</label><input id="thickness" type="number" min="0.1" step="0.1" value="6" inputmode="decimal" enterkeyhint="done"><div class="divider"></div><details class="advanced"><summary>Weitere Einstellungen</summary><h3>Zeicheneinstellungen</h3><div class="fieldrow"><div><label>Raster (mm)</label><input type="number" id="grid" min="0.1" value="10" step="1" inputmode="decimal" enterkeyhint="done"></div><div><label>Fangradius (Pixel)</label><input type="number" id="snapPx" min="4" max="40" value="18" inputmode="decimal" enterkeyhint="done"></div></div><label><input id="snap" type="checkbox" checked style="width:auto"> Endpunkt- & Mittelpunktfang</label><label><input id="ortho" type="checkbox" checked style="width:auto"> Automatisch horizontal / vertikal (± 8°)</label><label><input id="gridSnap" type="checkbox" style="width:auto"> Rasterfang</label><label><input id="showDims" type="checkbox" checked style="width:auto"> Bemaßungen anzeigen</label><div class="divider"></div><h3>Kanten abrunden</h3><p class="hint">Abrunden auswählen, zwei angrenzende Kanten anklicken und Radius bestätigen. Das Radiusmaß kannst du anschließend doppelklicken.</p><label for="filletRadius">Vorgaberadius R (mm)</label><input id="filletRadius" type="number" min="0.01" step="0.5" value="5" inputmode="decimal" enterkeyhint="done"><div class="divider"></div><h3>Fixpunkt (optional)</h3><p class="hint">Fixpunkt wählen und einen vorhandenen Endpunkt anklicken. Das verhindert Verschieben der ganzen Kontur. Ohne Fixpunkt bleibt die Zeichnung frei verschiebbar.</p><button class="wide" id="pinPoint">📌 Fixpunkt setzen</button><button class="wide" id="unpinPoint">Fixpunkt lösen</button><div id="pinInfo" class="hint">Kein Fixpunkt gesetzt</div><div class="divider"></div><h3>Neue Geometrie exakt eingeben</h3><p class="hint">Für den Linienzug: Länge und Winkel ab dem letzten Punkt. Winkel 0° = rechts, 90° = oben.</p><div class="fieldrow"><div><label>Länge (mm)</label><input id="newLen" type="number" value="100" step="any" inputmode="decimal" enterkeyhint="done"></div><div><label>Winkel (°)</label><input id="newAng" type="number" value="0" step="any" inputmode="decimal" enterkeyhint="done"></div></div><button class="wide" id="addExact">Linie mit Länge/Winkel setzen</button><p class="hint">Für Kreise: Mittelpunkt und Kreisrand anklicken; den Durchmesser danach per Bemaßung festlegen.</p><div class="divider"></div></details><div class="helpkeys"><b>Tastenkürzel</b><div><kbd>Entf</kbd> Auswahl oder Maß entfernen</div><div><kbd>Strg</kbd> + <kbd>Z</kbd> rückgängig</div><div><kbd>Esc</kbd> Werkzeug beenden</div><div><kbd>Mausrad</kbd> zoomen</div></div><button class="wide danger" id="delete">🗑 Ausgewähltes löschen</button><button class="wide" id="clear">Zeichnung leeren</button></aside><section class="canvaswrap"><button id="sketch3DQuick" type="button" title="3D-Vorschau der Skizze öffnen">◈ 3D-Ansicht</button><canvas id="canvas"></canvas><div id="mobileZoom"><button id="zoomPlus" aria-label="Vergrößern">+</button><button id="zoomMinus" aria-label="Verkleinern">−</button><button id="zoomAll" aria-label="Alles zeigen">⤢</button></div><div class="floating" id="tip">Werkzeug „Auswählen“ · Linie anklicken zum Bearbeiten</div><div class="bottom"><div class="chip" id="coords">X: 0,00 · Y: 0,00</div><div class="chip" id="zoom">Zoom: 100%</div></div></section><aside class="panel right"><h3>Element bearbeiten</h3><div id="editor" class="note">Wähle eine Linie oder einen Kreis. Du kannst dann Länge, Winkel, horizontale/vertikale Ausrichtung und Durchmesser exakt ändern.</div><div class="divider"></div><details class="advanced"><summary>Erweiterte Kreispositionierung</summary><h3>Kreismittelpunkt zu einer Kante</h3><p class="hint">Bemaßung → Kreismittelpunkt → gerade Bezugskante. Alternativ die Felder hier nutzen.</p><button id="chooseRef" class="wide">Referenzlinie wählen</button><div id="circleRef" class="hint">Kreis auswählen und Referenzlinie festlegen.</div><label>Abstand Mittelpunkt – Linie (mm, vorzeichenbehaftet)</label><input id="centerOffset" type="number" step="any" value="20" inputmode="decimal" enterkeyhint="done"><button id="applyOffset" class="wide">Mittelpunktabstand festlegen 🔒</button><div class="divider"></div></details><h3>Bemaßungen</h3><p class="hint">Maß anklicken = auswählen · Doppelklick = bearbeiten · Entf = lösen. Ein gesperrtes Maß ist mit 🔒 markiert.</p><div class="dimlist" id="dimlist"></div><div class="divider"></div><section id="customerRequest"><h3 style="margin:0 0 7px">✉ Zuschnittanfrage</h3><p class="hint">Kontaktdaten und Stückzahl eingeben. Die Dateien werden beim Absenden automatisch erstellt.</p><div class="requestGrid"><div><label for="custName">Name</label><input id="custName" placeholder="Vor- und Nachname" autocomplete="name"></div><div><label for="custEmail">E-Mail</label><input id="custEmail" type="email" placeholder="kunde@beispiel.de" autocomplete="email"></div><div><label for="custQty">Stückzahl</label><input id="custQty" type="number" min="1" step="1" value="1" inputmode="numeric" enterkeyhint="done"></div><div><label for="custMat">Werkstoff</label><select id="custMat"><option>S235</option><option>S355</option><option>Edelstahl</option><option>Aluminium</option><option>Sonstiges / offen</option></select></div></div><label for="custNotes">Hinweise</label><textarea id="custNotes" placeholder="z. B. entgraten, gewünschter Liefertermin ..."></textarea><div class="v44-requestbox"><div class="v44-actions"><button id="sketchOpen3D" type="button">◈ 3D-Vorschau öffnen</button></div><div class="v44-badges"><span>DXF-Datei</span><span>2D-Skizze (PNG)</span><span>3D-Ansicht (PNG)</span></div><div id="v48QuoteSketch" class="v48-quote" aria-live="polite"></div>
 <label class="v44-privacy"><input type="checkbox" id="sketchSendConsent"> <span>Ich stimme der Übermittlung meiner Kontaktdaten und Zeichnungen zur Bearbeitung der Anfrage über <a href="https://formsubmit.co" target="_blank" rel="noopener noreferrer">FormSubmit</a> zu.</span></label><button id="sketchSendRequest" type="button" class="v44-primary">✉ Zuschnittanfrage senden</button><div class="v44-subhint">Der Versanddienst verarbeitet die Anfrage nach der Übergabe. Bitte erst erneut senden, wenn du sicher bist, dass keine E-Mail eingetroffen ist.</div></div><div id="requestStatus" aria-live="polite"></div></section><h3>3 · Konturprüfung</h3><p class="hint">Prüfung von Endpunkten, Kreisbögen, Überschneidungen, doppelten Schneidwegen und gesperrten Maßen. Bei MyPlasma alle Konturen einschließlich Bohrungen gemeinsam auswählen.</p><div class="status" id="validation"></div><button class="wide primary" id="export">⬇ DXF exportieren</button><details class="advanced"><summary>Expertenoptionen zum DXF-Export</summary><p class="hint">Aus Sicherheitsgründen ist der Export bei offenen, widersprüchlichen oder sich schneidenden Konturen gesperrt.</p></details><p class="note">Materialdicke steht im Dateinamen und in der Projektdatei, nicht als Schneidkontur in der DXF. Nur Schneidgeometrie wird exportiert – Bemaßungen bleiben Konstruktionshilfen. Linien und Bögen bleiben getrennte DXF-Elemente. DXF enthält LINE, ARC und CIRCLE, Einheit mm. </p></aside></main><nav id="mobileDock" aria-label="Handy-Navigation"><button data-mnav="plate">▭<br>Platte</button><button data-mnav="sketch" class="active">✎<br>Zeichnen</button><button id="mobileAssistant">✦<br>Assistent</button><button id="mobileUndo">↶<br>Zurück</button><button id="mobileDelete">⌫<br>Löschen</button><button data-mnav="request">✉<br>Anfrage</button></nav><section id="assistantScreen" role="dialog" aria-label="Blechassistent" aria-modal="true">
-<div class="as-shell"><div class="as-top"><div><span class="as-pill">PlasmaZuschnitt CAD · V55</span><h2>✦ Blechassistent</h2><p>Schritt für Schritt zur fertigen Schneidkontur – auch ohne CAD-Kenntnisse.</p></div><button id="asExit">⌂ Zur Startseite</button></div>
+<div class="as-shell"><div class="as-top"><div><span class="as-pill">PlasmaZuschnitt CAD · V56</span><h2>✦ Blechassistent</h2><p>Schritt für Schritt zur fertigen Schneidkontur – auch ohne CAD-Kenntnisse.</p></div><button id="asExit">⌂ Zur Startseite</button></div>
 <div class="as-stepbar"><div class="as-step current">1 · Form</div><div class="as-step">2 · Maße</div><div class="as-step">3 · Abrunden</div><div class="as-step">4 · Bohrungen</div><div class="as-step">5 · Kontrolle</div><div class="as-step">6 · Anfrage</div></div>
 <div class="as-columns"><div class="as-card"><h3 id="asTitle">Welche Form brauchst du?</h3><p class="as-sub" id="asSubtitle">Wähle eine Vorlage. Alle Maße kannst du im nächsten Schritt ändern.</p>
 <section data-as-page="0"><div class="as-grid" id="asShapes">
@@ -629,7 +629,7 @@ window.PlasmaSendOptimize={
 <button class="as-shape" data-shape="circle"><svg viewBox="0 0 64 51"><circle cx="32" cy="25.5" r="19" stroke="#188464" stroke-width="3" fill="#d9f1e6"/></svg><span><strong>Kreis</strong><small>Runde Scheibe</small></span></button>
 <button class="as-shape" data-shape="hexagon"><svg viewBox="0 0 64 51"><path d="M17 8H47L60 25.5 47 43H17L4 25.5Z" stroke="#188464" stroke-width="3" fill="#d9f1e6"/></svg><span><strong>Sechseck</strong><small>Regelmäßig</small></span></button>
 <button class="as-shape" data-shape="triangle"><svg viewBox="0 0 64 51"><path d="M32 5L60 44H4Z" stroke="#188464" stroke-width="3" fill="#d9f1e6"/></svg><span><strong>Dreieck</strong><small>Grundseite + Höhe</small></span></button>
-<button class="as-shape" data-shape="lplate"><svg viewBox="0 0 64 51"><path d="M7 5H23V30H58V55H7Z" stroke="#188464" stroke-width="3" fill="#d9f1e6"/></svg><span><strong>L-Platte</strong><small>Stufe / Winkelkontur</small></span></button>
+<button class="as-shape" data-shape="lplate"><svg viewBox="0 0 64 51"><path d="M7 5H23V30H58V56H7Z" stroke="#188464" stroke-width="3" fill="#d9f1e6"/></svg><span><strong>L-Platte</strong><small>Stufe / Winkelkontur</small></span></button>
 </div></section>
 <section data-as-page="1" hidden><div class="as-fields">
 <div class="as-field" id="asWidthField"><label for="asW">Gesamtbreite (mm)</label><input type="number" min="1" step="any" id="asW" value="200" inputmode="decimal" enterkeyhint="done"></div>
@@ -698,13 +698,13 @@ window.PlasmaSendOptimize={
 </section>
 <div id="asError" role="alert" class="as-error"></div><div class="as-actions"><button id="asBack">← Zurück</button><button id="asReset" type="button">↺ Neu beginnen</button><button id="asNext" class="as-primary">Weiter zu den Maßen →</button><button id="asCreate" class="as-primary" hidden>✓ Im Skizzierer bearbeiten</button></div></div>
 <div class="as-card as-preview"><div class="v35-preview-head"><h3>Live-Vorschau</h3><button id="v35Open3D" type="button">◈ 3D-Ansicht</button></div><p class="as-sub">Die Zeichnung wird bei jeder Eingabe aktualisiert. Im Bohrungsschritt kannst du die Bohrung direkt verschieben.</p><svg id="asSvg" viewBox="0 0 360 280" aria-label="Skalierte Vorschau des Bauteils"></svg><div class="as-preview-summary" id="asSummary"></div></div></div></div></section><section id="v35ThreeD" class="v35-threeD" role="dialog" aria-modal="true" aria-label="3D-Blechvorschau" hidden><div class="v35-threeD-panel"><div class="v35-threeD-head"><div><strong>3D-Blechvorschau</strong><p>Mit Maus oder Finger drehen · Dicke aus den Bauteilmaßen</p></div><button id="v35ThreeDClose">✕ Schließen</button></div><canvas id="v35ThreeDCanvas" width="900" height="580" aria-label="Drehbares 3D-Modell"></canvas><div class="v35-threeD-actions"><button id="v35ThreeDReset">↺ Ansicht zurücksetzen</button><span id="v35ThreeDInfo"></span></div><p class="v35-threed-note">3D-Vorschau deines Bauteils · Drehen mit Maus oder Finger.</p></div></section><section id="startOverlay" aria-label="Blechassistent starten"><div class="startCard v34-welcome">
-<div class="v34-brand"><span class="v34-mark">▱</span><span>Plasma<span style="color:#16946e">Zuschnitt</span><small>PLASMA CAD · TESTVERSION V55</small></span></div>
+<div class="v34-brand"><span class="v34-mark">▱</span><span>Plasma<span style="color:#16946e">Zuschnitt</span><small>PLASMA CAD · TESTVERSION V56</small></span></div>
 <div class="v34-hero"><span class="v34-kicker">Einfach zum passenden Blechteil</span><h2>Platten zeichnen.<br><em>Einfach und präzise.</em></h2><p>Du entscheidest: Schritt für Schritt mit dem Blechassistenten oder frei zeichnen im Skizzierer. Beides funktioniert direkt im Browser.</p></div>
 <div class="v34-features"><span>◫ <b>Form wählen</b></span><span>◎ <b>Bohrungen setzen</b></span><span>✓ <b>Bauteil prüfen</b></span></div>
 <div id="deviceChoices" hidden><button data-device="desktop" class="selected"></button><button data-device="handset"></button></div>
 <div id="roleChoices" hidden><button data-role="customer" class="selected"></button></div>
 <div class="v35-device"><span>Darstellung:</span><button type="button" data-v35-device="auto" class="chosen">Automatisch</button><button type="button" data-v35-device="touch">📱 Handy / Tablet</button><button type="button" data-v35-device="desktop">🖥 PC</button></div><div class="v35-paths" role="group" aria-label="Arbeitsweg auswählen"><button id="startApp" class="v35-path v35-guided"><span class="v35-pathicon">▦</span><span><strong>Blechassistent</strong><small>Mit Formen, Maßen und Bohrungen Schritt für Schritt zum Bauteil</small></span><span class="v35-arrow">→</span></button><button id="startSketch" class="v35-path"><span class="v35-pathicon">✎</span><span><strong>Freier Skizzierer</strong><small>Eigene Konturen zeichnen, bemaßen, abrunden und DXF exportieren</small></span><span class="v35-arrow">→</span></button></div>
-<div class="v51-start-extra"><button type="button" id="v51PhotoStart" class="v51-start-tile"><strong>📷 Foto → DXF</strong><small>Foto hochladen, Außenmaße vorgeben und Kontur prüfen</small></button><button type="button" id="v51FireStart" class="v51-start-tile"><strong>🔥 Feuertonne</strong><small>Steckbausatz konfigurieren, Zuschnitte und Gesamtansicht</small></button></div><div class="v37-start-actions"><button id="startFresh" type="button">↺ Alles zurücksetzen / weißes Blatt</button></div>
+<div class="v51-start-extra"><button type="button" id="v51PhotoStart" class="v51-start-tile"><strong>📷 Foto → DXF</strong><small>Foto hochladen, Außenmaße vorgeben und Kontur prüfen</small></button><button type="button" id="v51FireStart" class="v51-start-tile"><strong>🔥 Feuertonne</strong><small>V56 · In 5 Schritten zum Steckbausatz mit 3D und DXF</small></button></div><div class="v37-start-actions"><button id="startFresh" type="button">↺ Alles zurücksetzen / weißes Blatt</button></div>
 <div class="v34-fineprint">Blechassistent und freier Skizzierer · Individuelle Plasmazuschnitte online konfigurieren</div>
 </div></section><script>
 
@@ -997,7 +997,8 @@ function drawDim(d){
  if(e?.constraint&&d.type==='angle'){ctx.restore();return}
  if(d.locked)text+=' 🔒';
  if(pos){ctx.textAlign='center';let w=Math.max(34,ctx.measureText(text).width+14),h=22;
-   if(selectedDim===d.id){ctx.fillStyle='#db7a1c';ctx.fillRect(pos.x-w/2,pos.y-16,w,21);ctx.strokeStyle='#b36b1a';ctx.strokeRect(pos.x-w/2,pos.y-16,w,21);ctx.fillStyle='#ffffff'}   ctx.fillText(text,pos.x,pos.y);dimHitboxes.push({id:d.id,x:pos.x,y:pos.y-6,w,h});
+   if(selectedDim===d.id){ctx.fillStyle='#db7a1c';ctx.fillRect(pos.x-w/2,pos.y-16,w,21);ctx.strokeStyle='#b36b1a';ctx.strokeRect(pos.x-w/2,pos.y-16,w,21);ctx.fillStyle='#ffffff'}
+   ctx.fillText(text,pos.x,pos.y);dimHitboxes.push({id:d.id,x:pos.x,y:pos.y-6,w,h});
  }
  ctx.restore()
 }
@@ -1510,7 +1511,7 @@ window.PlasmaCAD30={
     if(!report.ok)return rollback('Konturprüfung: '+report.errors.slice(0,3).join(' · '));
     $('thickness').value=t;$('partName').value=(name||'Blechbauteil').trim();sel=null;chain=null;setTool('select');fit();refresh();return{ok:true,counts:report.counts,dimensions:dims.length};
   },
-  snapshot(){return{entities:clone(entities),dims:clone(dims),partName:$('partName').value,thickness:Number($('thickness').value),fixPoint:clone(fixPoint),version:'V55'}},
+  snapshot(){return{entities:clone(entities),dims:clone(dims),partName:$('partName').value,thickness:Number($('thickness').value),fixPoint:clone(fixPoint),version:'V56'}},
   check(){return cutIssueList(entities,dims)},
   exportDXFContent(){const result=cutIssueList(entities,dims);if(!result.ok)throw Error('Konturprüfung fehlgeschlagen: '+(result.errors||[]).join(' · '));return dxf()},
   setTool(t){setTool(t)},
@@ -1614,7 +1615,7 @@ function holeFits(x,y,d,margin=MIN_EDGE){const {w,h}=sizes();let r=d/2+margin;
   dist=Math.min(dist,Math.hypot(x-(a[0]+q*vx),y-(a[1]+q*vy)));
  }
  return inside&&dist>=r-1e-6;}
-const V55_PRESETS={
+const V56_PRESETS={
  circle:[['none','Keine Bohrungen'],['bolt','Lochkreis · gleichmäßig auf Teilkreis'],['center','Zentrumsbohrung'],['grid','Rechteckiges Raster (Sonderfall)']],
  rectangle:[['none','Keine Bohrungen'],['corners','Vier Eckbohrungen'],['lineH','Bohrungsreihe waagerecht'],['lineV','Bohrungsreihe senkrecht'],['grid','Rechteckiges Raster']],
  rounded:[['none','Keine Bohrungen'],['corners','Vier Eckbohrungen'],['lineH','Bohrungsreihe waagerecht'],['lineV','Bohrungsreihe senkrecht'],['grid','Rechteckiges Raster']],
@@ -1622,8 +1623,8 @@ const V55_PRESETS={
  hexagon:[['none','Keine Bohrungen'],['hex6','Sechs gleichmäßig verteilte Bohrungen'],['bolt','Lochkreis mit freier Bohrungszahl'],['center','Zentrumsbohrung']],
  lplate:[['none','Keine Bohrungen'],['l3','Drei Bohrungen entlang der Schenkel'],['lineH','Bohrungsreihe im unteren Schenkel'],['lineV','Bohrungsreihe im linken Schenkel'],['center','Eine mittige Bohrung']]
 };
-const V55_DESCRIPTIONS={none:'Ohne Bohrungen weitermachen. Du kannst jederzeit zurückkommen.',bolt:'Gleichmäßig auf einem Teilkreis angeordnet. Teilkreis-Ø und Anzahl oder Bogenabstand festlegen.',center:'Eine einzelne Bohrung im geometrischen Zentrum.',corners:'Vier Bohrungen mit gleichem Abstand zu den theoretischen Außenecken.',lineH:'Eine gleichmäßige Reihe entlang der waagerechten Bauteilrichtung.',lineV:'Eine gleichmäßige Reihe entlang der senkrechten Bauteilrichtung.',grid:'Zeilen und Spalten mit frei wählbarem Mittelpunktabstand.',triangle3:'Drei symmetrische Bohrungen, vom jeweiligen Eckpunkt zur Bauteilmitte eingerückt.',hex6:'Sechs Bohrungen symmetrisch um den Mittelpunkt des Sechsecks.',l3:'Drei Bohrungen entlang der L-Schenkel; je eine an den Enden und eine am Knick.'};
-const V55_HINTS={circle:'Kreisscheibe: Lochkreis ist die typische Anordnung. Für mehrere Befestigungsbohrungen den Teilkreisdurchmesser und die Anzahl eingeben.',rectangle:'Rechteck: Eckbohrungen, gerade Reihen und Raster stehen zur Wahl.',rounded:'Abgerundetes Rechteck: Der Randabstand wird auch an den Rundungen geprüft.',triangle:'Dreieck: Drei symmetrisch eingerückte Bohrungen passen meistens am besten.',hexagon:'Sechseck: Sechs Bohrungen auf einem Lochkreis oder ein frei einstellbarer Lochkreis.',lplate:'L-Platte: Bohren entlang des waagerechten und senkrechten Schenkels.'};
+const V56_DESCRIPTIONS={none:'Ohne Bohrungen weitermachen. Du kannst jederzeit zurückkommen.',bolt:'Gleichmäßig auf einem Teilkreis angeordnet. Teilkreis-Ø und Anzahl oder Bogenabstand festlegen.',center:'Eine einzelne Bohrung im geometrischen Zentrum.',corners:'Vier Bohrungen mit gleichem Abstand zu den theoretischen Außenecken.',lineH:'Eine gleichmäßige Reihe entlang der waagerechten Bauteilrichtung.',lineV:'Eine gleichmäßige Reihe entlang der senkrechten Bauteilrichtung.',grid:'Zeilen und Spalten mit frei wählbarem Mittelpunktabstand.',triangle3:'Drei symmetrische Bohrungen, vom jeweiligen Eckpunkt zur Bauteilmitte eingerückt.',hex6:'Sechs Bohrungen symmetrisch um den Mittelpunkt des Sechsecks.',l3:'Drei Bohrungen entlang der L-Schenkel; je eine an den Enden und eine am Knick.'};
+const V56_HINTS={circle:'Kreisscheibe: Lochkreis ist die typische Anordnung. Für mehrere Befestigungsbohrungen den Teilkreisdurchmesser und die Anzahl eingeben.',rectangle:'Rechteck: Eckbohrungen, gerade Reihen und Raster stehen zur Wahl.',rounded:'Abgerundetes Rechteck: Der Randabstand wird auch an den Rundungen geprüft.',triangle:'Dreieck: Drei symmetrisch eingerückte Bohrungen passen meistens am besten.',hexagon:'Sechseck: Sechs Bohrungen auf einem Lochkreis oder ein frei einstellbarer Lochkreis.',lplate:'L-Platte: Bohren entlang des waagerechten und senkrechten Schenkels.'};
 function patternHoles(d){if(!d)return[];const {w,h}=sizes(),cx=w/2,cy=h/2,p=values(),kind=d.kind||'grid',r=Math.max(0,+d.radius||0),n=d.count||4;
  const out=[];const add=(x,y,row=0,col=0)=>out.push({x,y,d:d.d,row,col});
  if(kind==='bolt'||kind==='hex6'){
@@ -1681,10 +1682,10 @@ function makeDefaultPattern(kind){let {w,h}=sizes(),minor=Math.min(w,h),dia=Math
  const spacing=Math.max(dia+MIN_GAP+3,minor*.19);
  return {kind,d:dia,count:kind==='hex6'?6:['lineH','lineV'].includes(kind)?3:4,angle:0,mode:'count',pitch:Math.round(2*Math.PI*radius/4),radius,inset,spacing,rows:2,cols:2,dx:Math.max(dia+MIN_GAP+2,w*.5),dy:Math.max(dia+MIN_GAP+2,h*.45),x:Math.round(w*.2),y:Math.round(h*.2)};
 }
-function refreshPresetOptions(){const el=$('v50Preset');if(!el)return;let choices=V55_PRESETS[shape]||V55_PRESETS.rectangle;
+function refreshPresetOptions(){const el=$('v50Preset');if(!el)return;let choices=V56_PRESETS[shape]||V56_PRESETS.rectangle;
  if(el.dataset.v50Shape!==shape){el.innerHTML=choices.map(([value,name])=>`<option value="${value}">${name}</option>`).join('');el.dataset.v50Shape=shape;el.value=pattern?.kind||'none'}
- $('v50ShapeHint').textContent=V55_HINTS[shape];
- $('v50PresetHelp').textContent=V55_DESCRIPTIONS[el.value]||'';
+ $('v50ShapeHint').textContent=V56_HINTS[shape];
+ $('v50PresetHelp').textContent=V56_DESCRIPTIONS[el.value]||'';
 }
 function selectPattern(kind){if(kind==='none'){pattern=null;holes=holes.filter(h=>!h.pattern);selected=-1;render(false);return}
  const previous=pattern,previousHoles=holes.slice();let d=makeDefaultPattern(kind);
@@ -1708,7 +1709,7 @@ function updatePatternFields(force=false){if(!pattern)return;const d=pattern,k=d
  $('v50BoltCountField').hidden=k!=='bolt'||d.mode==='pitch';$('v50BoltPitchField').hidden=k!=='bolt'||d.mode!=='pitch';
  $('v50SpacingInfo').hidden=!['bolt','hex6'].includes(k);
  if(k==='bolt'||k==='hex6')$('v50SpacingInfo').textContent=`Teilkreis Ø ${+(d.radius*2).toFixed(1)} mm · ${d.count} Bohrungen · tatsächlicher Bogenabstand ${+(2*Math.PI*d.radius/d.count).toFixed(1)} mm · gerader Mittelpunktabstand ${+(2*d.radius*Math.sin(Math.PI/d.count)).toFixed(1)} mm`;
- $('v50PatternTitle').textContent=V55_PRESETS[shape]?.find(([id])=>id===k)?.[1]||'Lochbild einstellen';
+ $('v50PatternTitle').textContent=V56_PRESETS[shape]?.find(([id])=>id===k)?.[1]||'Lochbild einstellen';
 }
 function fitExistingPattern(){if(!pattern)return;const result=fitPattern(pattern);if(!result.ok){patternMessage(result.msg,true);return}pattern=result.pattern;buildPattern();updatePatternFields(true);patternMessage(result.msg,false)}
 function validate(){let p=values(),{w,h}=sizes();if(!(w>0&&h>0&&p.t>0&&Number.isFinite(w)&&Number.isFinite(h)))return 'Abmessungen und Blechdicke müssen größer als 0 sein.';
@@ -1792,15 +1793,15 @@ function updatePreview(){const p=values(),{w,h}=sizes(),W=Math.max(1,w||200),H=M
  parts.push(`<g class="as-outline-dims" fill="#304a5e" font-size="11.5" font-weight="650" font-family="system-ui,-apple-system,sans-serif" paint-order="stroke" stroke="#f7fafc" stroke-width="3" stroke-linejoin="round" pointer-events="none">`+
   `<text x="${(x0+x1)/2}" y="273" text-anchor="middle">${shape==='circle'?'Ø ':''}${measureText(W)} mm</text>`+
   (shape==='circle'?'':`<text x="345" y="${(yTop+yBottom)/2}" text-anchor="middle" transform="rotate(-90 345 ${(yTop+yBottom)/2})">${measureText(H)} mm</text>`)+`</g>`);
- $('asSvg').innerHTML=parts.join('');$('asSummary').textContent=`${textShape[shape]} · ${mat.label} · t = ${p.t} mm · ${holes.length} Bohrung(en)${pattern?' · '+(V55_PRESETS[shape]?.find(([k])=>k===pattern.kind)?.[1]||'Lochbild'):''}${p.mode==='all'?' · R '+p.r+' mm':''}`;
+ $('asSvg').innerHTML=parts.join('');$('asSummary').textContent=`${textShape[shape]} · ${mat.label} · t = ${p.t} mm · ${holes.length} Bohrung(en)${pattern?' · '+(V56_PRESETS[shape]?.find(([k])=>k===pattern.kind)?.[1]||'Lochbild'):''}${p.mode==='all'?' · R '+p.r+' mm':''}`;
 }
 
 function preparePart(){const error=validate();if(error){showError(error);return false}const p=values(),res=CAD.makeWizardPart({shape,width:p.w,height:p.h,diameter:p.d,legW:p.lw,legH:p.lh,thickness:p.t,roundMode:p.mode,roundRadius:p.r,holeList:holes.map(h=>({x:h.x,y:h.y,d:h.d})),name:p.name});if(!res.ok){showError(res.error);return false}return true}
 function validRequest(){if(!preparePart())return false;const name=$('asCustomerName').value.trim(),email=$('asCustomerEmail').value.trim(),qty=Number($('asQuantity').value);if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!Number.isInteger(qty)||qty<1){$('asRequestStatus').textContent='⚠ Bitte Name, gültige E-Mail und Stückzahl eintragen.';return false}for(const [a,b] of [['asCustomerName','custName'],['asCustomerEmail','custEmail'],['asQuantity','custQty'],['asMaterial','custMat'],['asNotes','custNotes']])$(b).value=$(a).value;return true}
 $('asSaveRequest').onclick=()=>{if(!validRequest())return;const info={schema:'plasma-cad-request-v45',status:'LOKAL_GESPEICHERT',createdAt:new Date().toISOString(),customer:{name:$('asCustomerName').value.trim(),email:$('asCustomerEmail').value.trim(),quantity:Number($('asQuantity').value),material:$('asMaterial').value,notes:$('asNotes').value.trim()},drawing:CAD.snapshot(),destination:'stahl.zuschnitt@outlook.de'};const b=new Blob([JSON.stringify(info,null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='Zuschnittanfrage_'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);$('asRequestStatus').textContent='✓ Anfrage-Daten lokal gespeichert.'};
 // Generate three files locally. FormSubmit handles the server-side email with multipart attachments.
-const V55_RECIPIENT='stahl.zuschnitt@outlook.de';
-const V55_MAX_BYTES=10*1024*1024;
+const V56_RECIPIENT='stahl.zuschnitt@outlook.de';
+const V56_MAX_BYTES=10*1024*1024;
 function v43SafeName(name){return (name||'Blechbauteil').normalize('NFKD').replace(/[^a-zA-Z0-9_-]/g,'_').replace(/_+/g,'_').slice(0,55)||'Blechbauteil'}
 function v43CanvasBlob(canvas,type='image/png'){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Bilddatei konnte nicht erzeugt werden.')),type))}
 async function v43SketchBlob(){
@@ -1822,21 +1823,21 @@ function v43AttachFile(form,name,file){
  if(input.files.length!==1)throw Error('Anhänge werden von diesem Browser nicht unterstützt.');form.append(input);
 }
 function v43CreateForm(files,part){
- const f=document.createElement('form');f.method='POST';f.action='https://formsubmit.co/'+V55_RECIPIENT;f.enctype='multipart/form-data';f.acceptCharset='UTF-8';f.style.position='fixed';f.style.left='-99999px';f.style.top='0';f.style.opacity='0';
+ const f=document.createElement('form');f.method='POST';f.action='https://formsubmit.co/'+V56_RECIPIENT;f.enctype='multipart/form-data';f.acceptCharset='UTF-8';f.style.position='fixed';f.style.left='-99999px';f.style.top='0';f.style.opacity='0';
  const customer=$('asCustomerName').value.trim(),email=$('asCustomerEmail').value.trim(),qty=$('asQuantity').value,mat=$('asMaterial').value;
  const p=values();const name=p.name||'Blechbauteil';
  v43Hidden(f,'_captcha','false');
  v43Hidden(f,'_subject','Zuschnittanfrage – '+name+' – '+customer);
  v43Hidden(f,'_template','table');v43Hidden(f,'name',customer);v43Hidden(f,'email',email);v43Hidden(f,'_replyto',email);
- v43Hidden(f,'Nachricht','Neue Zuschnittanfrage über PlasmaZuschnitt CAD V55. Die Fertigungsdatei (DXF) sowie die 2D-Skizze und 3D-Ansicht sind beigefügt.');
+ v43Hidden(f,'Nachricht','Neue Zuschnittanfrage über PlasmaZuschnitt CAD V56. Die Fertigungsdatei (DXF) sowie die 2D-Skizze und 3D-Ansicht sind beigefügt.');
  v43Hidden(f,'Kundenname',customer);v43Hidden(f,'Kunden-E-Mail',email);
  v43Hidden(f,'Bauteil',name);v43Hidden(f,'Grundform',textShape[shape]);
  v43Hidden(f,'Abmessungen',shape==='circle'?'Durchmesser '+p.d+' mm':p.w+' x '+p.h+' mm');
  v43Hidden(f,'Dicke',p.t+' mm');v43Hidden(f,'Werkstoff',mat);v43Hidden(f,'Stückzahl',qty);v43Hidden(f,'Bohrungen',holes.length);
  v43Hidden(f,'Zusätzliche Hinweise',$('asNotes').value.trim()||'Keine');
  v43Hidden(f,'Anlagen','DXF-Datei, 2D-Skizze (PNG), 3D-Ansicht (PNG)');
- v43Hidden(f,'Quelle','PlasmaZuschnitt CAD V55');
- window.PlasmaQuoteV55?.mailFields('wizard',f);
+ v43Hidden(f,'Quelle','PlasmaZuschnitt CAD V56');
+ window.PlasmaQuoteV56?.mailFields('wizard',f);
  const honeypot=document.createElement('input');honeypot.type='text';honeypot.name='_honey';honeypot.value='';honeypot.style.display='none';honeypot.tabIndex=-1;f.append(honeypot);
  v43AttachFile(f,'attachment',files[0]);v43AttachFile(f,'attachment_2',files[1]);v43AttachFile(f,'attachment_3',files[2]);
  document.body.append(f);return f;
@@ -1858,7 +1859,7 @@ $('asMailDraft').onclick=async()=>{
   const base=v43SafeName(values().name);
   const files=[new File([dxfData],base+'.dxf',{type:'application/dxf'}),new File([sketch],base+'_Skizze.png',{type:'image/png'}),new File([preview3d],base+'_3D.png',{type:'image/png'})];
   const total=files.reduce((n,f)=>n+f.size,0);
-  if(files.some(f=>!f.size)||total>V55_MAX_BYTES)throw Error('Die drei Dateien überschreiten zusammen die erlaubten 10 MB.');
+  if(files.some(f=>!f.size)||total>V56_MAX_BYTES)throw Error('Die drei Dateien überschreiten zusammen die erlaubten 10 MB.');
   const form=v43CreateForm(files);
   ui.progress($('asRequestStatus'),button,'4/4 · Übergabe von 3 Dateien ('+ui.format(total)+') an FormSubmit …');await ui.nextPaint();
   ui.backgroundSubmit(form,$('asRequestStatus'),button);
@@ -1996,7 +1997,8 @@ function arcEnd(e,t){const ang=e.a0+e.sweep*t;return p(e.c.x+Math.cos(ang)*e.r,e
 function polyArea(poly){let area=0;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];area+=a.x*b.y-a.y*b.x}return area/2}
 function centroid(poly){let x=0,y=0;for(const q of poly){x+=q.x;y+=q.y}return p(x/(poly.length||1),y/(poly.length||1))}
 function pointInPoly(pt,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];const hit=((a.y>pt.y)!=(b.y>pt.y))&&(pt.x<(b.x-a.x)*(pt.y-a.y)/((b.y-a.y)||1e-12)+a.x);if(hit)inside=!inside}return inside}
-function sampleCircle(c,r,steps=90){return Array.from({length:steps},(_,i)=>{const ang=i*2*Math.PI/steps;return p(c.x+Math.cos(ang)*r,c.y+Math.sin(ang)*r)})}function sampleEdge(e,forwards=true){
+function sampleCircle(c,r,steps=90){return Array.from({length:steps},(_,i)=>{const ang=i*2*Math.PI/steps;return p(c.x+Math.cos(ang)*r,c.y+Math.sin(ang)*r)})}
+function sampleEdge(e,forwards=true){
  if(e.type==='line')return forwards?[p(e.a.x,e.a.y),p(e.b.x,e.b.y)]:[p(e.b.x,e.b.y),p(e.a.x,e.a.y)];
  if(e.type==='arc'){
   const steps=Math.max(10,Math.ceil(Math.abs(e.sweep)*e.r/2));
@@ -2122,9 +2124,9 @@ function createSketchForm(files){
  hidden(form,'_captcha','false');
  hidden(form,'_subject','Zuschnittanfrage – '+info.part+' – '+info.name);
  hidden(form,'_template','table');hidden(form,'name',info.name);hidden(form,'email',info.email);hidden(form,'_replyto',info.email);
- hidden(form,'Nachricht','Neue Zuschnittanfrage über PlasmaZuschnitt CAD V55 (Skizzierer). DXF-Datei, 2D-Skizze und 3D-Ansicht sind beigefügt.');
- hidden(form,'Kundenname',info.name);hidden(form,'Kunden-E-Mail',info.email);hidden(form,'Bauteil',info.part);hidden(form,'Dicke',info.thickness+' mm');hidden(form,'Werkstoff',info.material);hidden(form,'Stückzahl',info.qty);hidden(form,'Zusätzliche Hinweise',info.notes||'Keine');hidden(form,'Anlagen','DXF-Datei, 2D-Skizze (PNG), 3D-Ansicht (PNG)');hidden(form,'Quelle','PlasmaZuschnitt CAD V55 / Skizzierer');
- window.PlasmaQuoteV55?.mailFields('sketch',form);
+ hidden(form,'Nachricht','Neue Zuschnittanfrage über PlasmaZuschnitt CAD V56 (Skizzierer). DXF-Datei, 2D-Skizze und 3D-Ansicht sind beigefügt.');
+ hidden(form,'Kundenname',info.name);hidden(form,'Kunden-E-Mail',info.email);hidden(form,'Bauteil',info.part);hidden(form,'Dicke',info.thickness+' mm');hidden(form,'Werkstoff',info.material);hidden(form,'Stückzahl',info.qty);hidden(form,'Zusätzliche Hinweise',info.notes||'Keine');hidden(form,'Anlagen','DXF-Datei, 2D-Skizze (PNG), 3D-Ansicht (PNG)');hidden(form,'Quelle','PlasmaZuschnitt CAD V56 / Skizzierer');
+ window.PlasmaQuoteV56?.mailFields('sketch',form);
  const honey=document.createElement('input');honey.type='text';honey.name='_honey';honey.value='';honey.style.display='none';honey.tabIndex=-1;form.append(honey);
  attachFile(form,'attachment',files[0]);attachFile(form,'attachment_2',files[1]);attachFile(form,'attachment_3',files[2]);document.body.append(form);return form;
  }
@@ -2153,7 +2155,7 @@ function createSketchForm(files){
 </script>
 
 <script>
-// V55: preliminary pricing model. Settings are deliberately in the repository source,
+// V56: preliminary pricing model. Settings are deliberately in the repository source,
 // editable by its owners on GitHub. Client-side source is NOT access-controlled.
 (()=>{'use strict';
 const $=id=>document.getElementById(id),CAD=window.PlasmaCAD30;
@@ -2291,7 +2293,7 @@ function mailFields(mode,form){const q=calculate(mode);if(!q)return;
   const input=document.createElement('input');input.type='hidden';input.name=key;input.value=String(val);form.appendChild(input);
  }
 }
-window.PlasmaQuoteV55={calculate,render,mailFields,model:MODEL};
+window.PlasmaQuoteV56={calculate,render,mailFields,model:MODEL};
 const watchWizard=['asW','asH','asD','asLegW','asLegH','asRoundMode','asRoundR','asT','v40ThicknessCustom','asQuantity','asMaterial'];
 for(const id of watchWizard){const el=$(id);if(el){el.addEventListener('input',()=>render('wizard'));el.addEventListener('change',()=>render('wizard'))}}
 for(const id of ['custQty','custMat','thickness']){const el=$(id);if(el){for(const event of ['input','change','keyup'])el.addEventListener(event,()=>render('sketch'))}}
@@ -2327,7 +2329,65 @@ render('sketch');render('wizard');
 <div class="v51-remark">Nur Entwurf. Foto kann Perspektive, Schatten und unsichtbare Bohrungen nicht maßhaltig erfassen. Maße und Konturschluss vor dem Plasmaschneiden im CAD kontrollieren.</div>
 <div id="v51PhotoStatus" class="v51-status" aria-live="polite">Foto hochladen, grobe Außenmaße eingeben und die Kontur erkennen lassen.</div></div>
 <div class="v51-panel"><h3>2 · Erkannte 2D-Kontur</h3><div class="v51-preview"><canvas id="v51PhotoCanvas" width="900" height="610"></canvas></div><p>Türkis = erkannte Konturen einschließlich geeigneter Innenausschnitte. Auch isolierte Motivelemente werden erkannt. Freistehende Teile brauchen vor dem Schneiden gegebenenfalls Haltestege.</p></div></div>
-<div id="v51FirePage" class="v51-cols" hidden>
+<div id="v51FirePage" hidden><style>
+#v51Overlay:has(#v51FirePage:not([hidden])){background:#f3f6f5;font:15px/1.45 system-ui;color:#162f32;padding:20px}
+#v51Overlay:has(#v51FirePage:not([hidden])) .v51-tabs,#v51Overlay:has(#v51FirePage:not([hidden])) .v51-head p{display:none}
+#v51FirePage{font:15px/1.45 system-ui;color:#183636}
+#v51FirePage *{box-sizing:border-box}
+#v51FirePage :is(button,input,select){min-width:0;font:inherit;font-weight:550;padding:9px 12px;border:1px solid #cbd9d5;color:#204442;box-shadow:none;background:white;border-radius:10px;min-height:44px;white-space:normal}
+#v51FirePage button:hover{border-color:#008366}
+#v51FirePage .go,#v51FirePage [aria-pressed=true]{background:#006b56;color:white;border-color:#006b56}
+#v51FirePage button:disabled{opacity:.42;cursor:default}
+#v51FirePage :is(h3,p){margin:0 0 12px;color:inherit}
+#v51FirePage h3{font-size:clamp(21px,2vw,28px);letter-spacing:-.7px;line-height:1.2}
+#v51FirePage p,#v51FirePage small{font-size:14px;color:#516865;line-height:1.5}
+#v51FirePage .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+#v51FirePage label{display:block;color:#385751;font-size:14px;font-weight:600;flex:1;min-width:74px}
+#v51FirePage :is(input,select){display:block;width:100%;margin-top:5px;font-size:16px}
+#v51FirePage input[type=checkbox]{display:inline;width:18px;min-height:18px;vertical-align:middle;accent-color:#006b56}
+#steps56{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 16px;gap:6px}
+#v51FirePage #steps56 button{border:0;border-bottom:3px solid #d5e0dc;border-radius:0;text-align:left;background:transparent;padding:10px 4px;color:#55706a}
+#v51FirePage #steps56 [aria-current=step]{border-color:#008665;color:#006b56;font-weight:750}
+#steps56 b{margin-right:8px;font-size:12px}
+#work56{display:grid;grid-template-columns: minmax(0,1.42fr) minmax(340px,1fr);gap:24px;padding:20px;border:1px solid #dbe5e1;border-radius:20px;background:white;box-shadow:0 10px 32px #24483f08}
+#work56>div{min-width:0}
+#stage56{background:radial-gradient(#baccc766 1px, transparent 1px) 0 0/18px 18px,#eef3f1;border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;padding:14px;min-height:355px}
+#stage56 canvas{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;touch-action:none;cursor:grab}
+#stage56 #flat56{width:auto;max-width:100%;max-height:54vh}
+#v51FirePage #stage56 small{font-weight:600;text-align:center;margin:8px 0}
+#v51FirePage .note56{padding:12px 14px;background:#edf7f3;border-radius:10px;margin:12px 0}
+#v51FirePage .warn56{background:#fff1df;color:#874213}
+#v51FirePage #upload56{display:block;cursor:pointer;text-align:center;border:1.5px dashed #5da88e;background:#f4faf7;border-radius:14px;padding:24px 8px;font-size:17px;margin:16px 0;color:#006b56}
+#v51FirePage #nav56{justify-content:space-between;margin-top:18px}
+#v51FirePage #nav56 button{padding:12px 20px}
+#v51FirePage #price56{font-size:30px;font-weight:750;color:#006b56;display:block}
+#v51FirePage #faces56 button{font-size:13px;padding:6px 9px}
+#v51FirePage #faces56{justify-content:center}
+#v51FirePage .k56{font-size:11px;letter-spacing:1.6px;font-weight:750;color:#00725c;display:block;margin:10px 0}
+#v51FirePage #issues56{max-height:240px;overflow:auto}
+@media(max-width:760px){
+#v51Overlay:has(#v51FirePage:not([hidden])){padding:10px}
+#v51Overlay .v51-head{flex-direction:row;align-items:center;margin-bottom:6px}
+#v51Overlay #v51Title{font-size:18px}
+#v51FirePage #steps56 button{text-align:center;font-size:11px;padding:6px 0}
+#steps56 b{display:block;margin:0}
+#work56{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
+#stage56{min-height:190px;padding:6px}
+#stage56 canvas,#stage56 #flat56{max-height:34vh}#work56:has(#upload56) #flat56{max-height:22vh}#v51FirePage #upload56{padding:14px 6px;margin:10px 0}
+#v51FirePage #nav56{position:sticky;bottom:0;background:#f3f6f5;padding:8px 0;margin:6px 0;z-index:3}
+#v51FirePage #nav56 button{padding:10px 14px;font-size:14px}
+#v51FirePage #faces56{gap:4px}
+}
+</style>
+<div id="steps56"></div>
+<div id="work56">
+<div id="stage56"><small id="cap56"></small><canvas id="flat56"></canvas><div id="view56"></div><small id="legend56"></small><div class="row" id="faces56"></div></div>
+<div><div id="sides56" class="row"><label>Wand bearbeiten<select id="side56"><option>Vorne</option><option>Hinten</option><option>Links</option><option>Rechts</option></select></label><button id="copy56">Auf alle kopieren</button></div>
+<span id="tag56" class="k56"></span><h3 id="title56"></h3>
+<div id="body56"></div><div id="feedback56" role="status"></div>
+</div></div>
+<div class="row" id="nav56"><button id="back56">← Zurück</button><button class="go" id="next56">Weiter →</button></div>
+<div hidden>
 <div class="v51-panel">
 <div class="v52-step"><span>1</span><div><h3>Motiv für die Feuertonne hochladen</h3><p>Wähle zuerst ein Foto oder Logo. Das Motiv wird als Ausschnitt in der Vorderwand gezeigt.</p></div></div>
 <label class="v52-upload">📷 Foto / Logo auswählen<input id="v52FireImage" type="file" accept="image/*"></label>
@@ -2368,19 +2428,19 @@ render('sketch');render('wizard');
 </div><div id="v51FireStatus" class="v51-status" aria-live="polite"></div>
 </div>
 <div class="v51-panel"><h3>Gesamte Feuertonne in 3D</h3><div class="v51-preview"><canvas id="v51FireCanvas" width="900" height="630"></canvas></div><div class="v53-face-nav" aria-label="Feste Ansichten"><button data-v53-face="0" type="button">Vorne</button><button data-v53-face="1" type="button">Rechts</button><button data-v53-face="2" type="button">Hinten</button><button data-v53-face="3" type="button">Links</button></div><div class="v51-actions"><button id="v51FireRotate" type="button">↻ 90° weiter</button><button id="v51Fire2D" type="button">▦ Einzelteile ansehen</button></div><div class="v54-3d-actions"><button type="button" id="v54ZoomIn">＋ Zoom</button><button type="button" id="v54ZoomOut">－ Zoom</button><button type="button" id="v54ResetView">⤢ Zurücksetzen</button><button type="button" id="v54TopView">Oben</button></div><p>Mit dem Finger frei drehen und kippen. Mit zwei Fingern verschieben und zoomen. Am PC: Ziehen = drehen, Umschalt + Ziehen = verschieben, Mausrad = zoomen.</p></div></div>
-</div></section>
+</div></div></section>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),overlay=$('v51Overlay');
 const S={tab:'photo',img:null,photoPoly:null,photoSize:null,view3d:false,fire3d:true,yaw:.65,pitch:.36,zoom:1,panX:0,panY:0,fire:null,fireImage:null,fireMotif:null,needsPhoto:true,fireImages:[null,null,null,null]};
 const fmt=v=>Number(v).toLocaleString('de-DE',{maximumFractionDigits:1});
 const positive=(id,min=0,max=1e6)=>{let n=Number($(id).value);if(!Number.isFinite(n)||n<min||n>max)throw Error('Bitte '+id+' kontrollieren: Wert zwischen '+min+' und '+max+' erforderlich.');return n};
-function open(tab){S.tab=tab;overlay.hidden=false;$('startOverlay').classList.add('hidden');paintTab();if(tab==='fire'){drawFire();if(S.fireImage)makeFire()}else paintPhoto()}
+function open(tab){S.tab=tab;overlay.hidden=false;$('startOverlay').classList.add('hidden');paintTab();if(tab==='fire'){show56()}else paintPhoto()}
 function close(){overlay.hidden=true;$('startOverlay').classList.remove('hidden')}
 $('v51PhotoStart').addEventListener('click',()=>open('photo'));
 $('v51FireStart').addEventListener('click',()=>open('fire'));
 $('v51PhotoTab').addEventListener('click',()=>{S.tab='photo';paintTab();paintPhoto()});
-$('v51FireTab').addEventListener('click',()=>{S.tab='fire';paintTab();if(S.fireImage)makeFire();else drawFire()});
+$('v51FireTab').addEventListener('click',()=>{S.tab='fire';paintTab();show56()});
 $('v51Exit').addEventListener('click',close);
 function paintTab(){let fire=S.tab==='fire';$('v51PhotoPage').hidden=fire;$('v51FirePage').hidden=!fire;$('v51Title').textContent=fire?'Feuertonne · Steckbausatz':'Foto → DXF · Konturentwurf';$('v51PhotoTab').classList.toggle('selected',!fire);$('v51FireTab').classList.toggle('selected',fire)}
 function err(target,e){$(target).textContent='⚠ '+(e?.message||String(e))}
@@ -2388,7 +2448,7 @@ function blobDownload(name,body,mime='application/dxf'){const b=new Blob([body],
 const clean=n=>Number(n.toFixed(5));
 function dxfOfParts(parts){
  const out=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES'];
- function line(a,b,layer){out.push('0','LINE','8',layer,'10',String(clean(a.x)),'20',String(clean(a.y)),'30','0','11',String(clean(b.x)),'21',String(clean(b.y)),'31','0')}
+ function line(a,b,layer){if(clean(a.x)===clean(b.x)&&clean(a.y)===clean(b.y))return;out.push('0','LINE','8',layer,'10',String(clean(a.x)),'20',String(clean(a.y)),'30','0','11',String(clean(b.x)),'21',String(clean(b.y)),'31','0')}
  function polyline(pts,layer){for(let i=0;i<pts.length;i++)line(pts[i],pts[(i+1)%pts.length],layer)}
  for(const part of parts){const x=part.dx||0,y=part.dy||0,layer=part.layer||'SCHNITT';let t=q=>({x:q.x+x,y:q.y+y});polyline(part.pts.map(t),layer);for(const hole of part.holes||[]){if(hole.type==='circle'){out.push('0','CIRCLE','8',layer,'10',String(clean(hole.x+x)),'20',String(clean(hole.y+y)),'30','0','40',String(clean(hole.r)))}else if(hole.type==='poly'){polyline(hole.pts.map(t),layer)}else if(hole.type==='rect'){polyline([{x:hole.x-hole.w/2,y:hole.y-hole.h/2},{x:hole.x+hole.w/2,y:hole.y-hole.h/2},{x:hole.x+hole.w/2,y:hole.y+hole.h/2},{x:hole.x-hole.w/2,y:hole.y+hole.h/2}].map(t),layer)}}}
  out.push('0','ENDSEC','0','EOF');return out.join('\n')+'\n';
@@ -2425,7 +2485,7 @@ function traceMask(w,h,mask){
    const a=edges.get(k);if(!a?.length)break;
    const q=a.shift();pts.push(q);k=key(q.x,q.y);if(k===start)break;
   }
-  if(pts.length>12&&k===start){pts.pop();all.push(pts)}
+  if(pts.length>=(arguments[3]?4:13)&&k===start){pts.pop();all.push(pts)}
  }
  if(!all.length)throw Error('Keine geschlossene Kontur gefunden. Hintergrund und Schwellwert prüfen.');return all;
 }
@@ -2548,8 +2608,10 @@ $('v51PhotoDxf').addEventListener('click',()=>{try{if(!S.photoPoly)analyzePhoto(
 const photoToggle=document.createElement('button');photoToggle.type='button';photoToggle.textContent='◈ 2D / 3D wechseln';photoToggle.style.marginBottom='12px';$('v51PhotoCanvas').parentElement.parentElement.insertBefore(photoToggle,$('v51PhotoCanvas').parentElement);photoToggle.addEventListener('click',()=>{S.view3d=!S.view3d;paintPhoto()});
 // Four-wall half-lap cross connection. Panels A enter from above, panels B from below.
 function wallPolygon(W,H,slotW,slotDepth,inset,fromTop){let left=inset,right=W-inset,half=slotW/2;let p=[{x:0,y:0}];
- if(!fromTop){for(let mid of [left,right])p.push({x:mid-half,y:0},{x:mid-half,y:slotDepth},{x:mid+half,y:slotDepth},{x:mid+half,y:0})}
- p.push({x:W*.15,y:0},{x:W*.24,y:88},{x:W*.76,y:88},{x:W*.85,y:0},{x:W,y:0},{x:W,y:H});
+ if(!fromTop){for(let mid of [left])p.push({x:mid-half,y:0},{x:mid-half,y:slotDepth},{x:mid+half,y:slotDepth},{x:mid+half,y:0})}
+ p.push({x:W*.15,y:0},{x:W*.24,y:88},{x:W*.76,y:88},{x:W*.85,y:0});
+ if(!fromTop)p.push({x:right-half,y:0},{x:right-half,y:slotDepth},{x:right+half,y:slotDepth},{x:right+half,y:0});
+ p.push({x:W,y:0},{x:W,y:H});
  if(fromTop){for(let mid of [right,left])p.push({x:mid+half,y:H},{x:mid+half,y:H-slotDepth},{x:mid-half,y:H-slotDepth},{x:mid-half,y:H})}
  p.push({x:0,y:H});return p;
 }
@@ -2589,14 +2651,14 @@ function v54TextPolys(W,H){
  return Array.from({length:4},(_,i)=>(target==='all'||map[target]===i)?polys:[]);
 }
 function fireConfig(){
- if(!S.fireImage)throw Error('Bitte zuerst ein Foto oder Motiv hochladen.');
+ 
  const W=positive('v51FireW',350,650),H=positive('v51FireH',500,850),t=positive('v51FireT',3,5),gap=positive('v51FireGap',.2,2),inset=positive('v51FireInset',18,45),vent=$('v52FireVents').checked?positive('v51FireVent',0,35):0,slotW=t+gap,slotDepth=(H+gap)/2;
  if(inset-slotW/2<12)throw Error('Steckschlitze zu nah an der Außenkante.');
  const floorZ=120,tabW=40,tabProj=9,floorSide=W-2*inset-2*t-2;
  if(floorSide<260)throw Error('Für eine stabile Bodenplatte größere Außenbreite wählen.');
  const mountSlot={type:'rect',x:W/2,y:floorZ,w:tabW+1,h:t+1};
  // Slot count matches the four floor tabs, which support the inner grate/plate.
- const baseHoles=[mountSlot];if(vent>0){for(let i=1;i<=5;i++)baseHoles.push({type:'circle',x:W*i/6,y:42,r:vent/2});}
+ const baseHoles=[mountSlot];if(vent>0){for(let i=1;i<=5;i++)baseHoles.push({type:'circle',x:W*i/6,y:155,r:vent/2});}
  let A={pts:wallPolygon(W,H,slotW,slotDepth,inset,true),holes:baseHoles.map(h=>({...h})),name:'Wand A',count:2},B={pts:wallPolygon(W,H,slotW,slotDepth,inset,false),holes:baseHoles.map(h=>({...h})),name:'Wand B',count:2};
  // Flat floor plate with four integral tongues, inserted through wall slots.
  const a=floorSide,u=a/2-tabW/2,v=a/2+tabW/2,z=tabProj;
@@ -2605,15 +2667,11 @@ function fireConfig(){
  // Upper rounded handles and foot openings are actual internal contours in every wall.
  const grip=roundRectPoly(W/2,H-52,126,29,14.5);
  for(const panel of [A,B])panel.holes.push({type:'poly',pts:grip.map(q=>({...q}))});
- const sources=Array.from({length:4},(_,i)=>i<v53SelectedSides()?v53MotifSource(i):null);
- const bridgeWidth=positive('v55BridgeWidth',4,12);
- const motifs=sources.map(img=>fireMotifAt(img,W,H,positive('v52MotifScale',35,70),$('v52FireMode').value,bridgeWidth));
  const panels=[{...A,name:'Vorderwand',holes:A.holes.map(h=>({...h}))},
               {...A,name:'Rueckwand',holes:A.holes.map(h=>({...h}))},
               {...B,name:'Linke Seitenwand',holes:B.holes.map(h=>({...h}))},
               {...B,name:'Rechte Seitenwand',holes:B.holes.map(h=>({...h}))}];
- const textPolys=v54TextPolys(W,H);panels.forEach((panel,i)=>panel.holes.push(...motifs[i].map(poly=>({type:'poly',pts:poly})),...textPolys[i].map(poly=>({type:'poly',pts:poly}))));
- const bridgeCount=motifs.reduce((n,polys)=>n+(polys.bridgeInfo?.count||0),0);return {W,H,t,gap,inset,vent,A,B,panels,floor,slotW,slotDepth,floorZ,floorSide,tabW,tabProj,motifs,textPolys,motif:motifs[0],sideCount:v53SelectedSides(),bridgeCount,bridgeWidth};
+ return {W,H,t,gap,inset,vent,A,B,panels,floor,slotW,slotDepth,floorZ,floorSide,tabW,tabProj};
 }
 function allFireParts(f){let margin=18,col=f.W+margin,row=f.H+margin;return [
  {...f.panels[0],dx:0,dy:0,layer:'VORNE'},
@@ -2622,23 +2680,21 @@ function allFireParts(f){let margin=18,col=f.W+margin,row=f.H+margin;return [
  {...f.panels[3],dx:col,dy:row,layer:'RECHTS'},
  {...f.floor,dx:f.tabProj+1,dy:row*2+f.tabProj+1,layer:'BODEN'}]}
 
-function requireFire(){if(!S.fire)makeFire();if(!S.fire)throw Error('Konfiguration prüfen.');return S.fire}
-function makeFire(){try{S.fire=fireConfig();let f=S.fire;let a=2*f.W+18,b=2*f.H+18+f.floorSide+2*f.tabProj;let fits=(a<=1250&&b<=2500);$('v55BridgeReport').innerHTML='<strong>✓ Motivinseln geprüft</strong>'+f.bridgeCount+' automatisch eingesetzte Haltestege mit '+fmt(f.bridgeWidth)+' mm Sollbreite in den Motiven. Schriftzüge werden ebenfalls auf Inseln geprüft. Schneidkonturen vor Fertigung kontrollieren.';$('v51FireStatus').textContent='✓ 4 Steckwände, große Standfüße, Langlochgriffe und Steckboden · Außen '+f.W+' × '+f.W+' × '+f.H+' mm · t '+f.t+' mm · Steckschlitz '+fmt(f.slotW)+' mm.\n'+(fits?'Zuschnittanordnung liegt rechnerisch innerhalb von 1250 × 2500 mm (ohne automatische Kollisionsprüfung).':'⚠ Gesamtanordnung überschreitet 1250 × 2500 mm; Einzel-DXF verwenden oder separat verschachteln.');drawFire()}catch(e){S.fire=null;$('v55BridgeReport').textContent='⚠ Haltestegprüfung: '+(e.message||e);err('v51FireStatus',e);drawFire()}}
 function firePanel3d(ctx,points,color,depth,stroke='#496275'){ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);for(let i=1;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}
-function drawFire(){let c=$('v51FireCanvas'),ctx=c.getContext('2d');ctx.fillStyle='#e9f4ed';ctx.fillRect(0,0,c.width,c.height);let f=S.fire;if(!f){ctx.fillStyle='#476a59';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.fillText('Zuerst Motiv hochladen',c.width/2,c.height/2);ctx.textAlign='start';return}
- if(!S.fire3d){let parts=allFireParts(f),maxX=2*f.W+18,maxY=2*f.H+18+f.floor.pts[2].y,scale=Math.min((c.width-90)/maxX,(c.height-70)/maxY),tx=q=>({x:42+q.x*scale,y:c.height-40-q.y*scale});for(let pt of parts){path(ctx,pt.pts.map(q=>({x:q.x+pt.dx,y:q.y+pt.dy})),tx);ctx.strokeStyle='#126e55';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#acd9b74c';ctx.fill();for(let h of pt.holes||[]){if(h.type==='circle'){let v=tx({x:h.x+pt.dx,y:h.y+pt.dy});ctx.beginPath();ctx.arc(v.x,v.y,h.r*scale,0,Math.PI*2);ctx.stroke()}else if(h.type==='poly'){path(ctx,h.pts.map(q=>({x:q.x+pt.dx,y:q.y+pt.dy})),tx);ctx.stroke()}}}ctx.fillStyle='#215b48';ctx.font='bold 18px system-ui';ctx.fillText('Zuschnitt: 2× Wand A · 2× Wand B · Boden',25,32);return}
+function drawFire(){let c=$('v51FireCanvas'),ctx=c.getContext('2d');ctx.fillStyle='#eef3f1';ctx.fillRect(0,0,c.width,c.height);let f=S.fire;if(!f){ctx.fillStyle='#476a59';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.fillText('Zuerst Motiv hochladen',c.width/2,c.height/2);ctx.textAlign='start';return}
+ if(!S.fire3d){return layout56(ctx,f);let parts=allFireParts(f),maxX=2*f.W+18,maxY=2*f.H+18+f.floor.pts[2].y,scale=Math.min((c.width-90)/maxX,(c.height-70)/maxY),tx=q=>({x:42+q.x*scale,y:c.height-40-q.y*scale});for(let pt of parts){path(ctx,pt.pts.map(q=>({x:q.x+pt.dx,y:q.y+pt.dy})),tx);ctx.strokeStyle='#126e55';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#acd9b74c';ctx.fill();for(let h of pt.holes||[]){if(h.type==='circle'){let v=tx({x:h.x+pt.dx,y:h.y+pt.dy});ctx.beginPath();ctx.arc(v.x,v.y,h.r*scale,0,Math.PI*2);ctx.stroke()}else if(h.type==='poly'){path(ctx,h.pts.map(q=>({x:q.x+pt.dx,y:q.y+pt.dy})),tx);ctx.stroke()}}}ctx.fillStyle='#215b48';ctx.font='bold 18px system-ui';ctx.fillText('Zuschnitt: 2× Wand A · 2× Wand B · Boden',25,32);return}
  const W=f.W,H=f.H,scale=Math.min(c.width/(W*2.05),c.height/(H*1.43))*S.zoom,cy=Math.cos(S.yaw),sy=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch);
- function proj(x,y,z){const xr=x*cy-y*sy,yr=x*sy+y*cy,zz=z-H*.5;return{x:c.width/2+S.panX+xr*scale,y:c.height*.53+S.panY+(yr*sp-zz*cp)*scale}}
+ function proj(x,y,z){const xr=x*cy-y*sy,yr=x*sy+y*cy,zz=z-H*.5;return{x:c.width/2+S.panX+xr*scale,y:c.height*.53+S.panY+(-yr*sp-zz*cp)*scale}}
  // axes centered at origin; sides at a small setback from the nominal corners
  const half=W/2-f.inset;
- let floor=[proj(-half,-half,f.floorZ),proj(half,-half,f.floorZ),proj(half,half,f.floorZ),proj(-half,half,f.floorZ)];firePanel3d(ctx,floor,'#7e8b8f',0);
+ let floor=[proj(-half,-half,f.floorZ),proj(half,-half,f.floorZ),proj(half,half,f.floorZ),proj(-half,half,f.floorZ)];
  const walls=[{side:0,a:[[-W/2,-half,0],[W/2,-half,0],[W/2,-half,H],[-W/2,-half,H]],col:'#55616a'},
  {side:1,a:[[W/2,half,0],[-W/2,half,0],[-W/2,half,H],[W/2,half,H]],col:'#44535c'},
  {side:2,a:[[-half,W/2,0],[-half,-W/2,0],[-half,-W/2,H],[-half,W/2,H]],col:'#4e5b64'},
  {side:3,a:[[half,-W/2,0],[half,W/2,0],[half,W/2,H],[half,-W/2,H]],col:'#64717b'}];
- walls.sort((a,b)=>{const av=a.a.reduce((v,x)=>v+(-x[0]*sy+x[1]*cy),0),bv=b.a.reduce((v,x)=>v+(-x[0]*sy+x[1]*cy),0);return bv-av});
+ walls.sort((a,b)=>{const av=a.a.reduce((v,x)=>v+(x[0]*sy+x[1]*cy),0),bv=b.a.reduce((v,x)=>v+(x[0]*sy+x[1]*cy),0);return bv-av});
  const wallPoint=(wall,x,y)=>{if(wall.side===0)return proj(x-W/2,-half,y);if(wall.side===1)return proj(W/2-x,half,y);if(wall.side===2)return proj(-half,W/2-x,y);return proj(half,x-W/2,y)};
- for(const w of walls){
+ for(const w of walls){if(w===walls[2])firePanel3d(ctx,f.floor.pts.map(q=>proj(q.x-f.floorSide/2,q.y-f.floorSide/2,f.floorZ)),'#343f44',0);
   const panel=f.panels[w.side];const outline=panel.pts.map(q=>wallPoint(w,q.x,q.y));
   ctx.beginPath();ctx.moveTo(outline[0].x,outline[0].y);for(const q of outline.slice(1))ctx.lineTo(q.x,q.y);ctx.closePath();
   for(const hole of panel.holes){let boundary=[];if(hole.type==='poly')boundary=hole.pts;
@@ -2646,14 +2702,12 @@ function drawFire(){let c=$('v51FireCanvas'),ctx=c.getContext('2d');ctx.fillStyl
    else if(hole.type==='circle')boundary=Array.from({length:28},(_,i)=>({x:hole.x+Math.cos(i*2*Math.PI/28)*hole.r,y:hole.y+Math.sin(i*2*Math.PI/28)*hole.r}));
    if(boundary.length){const projected=boundary.map(q=>wallPoint(w,q.x,q.y));ctx.moveTo(projected[0].x,projected[0].y);for(const q of projected.slice(1))ctx.lineTo(q.x,q.y);ctx.closePath()}
   }
-  ctx.fillStyle=w.col;ctx.fill('evenodd');ctx.strokeStyle='#263840';ctx.lineWidth=1.3;ctx.stroke();
+  ctx.fillStyle=walls.indexOf(w)<2?'#18272c':w.col;ctx.fill('evenodd');ctx.strokeStyle='#263840';ctx.lineWidth=1.3;ctx.stroke();
  }
- ctx.fillStyle='#245944';ctx.font='bold 19px system-ui';ctx.fillText('Steck-Feuertonne · '+f.W+' × '+f.H+' mm',24,30);ctx.font='15px system-ui';ctx.fillText('4 Steckwände · innenliegender Steckboden',24,c.height-20)
+ 
 }
-$('v52FireImage').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;const url=URL.createObjectURL(f);try{const im=new Image();await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=()=>reject(Error('Foto kann nicht gelesen werden.'));im.src=url});S.fireImage=im;S.fireImages[0]=im;$('v52FireOptions').hidden=false;$('v53MotifConfig').hidden=false;v53UpdateInputs();$('v52FireImageStatus').textContent='✓ Motiv geladen ('+im.width+' × '+im.height+' px). Jetzt Maße prüfen und Feuertonne erstellen.';makeFire()}catch(err0){S.fireImage=null;$('v52FireOptions').hidden=true;$('v53MotifConfig').hidden=true;err('v52FireImageStatus',err0)}finally{URL.revokeObjectURL(url)}});
-$('v51FireMake').addEventListener('click',makeFire);for(let id of ['v51FireW','v51FireH','v51FireT','v51FireGap','v51FireInset','v51FireVent','v52MotifScale','v52FireMode','v55BridgeWidth'])$(id).addEventListener('change',()=>{if(S.fireImage)makeFire()});$('v52FireVents').addEventListener('change',()=>{if(S.fireImage)makeFire()});
-$('v51FireRotate').addEventListener('click',()=>{S.yaw+=Math.PI/2;S.fire3d=true;drawFire()});
-document.querySelectorAll('[data-v53-face]').forEach(btn=>btn.addEventListener('click',()=>{S.yaw=Number(btn.dataset.v53Face)*Math.PI/2;S.pitch=.28;S.fire3d=true;drawFire();document.querySelectorAll('[data-v53-face]').forEach(b=>b.classList.toggle('selected',b===btn))}));
+$('v51FireRotate').addEventListener('click',()=>{S.yaw-=Math.PI/2;S.fire3d=true;drawFire()});
+document.querySelectorAll('[data-v53-face]').forEach(btn=>btn.addEventListener('click',()=>{S.yaw=-Number(btn.dataset.v53Face)*Math.PI/2;S.pitch=.28;S.fire3d=true;drawFire();document.querySelectorAll('[data-v53-face]').forEach(b=>b.classList.toggle('selected',b===btn))}));
 $('v51Fire2D').addEventListener('click',()=>{S.fire3d=!S.fire3d;$('v51Fire2D').textContent=S.fire3d?'▦ Zuschnittübersicht':'◈ Gesamtansicht';drawFire()});
 $('v54ZoomIn').onclick=()=>{S.zoom=Math.min(2.5,S.zoom*1.18);S.fire3d=true;drawFire()};
 $('v54ZoomOut').onclick=()=>{S.zoom=Math.max(.38,S.zoom/1.18);S.fire3d=true;drawFire()};
@@ -2668,9 +2722,283 @@ viewCanvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))retu
  S.fire3d=true;drawFire()});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])viewCanvas.addEventListener(ev,e=>{pointers.delete(e.pointerId);lastDist=0});
 viewCanvas.addEventListener('wheel',e=>{if(!S.fire3d)return;e.preventDefault();S.zoom=Math.max(.38,Math.min(2.5,S.zoom*(e.deltaY>0?.92:1.08)));drawFire()},{passive:false});
-for(const id of ['v54Text','v54TextSide','v54TextPosition','v54TextSize'])$(id).addEventListener(id==='v54Text'?'input':'change',()=>{if(S.fireImage)makeFire()});
-function downloadFire(type){try{let f=requireFire(),parts,filename;if(type==='all'){let maxX=2*f.W+18,maxY=2*f.H+18+f.floorSide+2*f.tabProj;if(maxX>1250||maxY>2500)throw Error('Gesamtanordnung passt nicht auf 1250 × 2500 mm. Einzelne DXF-Dateien herunterladen.');parts=allFireParts(f);filename='Feuertonne_5_Teile_Layout.dxf'}else if(type==='A'){parts=[f.panels[0],{...f.panels[1],dx:f.W+20,layer:'RUECKWAND'}];filename='Feuertonne_Vorne_Hinten.dxf'}else if(type==='B'){parts=[f.panels[2],{...f.panels[3],dx:f.W+20,layer:'RECHTS'}];filename='Feuertonne_Seitenwaende.dxf'}else{parts=[f.floor];filename='Feuertonne_Bodenplatte_1_Stueck.dxf'}blobDownload(filename,dxfOfParts(parts));$('v51FireStatus').textContent+='\n↓ '+filename+' erstellt. Haltestege sind Teil der DXF-Konturen; vor dem Schneiden Stegbreiten, Inseln, Standfestigkeit und Fertigungsspiel prüfen.'}catch(e){err('v51FireStatus',e)}}
-for(let [id,type] of [['v51FireNesting','all'],['v51FireA','A'],['v51FireB','B'],['v51FireFloor','floor']])$(id).addEventListener('click',()=>downloadFire(type));
+const flat=$('flat56'),ctx56=flat.getContext('2d'),names56=['Vorne','Hinten','Links','Rechts'],pageNames=['Motiv','Konturen','Position','Prüfung','Export'];
+$('view56').append(viewCanvas);$('view56').style.width='100%';
+for(let b of [...document.querySelectorAll('[data-v53-face]'),$('v54ZoomOut'),$('v54ZoomIn'),$('v54ResetView'),$('v51Fire2D')])$('faces56').append(b);
+let step56=0,side=0,active56='logo',bridge=6,vents=true,cache56=new Map(),reports=[],demo=true,focus56=null;
+const blank56=()=>({img:null,src:null,threshold:145,logo:{x:225,y:406,w:248},text:{x:225,y:225,w:55},word:''});
+let walls56=names56.map(blank56);
+const curr=()=>walls56[side],cv=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+function demo56(){
+ const c=cv(600,600),g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,600,600);
+ g.lineWidth=44;g.beginPath();g.arc(300,300,267,0,Math.PI*2);g.stroke();
+ g.font='900 260px sans-serif';g.textAlign='center';g.fillStyle='black';g.fillText('S',300,297);
+ g.font='900 205px sans-serif';g.fillText('0',232,470);g.fillRect(385,326,32,144);g.fillRect(310,413,136,28);g.fillRect(310,326,32,110);return c
+}
+// Connected regions use four neighbours. The padded border identifies the surrounding sheet.
+function regions(m,w,h,zeroOnly=false){
+ let ids=new Int32Array(m.length),q=new Int32Array(m.length),list=[null];
+ for(let i=0;i<m.length;i++){
+ if(ids[i]||(zeroOnly&&m[i]))continue;
+ let n=list.length,t=1,l=w,r=0,a=h,b=0;ids[i]=n;q[0]=i;
+ for(let j=0;j<t;j++){
+ let p=q[j],x=p%w,y=p/w|0;l=Math.min(l,x);r=Math.max(r,x);a=Math.min(a,y);b=Math.max(b,y);
+ for(let k=0;k<4;k++){if((k===0&&!x)||(k===1&&x===w-1))continue;
+ let v=p+[-1,1,-w,w][k];if(!ids[v]&&m[v]===m[i]){ids[v]=n;q[t++]=v}}
+ }
+ list.push({n,l,r,a,b,t,on:!!m[i],edge:!l||!a||r===w-1||b===h-1});
+ if(n>5000)throw Error('Zu viele Details. Bitte eine einfache Grafik mit kräftigen Linien wählen.')
+ }return {ids,list:list.slice(1)}
+}
+function segment(d){
+ let f=Math.min(1,760/d.img.width,760/d.img.height),w=Math.max(4,Math.round(d.img.width*f)),h=Math.max(4,Math.round(d.img.height*f)),mask=new Uint8Array(w*h);
+ const c=cv(w,h),g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,w,h);g.drawImage(d.img,0,0,w,h);
+ let a=g.getImageData(0,0,w,h).data;
+ for(let i=0;i<mask.length;i++)mask[i]=(.213*a[4*i]+.715*a[4*i+1]+.072*a[4*i+2])<d.threshold;
+ let z=regions(mask,w,h);d.src={...z,w,h};suggest(d)
+}
+function suggest(d){
+ let z=d.src,outer=z.list.filter(o=>o.edge).sort((a,b)=>b.t-a.t)[0];
+ for(let o of z.list)o.cut=o.on!==outer.on&&o.t>=12;
+ z.bg=outer.n
+}
+function mask56(d){
+ let z=d.src,lut=[0,...z.list.map(o=>+o.cut)],c=cv(z.w,z.h),g=c.getContext('2d'),u=g.createImageData(z.w,z.h);
+ for(let i=0;i<z.ids.length;i++)if(lut[z.ids[i]])u.data[i*4+3]=255;
+ g.putImageData(u,0,0);return c
+}
+function lettering(d){
+ let c=cv(1,1),g=c.getContext('2d'),font='900 180px sans-serif';g.font=font;let v=g.measureText(d.word.trim());
+ c.width=Math.ceil(v.width)+48;c.height=290;g.font=font;g.fillText(d.word.trim(),24,210);
+ let a=g.getImageData(0,0,c.width,c.height).data,l=c.width,r=0,t=c.height,b=0;
+ for(let i=0;i<a.length/4;i++)if(a[i*4+3]>127){let x=i%c.width,y=i/c.width|0;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}
+ if(r<=l||b<=t)throw Error('Schrift nicht lesbar.');let out=cv(r-l+1,b-t+1);out.getContext('2d').drawImage(c,-l,-t);return out
+}
+// Find opposing strips through an island. Prefer vertical ties and stop at the connected exterior.
+function ties(m,w,h,issues){
+ const bw=Math.ceil(bridge*2),z=regions(m,w,h,true),outer=z.ids[0],islands=z.list.filter(o=>!o.edge).sort((a,b)=>b.t-a.t);
+ if(islands.length>100)throw Error('Mehr als 100 Inseln. Bitte das Motiv vereinfachen.');
+ let count=0,marks=[];
+ let connected=z.ids;for(let o of islands){if(count)connected=regions(m,w,h,true).ids;
+ let best=null;
+ for(let vertical of [true,false]){
+ let lo=vertical?o.l:o.a,hi=vertical?o.r:o.b,start=vertical?o.a:o.l,end=vertical?o.b:o.r;
+ const at=(x,y)=>vertical?y*w+x:x*w+y;
+ for(let u=lo;u+bw-1<=hi;u++){
+ let len=0;
+ for(let v=start;v<=end;v++){
+ let good=true;for(let j=0;j<bw;j++)if(z.ids[at(u+j,v)]!==o.n){good=false;break}
+ if(!good){len=0;continue}len++;
+ if(len>=8){let score=len-Math.abs(2*u+bw-1-lo-hi)*.12;
+ if(!best||score>best.score)best={score,at,u,v:v-(len>>1),vertical}}
+ }}
+ if(best)break
+ }
+ if(!best){issues.push('Insel zu klein für zwei '+bridge+'-mm-Stege. Motiv vergrößern oder Insel ausschneiden.');continue}
+ let {at,u,v,vertical}=best;
+ for(let sign of [-1,1]){
+ let changed=0;
+ for(let j=0;j<bw;j++){
+ for(let y=v; y>=0&&y<(vertical?h:w);y+=sign){
+ let p=at(u+j,y);if(connected[p]===connected[0])break;
+ if(m[p]){m[p]=0;changed++;marks.push(p)}
+ }}
+ if(changed)count++;else issues.push('Haltestege überlagern sich. Konturauswahl ändern.')
+ }
+ }
+ if(islands.length&&regions(m,w,h,true).list.some(o=>!o.edge))issues.push('Lose Inneninsel erkannt.');
+ return {count,marks,islands:islands.length}
+}
+function check56(m,w,h,issues,hot){
+ // Distance between separate cutouts, and opposing edges across narrow ligaments or slots.
+ let {ids,list}=regions(m,w,h),small=list.filter(o=>o.on&&Math.min(o.r-o.l+1,o.b-o.a+1)<20);
+ if(small.length){issues.push(small.length+' Öffnung(en) unter 10 mm. Vergrößern oder abwählen.');for(let o of small)hot.push((o.a+o.b>>1)*w+(o.l+o.r>>1))}
+ let gap=false,thin=false,slit=false;
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+ let i=y*w+x;
+ if(m[i]&&(!m[i-1]||!m[i+1]||!m[i-w]||!m[i+w])){
+ if(!gap)for(let dy=0;dy<10;dy++)for(let dx=-9;dx<=9;dx++){
+ if(x+dx<0||x+dx>=w||y+dy>=h||Math.hypot(dx,dy)>10)continue;
+ let k=i+dx+dy*w;if(m[k]&&ids[k]!==ids[i]){gap=true;hot.push(i);break}}
+ }
+ for(let s of [1,w]){
+ if(m[i]===m[i-s])continue;
+ let n=1;while(n<8&&m[i+n*s]===m[i])n++;
+ if((s===1&&x+n>=w)||(s===w&&y+n>=h)||n>=8||m[i+n*s]!==m[i-s])continue;
+ let j=i+Math.floor(n/2)*s,p=s===1?w:1;
+ if((s===w&&(x<5||x>=w-5))||(s===1&&(y<5||y>=h-5)))continue;
+ if(m[j-5*p]!==m[i]||m[j+5*p]!==m[i])continue;
+ let sustained=true;for(let shift of [-4,4]){let c=j+shift*p,span=1;for(let dir of [-1,1])for(let u=1;u<=8&&m[c+u*s*dir]===m[i];u++)span++;if(m[c]!==m[i]||span>9)sustained=false}if(!sustained)continue;
+ if(m[i]&&!slit){slit=true;hot.push(j)}
+ if(!m[i]&&!thin){thin=true;hot.push(j)}
+ }}
+ if(gap)issues.push('Konturen weniger als 5 mm auseinander. Details entfernen oder vergrößern.');
+ if(thin)issues.push('Möglicher Reststeg unter 4 mm. Auch spitze Buchstabenecken prüfen. Motiv oder Schrift ändern.');
+ if(slit)issues.push('Schmale Schnittzone unter 4 mm. Größeres oder kräftigeres Motiv wählen.')
+}
+function element56(d,key){
+ let logo=key==='logo',p=d[key],src=logo?mask56(d):lettering(d),ratio=src.width/src.height;
+ let W=logo?p.w:p.w*ratio,H=logo?p.w/ratio:p.w;
+ if(W>450||H>700)throw Error('Zu groß für die Wand. Größe oder Textlänge reduzieren.');
+ let w=Math.round(W*2)+4,h=Math.round(H*2)+4,c=cv(w,h),g=c.getContext('2d');g.drawImage(src,2,2,w-4,h-4);
+ let a=g.getImageData(0,0,w,h).data,m=new Uint8Array(w*h),issues=[],hot=[];
+ for(let i=0;i<m.length;i++)m[i]=a[4*i+3]>=128;
+ if(!m.includes(1))throw Error('Keine Schnittfläche gewählt. In Schritt 2 eine Fläche antippen.');
+ let info=ties(m,w,h,issues);check56(m,w,h,issues,hot);
+ let rings=traceMask(w,h,m,true);if(rings.length>250)throw Error('Zu viele Schnittkonturen. Bitte Motiv vereinfachen.');
+ let polys=rings.map(r=>rdp([...r,r[0]],.85).slice(0,-1));
+ if(polys.some(r=>r.length<3||signedArea(r)<=0||new Set(r.map(p=>p.x+','+p.y)).size!==r.length))issues.push('Offene, sich berührende oder zu kleine Kontur. Motiv vereinfachen.');
+ return {polys,issues,info,hot,w,h,W,H,m}
+}
+function analyze(d){
+ let out={issues:[],count:0,islands:0,holes:[],hot:[],boxes:[],marks:[]},occupied=new Uint8Array(900*1400);
+ for(let key of ['logo','text']){
+ if(key==='logo'?!d.src:!d.word.trim())continue;
+ let p=d[key],name=key==='logo'?'Motiv':'Schrift';
+ try{
+ let token=key==='logo'?d.src:d.word;
+ let el=cache56.get(token);if(!el||el.size!==p.w||el.bridge!==bridge){el=element56(d,key);el.size=p.w;el.bridge=bridge;if(cache56.size>14)cache56.clear();cache56.set(token,el)}
+ let {w,h,W,H,m,polys,info,issues,hot}=el;
+ let xy=({x,y})=>({x:p.x+(x-w/2)/2,y:p.y-(y-h/2)/2}),at=i=>xy({x:i%w,y:i/w|0});
+ out.boxes.push({key,x:p.x,y:p.y,W,H});out.count+=info.count;out.islands+=info.islands;
+ out.holes.push(...polys.map(r=>({type:'poly',pts:r.map(xy)})));
+ out.hot.push(...hot.map(at));out.marks.push(...info.marks.filter((_,i)=>i%8===0).map(at));
+ out.issues.push(...issues.map(t=>name+' · '+t));
+ let edge=false,near=false;
+ for(let i=0;i<m.length;i++)if(m[i]){
+ let {x,y}=at(i);
+ if(x<40||x>=410||y<(vents?175:135)||y>620){if(!edge)out.hot.push({x,y});edge=true;continue}
+ let j=Math.round(y*2)*900+Math.round(x*2);
+ if(key==='logo')occupied[j]=1;
+ else if(d.src&&!near&&(!m[i-1]||!m[i+1]||!m[i-w]||!m[i+w]||occupied[j])){
+ for(let dy=-10;dy<=10&&!near;dy++)for(let dx=-10;dx<=10;dx++)if(dx*dx+dy*dy<=100&&occupied[j+dx+900*dy]){near=true;out.hot.push({x,y});break}
+ }}
+ if(edge)out.issues.push(name+' außerhalb der gestrichelten Fläche. Verschieben oder verkleinern.');
+ if(near)out.issues.push('Schrift und Motiv überlappen oder liegen zu dicht. Abstand vergrößern.');
+ }catch(e){out.issues.push(name+' · '+e.message)}
+ }return out
+}
+function update56(){
+ $('v52FireVents').checked=vents;let f=fireConfig();reports=walls56.map(analyze);
+ reports.forEach((r,i)=>f.panels[i].holes.push(...r.holes));S.fire=f
+}
+function boundary56(o){
+ if(o.pts)return o.pts;
+ if(o.type==='rect')return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>({x:o.x+x*o.w/2,y:o.y+y*o.h/2}));
+ return Array.from({length:48},(_,i)=>({x:o.x+o.r*Math.cos(i*Math.PI/24),y:o.y+o.r*Math.sin(i*Math.PI/24)}))
+}
+function plate56(g,p,color){
+ g.beginPath();for(let obj of [p,...p.holes]){boundary56(obj).forEach(({x,y},i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath()}
+ g.fillStyle=color;g.fill('evenodd');g.strokeStyle='#182f34';g.lineWidth=.65;g.stroke()
+}
+function layout56(g,f){
+ for(let p of allFireParts(f)){g.save();g.translate(300+p.dx*.31,600-p.dy*.31);g.scale(.31,-.31);plate56(g,p,'#657877');g.restore()}
+}
+function paint56(){
+ let d=curr(),g=ctx56,r=reports[side];
+ if(step56===1&&d.src){
+ let {w,h,ids,list}=d.src;flat.width=w;flat.height=h;let a=g.createImageData(w,h);
+ for(let i=0;i<ids.length;i++){let cut=list[ids[i]-1].cut;
+ a.data.set(cut?[255,142,69,255]:[44,67,72,255],4*i)}
+ g.putImageData(a,0,0);return}
+ flat.width=980;flat.height=1460;g.translate(40,1430);g.scale(2,-2);g.fillStyle='#ffab67';g.fillRect(0,0,450,700);g.clearRect(0,0,450,700);
+ let grad=g.createLinearGradient(0,0,440,700);grad.addColorStop(0,'#1b3037');grad.addColorStop(1,'#506469');plate56(g,S.fire.panels[side],grad);
+ g.globalCompositeOperation='source-atop';g.globalCompositeOperation='source-over';
+ if(step56>=2){
+ g.strokeStyle='#a1ead5';g.lineWidth=1.5;g.setLineDash([6,5]);g.strokeRect(40,vents?175:135,370,vents?445:485);g.setLineDash([]);
+ for(let box of r.boxes)if(step56===2&&box.key===active56){g.strokeStyle='#ffa256';g.strokeRect(box.x-box.W/2,box.y-box.H/2,box.W,box.H)}
+ if(step56===3){g.fillStyle='#46e5bb';for(let p of r.marks)g.fillRect(p.x-1,p.y-1,2,2)}
+ for(let p of r.hot){g.strokeStyle='#ff763a';g.lineWidth=4;g.beginPath();g.arc(p.x,p.y,14,0,Math.PI*2);g.stroke()}
+ }
+}
+const allIssues=()=>reports.flatMap((r,i)=>r.issues.map(t=>names56[i]+' · '+t));
+function price56(){
+ let len=0,n=0,area=0,points=0;
+ for(let p of allFireParts(S.fire)){
+ area+=Math.abs(signedArea(p.pts));
+ for(let o of [p,...p.holes]){n++;let a=boundary56(o);points+=a.length;
+ a.forEach((v,i)=>{let b=a[(i+1)%a.length];len+=Math.hypot(v.x-b.x,v.y-b.y)})}}
+ let model=window.PlasmaQuoteV56.model;
+ return Math.ceil((area*3e-9*7850*model.materials.S235.kgPrice*model.materialWaste+model.setup+5*model.finishingPerPart+n*model.pierce+len/1000*model.cutPerMeter.thin+points*.005+reports.reduce((a,r)=>a+r.count,0)*.25)/5)*5
+}
+function feedback(){
+ let r=reports[side],a=step56>=3?allIssues():r.issues;
+ $('feedback56').replaceChildren();if(step56===0||step56===4)return;
+ let v=document.createElement('div');v.id='issues56';v.className='note56'+(a.length?' warn56':'');
+ v.innerText=a.length?a.join('\n\n'):(step56===3?'Alle vier Wände geprüft. Keine Auffälligkeiten im Raster erkannt.':'Keine Auffälligkeiten in der Vorprüfung.');$('feedback56').append(v)
+}
+function change56(){update56();paint56();feedback()}
+function show56(){
+ update56();flat.onclick=null;let d=curr(),r=reports[side],body=$('body56'),s=step56;
+ $('v51Title').textContent='Feuertonne · V56';
+ $('steps56').innerHTML=pageNames.map((x,i)=>'<button aria-current="'+(s===i?'step':'false')+'" '+(i>s?'disabled':'')+'><b>0'+(i+1)+'</b>'+x+'</button>').join('');
+ [...$('steps56').children].forEach((b,i)=>b.onclick=()=>go56(i));
+ $('tag56').textContent='SCHRITT 0'+(s+1)+' / 05';
+ $('title56').textContent=['Dein Motiv','Was soll raus?','Motiv und Schrift','Plasma-Prüfung','Dein Steckbausatz'][s];
+ $('cap56').textContent=s===4?'3D  /  450 × 450 × 700 mm':names56[side]+'  /  '+(s===1?'Flächenauswahl':demo?'Beispielansicht':'Wandansicht');
+ $('legend56').textContent=['S235   ·   3 mm   ·   fünf Steckteile','Orange = Ausschnitt   ·   Dunkel = Stahl','Gestrichelt = nutzbare Fläche  ·  Ziehen zum Verschieben','Türkis = Haltestege   ·   Orange = Prüfstellen','Ziehen zum Drehen · Zwei Finger zum Zoomen'][s];
+ flat.hidden=s===4;$('view56').hidden=$('faces56').hidden=s!==4;$('sides56').hidden=s>3;$('side56').selectedIndex=side;$('copy56').hidden=s===3||!d.src;
+ $('next56').textContent=['Konturen wählen →','Platzieren →','Jetzt prüfen →','Zur Vorschau →','Zum Hauptmenü'][s];
+ $('next56').disabled=s<2&&!walls56.some(v=>v.src);
+ $('back56').textContent=s?'← Zurück':'← Menü';
+ if(s===0){
+ body.innerHTML='<p>Wähle ein kontrastreiches Bild für diese Wand. Leere Wände bleiben ohne Motiv.</p><div class="note56"><b>450 × 450 × 700 mm</b><br>Breite × Tiefe × Höhe · 3 mm S235</div><label id="upload56" tabindex="0">↑ &nbsp; '+(d.src&&!demo?'Bild wechseln':'Bild hochladen')+'<input id="file56" type="file" accept="image/*" hidden></label><div class="row"><button id="sample56">S04-Beispiel testen</button><button id="remove56">Wand leeren</button></div><p id="fileInfo"></p>';
+ $('fileInfo').textContent=demo?'Das Beispiel kannst du direkt ausprobieren. Beim ersten Upload wird es ersetzt.':d.src?'Geladen · '+d.img.width+' × '+d.img.height+' px':'Kein Motiv auf dieser Wand.';
+ $('upload56').onkeydown=e=>{if(e.key==='Enter')$('file56').click()};
+ $('file56').onchange=async e=>{let file=e.target.files[0];if(!file)return;let dest=side;try{let obj=blank56();obj.img=await v53LoadImage(file);segment(obj);if(demo)walls56=names56.map(blank56);walls56[dest]=obj;demo=false;show56()}catch(e){$('feedback56').textContent=e.message}};
+ $('sample56').onclick=()=>{walls56[side]=blank56();curr().img=demo56();segment(curr());demo=false;show56()};
+ $('remove56').onclick=()=>{walls56[side]=blank56();demo=false;show56()}
+ }else if(s===1){
+ if(!d.src){body.innerHTML='<p>Hier ist kein Bild. Wähle eine andere Wand oder gehe zum Upload zurück.</p>';paint56();feedback();return}
+ body.innerHTML='<p>Tippe auf einzelne Flächen, um zwischen Ausschneiden und Stehenlassen zu wechseln. Die Haltestege siehst du im nächsten Schritt.</p><div class="row"><button id="pos56">Dunkel schneiden</button><button id="neg56">Hell schneiden</button><button id="auto56">Vorschlag</button></div><label>Schwellwert · <span id="tv56">'+d.threshold+'</span><input id="th56" type="range" min="5" max="250" value="'+d.threshold+'"></label><p>Eine Änderung berechnet die Auswahl neu.</p><b id="cnt56"></b>';
+ let refresh=()=>{cache56.delete(d.src);change56();$('cnt56').textContent=d.src.list.filter(o=>o.cut).length+' Flächen ausgewählt';$('next56').disabled=!d.src.list.some(o=>o.cut)};
+ $('pos56').onclick=()=>{for(let o of d.src.list)o.cut=o.on;refresh()};
+ $('neg56').onclick=()=>{for(let o of d.src.list)o.cut=!o.on;refresh()};
+ $('auto56').onclick=()=>{suggest(d);refresh()};
+ $('th56').oninput=e=>$('tv56').textContent=e.target.value;
+ $('th56').onchange=e=>{let old=d.threshold;try{d.threshold=+e.target.value;segment(d);refresh()}catch(err){d.threshold=old;e.target.value=old;$('tv56').textContent=old;$('feedback56').textContent=err.message}};
+ flat.onclick=e=>{if(step56!==1||curr()!==d)return;let {x,y}=pixel56(e),z=d.src,o=z.list[z.ids[Math.floor(y)*z.w+Math.floor(x)]-1];if(o){o.cut=!o.cut;refresh()}};refresh();return
+ }else if(s===2){
+ if(!d.src)active56='text';
+ let p=d[active56],isLogo=active56==='logo';
+ body.innerHTML='<label>Schriftzug (optional)<input id="word56" maxlength="36" placeholder="z. B. Glück Auf"></label><div class="row"><button id="lg56" aria-pressed="'+isLogo+'" '+(!d.src?'disabled':'')+'>Motiv</button><button id="tx56" aria-pressed="'+(!isLogo)+'">Schrift</button><button id="center56">Zentrieren</button></div><div class="row">'+['w','x','y'].map((k,i)=>'<label>'+[(isLogo?'Breite':'Höhe'),'Mitte X','Mitte Y'][i]+' (mm)<input type="number" inputmode="numeric" id="'+k+'56" min="'+(i?0:10)+'" max="'+[isLogo?410:130,450,700][i]+'" value="'+p[k]+'"></label>').join('')+'</div><p>Nullpunkt links unten. Größe und Mittelpunkt gelten für das gewählte Element.</p>';
+ $('word56').value=d.word;$('word56').oninput=e=>{d.word=e.target.value;change56()};
+ $('lg56').onclick=()=>{active56='logo';show56()};$('tx56').onclick=()=>{active56='text';show56()};
+ $('center56').onclick=()=>{p.x=225;p.y=isLogo?405:225;change56();show56()};
+ for(let k of ['w','x','y'])$(k+'56').onchange=e=>{let v=e.target;p[k]=Math.max(+v.min,Math.min(+v.max,Math.round(+v.value)));v.value=p[k];change56()};
+ }else if(s===3){
+ body.innerHTML='<p>Die Vorschau zeigt die gewählte Wand. Der Bericht umfasst den gesamten Bausatz.</p><div class="note56"><b>'+reports.reduce((a,r)=>a+r.islands,0)+' Inneninseln · '+reports.reduce((a,r)=>a+r.count,0)+' Haltestege</b><br>Bevorzugt oben und unten, alternativ links und rechts.</div><label>Stegbreite in mm<input type="number" id="bridge56" min="4" max="12" value="'+bridge+'"></label><label><input id="vents56" type="checkbox" '+(vents?'checked':'')+'> Luftlöcher über dem Boden</label><p>Richtwerte für Motive und Schrift · 4 mm Reststeg, 5 mm Konturabstand, 10 mm Öffnung. Rasterprüfung in 0,5-mm-Schritten, ohne Schnittfugenkompensation.</p>';
+ $('bridge56').onchange=e=>{bridge=Math.max(4,Math.min(12,Math.round(+e.target.value)));show56()};
+ $('vents56').onchange=e=>{vents=e.target.checked;show56()}
+ }else{
+ let errors=allIssues().length;
+ body.innerHTML='<div class="note56"><small>Unverbindlicher Richtpreis · 5 Teile</small><b id="price56">'+(errors?'Noch offen':'ca. '+price56()+' €')+'</b></div>'+(errors?'<div class="note56 warn56">DXF gesperrt · '+errors+' Prüfhinweis(e). Gehe zurück und korrigiere die markierten Stellen.</div>':'<p>Vier Wände und ein Steckboden · DXF in mm, Maßstab 1:1</p>')+'<div class="row" id="downloads56"></div><p>Konstruktionsentwurf. Vor Fertigung in MyPlasma Schnittfuge, Reihenfolge, Steckspiel und Maße prüfen. Boden und Laschen vor Einsatz am Probestück testen.</p>';
+ ['Gesamt-DXF',...names56,'Boden'].forEach((name,i)=>{let b=document.createElement('button');b.textContent='↓ '+name;b.disabled=!!errors;if(!i)b.className='go';b.onclick=()=>{update56();if(allIssues().length)return show56();let a=allFireParts(S.fire);blobDownload('V56_'+(i?name:'Bausatz')+'.dxf',dxfOfParts(i?[{...a[i-1],dx:i===5?9:0,dy:i===5?9:0}]:a))};$('downloads56').append(b)});
+ drawFire()
+ }
+ if(s!==4)paint56();feedback()
+}
+function go56(i){step56=i;S.fire3d=true;$('v51Fire2D').textContent='Einzelteile';show56();overlay.scrollTop=0}
+$('back56').onclick=()=>step56?go56(step56-1):close();
+$('next56').onclick=()=>{if(step56===4){close();step56=0;return}if(!step56&&!curr().src)side=walls56.findIndex(d=>d.src);go56(step56+1)};
+$('side56').onchange=e=>{side=e.target.selectedIndex;show56()};
+$('copy56').onclick=()=>{let d=curr();if(walls56.some(v=>v!==d&&(v.src||v.word))&&!confirm('Andere Wände mit diesem Entwurf überschreiben?'))return;
+ walls56=names56.map(()=>({...d,logo:{...d.logo},text:{...d.text},src:{...d.src,list:d.src.list.map(o=>({...o}))}}));demo=false;show56();$('feedback56').textContent='Auf alle vier Wände kopiert.'};
+function pixel56(e){
+ let b=flat.getBoundingClientRect(),s=Math.min(b.width/flat.width,b.height/flat.height);
+ return {x:(e.clientX-b.left-b.width/2)/s+flat.width/2,y:(e.clientY-b.top-b.height/2)/s+flat.height/2}
+}
+flat.onpointerdown=e=>{
+ if(step56!==2)return;let p=pixel56(e),x=p.x/2-20,y=715-p.y/2;
+ let box=reports[side].boxes.slice().reverse().find(b=>Math.abs(x-b.x)<=b.W/2&&Math.abs(y-b.y)<=b.H/2);
+ if(!box)return;active56=box.key;focus56={dx:x-box.x,dy:y-box.y};flat.setPointerCapture(e.pointerId);show56()
+};
+flat.onpointermove=e=>{if(!focus56||step56!==2)return;let q=pixel56(e),p=curr()[active56];
+ p.x=Math.round(Math.max(0,Math.min(450,q.x/2-20-focus56.dx)));p.y=Math.round(Math.max(0,Math.min(700,715-q.y/2-focus56.dy)));
+ $('x56').value=p.x;$('y56').value=p.y;change56()};
+flat.onpointerup=flat.onpointercancel=flat.onlostpointercapture=()=>focus56=null;
+curr().img=demo56();segment(curr());
+
 })();
 
 </script>
