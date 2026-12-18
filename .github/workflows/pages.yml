@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           test -s index.html
-          grep -q 'PlasmaZuschnitt CAD V54' index.html
+          grep -q 'PlasmaZuschnitt CAD V55' index.html
           echo "Source revision: $(git rev-parse HEAD)"
           grep -o 'PlasmaZuschnitt CAD V[0-9]*' index.html | head -1
 
@@ -43,8 +43,9 @@ jobs:
           cp v52.html _site/v52.html
           cp v53.html _site/v53.html
           cp v54.html _site/v54.html
+          cp v55.html _site/v55.html
           touch _site/.nojekyll
-          printf 'Version: V54\nCommit: %s\n' "$(git rev-parse HEAD)" > _site/version.txt
+          printf 'Version: V55\nCommit: %s\n' "$(git rev-parse HEAD)" > _site/version.txt
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
